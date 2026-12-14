@@ -2016,7 +2016,8 @@ async function startCardCheckout(planSlug, button) {
 
         if (
             checkout.protocol !== 'https:' ||
-            (host !== 'pay-test.alqaseh.com' && !(host.endsWith('.alqaseh.com') && host.startsWith('pay') && checkout.pathname.startsWith('/pay/')))
+            !['https://pay-test.alqaseh.com', 'https://pay.alqaseh.com'].includes(checkout.origin) ||
+            !checkout.pathname.startsWith('/pay/') || checkout.username || checkout.password
         ) {
             throw Error('Invalid payment gateway URL.');
         }
