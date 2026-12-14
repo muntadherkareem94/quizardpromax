@@ -310,7 +310,7 @@ function showReceipt(row) {
     $('receipt').hidden = false;
     $('paymentGateway').textContent =
         row.provider === 'alqaseh'
-            ? 'Al-Qaseh · Card payment'
+            ? (row.alqaseh_environment === 'production' ? 'Al-Qaseh · Card payment' : 'Al-Qaseh Sandbox · Test transaction')
             : 'Qi · Historical payment';
 
     const isBook = row.kind === 'book';
@@ -436,7 +436,7 @@ async function checkPayment() {
     'request_id,user_id,provider_payment_id,' +
 
 'kind,book_id,plan_slug,speciality,months,' +
-'book_duration_months,amount_iqd,currency,status,provider'
+'book_duration_months,amount_iqd,currency,status,provider,alqaseh_environment'
 
 )
 
