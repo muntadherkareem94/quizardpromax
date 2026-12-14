@@ -1,0 +1,6 @@
+# Canonical production domain: preserve paths on the default Netlify hostname.
+[[redirects]]
+  from = "https://quizardpromax.netlify.app/*"
+  to = "https://quizardiq.com/:splat"
+  status = 301
+  force = true
