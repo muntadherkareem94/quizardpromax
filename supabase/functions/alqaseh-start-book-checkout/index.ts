@@ -1,6 +1,6 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { createAlqasehPayment } from '../_shared/alqaseh.ts';
+import { createAlqasehPayment, getAlqasehEnvironment } from '../_shared/alqaseh.ts';
 
 // Al-Qaseh UAT: individual-book checkout.
 // Does not create or modify a subscription plan.
@@ -66,8 +66,9 @@ Deno.serve(async (req: Request) => {
 
     // Account ownership and eligibility are checked using the user's
     // Supabase session and server-side catalogue/pricing data.
-    // This gateway is UAT: no real funds are charged.
+    // Environment and price are selected on the server.
 
+    const environment = getAlqasehEnvironment();
     const body = await req.json();
 
 
@@ -221,13 +222,14 @@ amount_iqd: amount,
 
 currency: 'IQD',
 status: 'created',
-provider: 'alqaseh'
+provider: 'alqaseh', alqaseh_environment: environment
 
       });
 
     if (insert.error) throw insert.error;
 
     const { paymentId, checkoutUrl } = await createAlqasehPayment({
+      environment,
       orderId: requestId,
       amountIQD: amount,
       description: 'Quizard book: ' + String(book.data.title || bookId).slice(0, 160),

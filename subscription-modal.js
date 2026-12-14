@@ -1763,7 +1763,7 @@ const durationButtons = [3, 6, 12].map(months => {
 }
 
 setMessage(
-    'Payments are processed through Al-Qaseh Sandbox. ' +
+    'Payments are processed through Al-Qaseh secure checkout. ' +
     'Purchased access activates after verified payment.'
 );
 
@@ -2016,7 +2016,8 @@ async function startCardCheckout(planSlug, button) {
 
         if (
             checkout.protocol !== 'https:' ||
-            host !== 'pay-test.alqaseh.com'
+            !['https://pay-test.alqaseh.com', 'https://pay.alqaseh.com'].includes(checkout.origin) ||
+            !checkout.pathname.startsWith('/pay/') || checkout.username || checkout.password
         ) {
             throw Error('Invalid payment gateway URL.');
         }

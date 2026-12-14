@@ -1,6 +1,6 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { createAlqasehPayment } from '../_shared/alqaseh.ts';
+import { createAlqasehPayment, getAlqasehEnvironment } from '../_shared/alqaseh.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
     !returnUrl
   ) {
     return respond({
-      error: 'Sandbox payment gateway is not configured.'
+      error: 'Payment gateway is not configured.'
     }, 503);
   }
 
@@ -62,8 +62,9 @@ Deno.serve(async (req) => {
 
     // Account ownership and eligibility are checked using the user's
     // Supabase session and server-side catalogue/pricing data.
-    // This gateway is UAT: no real funds are charged.
+    // Environment and price are selected on the server.
 
+    const environment = getAlqasehEnvironment();
     const body = await req.json();
     const slug = body.plan_slug;
     const months = Number(body.months);
@@ -192,12 +193,13 @@ if (callback.protocol !== 'https:') {
         months,
         amount_iqd: amount,
         status: 'created',
-        provider: 'alqaseh'
+        provider: 'alqaseh', alqaseh_environment: environment
       });
 
     if (insert.error) throw insert.error;
 
     const { paymentId, checkoutUrl } = await createAlqasehPayment({
+      environment,
       orderId: requestId,
       amountIQD: amount,
       description: 'Quizard ' + slug + ' plan (' + months + ' months)',
