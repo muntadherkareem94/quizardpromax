@@ -22,13 +22,12 @@ function gatewayConfig() {
   }
   const apiUrl = new URL(api);
   const pageUrl = new URL(hostedPage);
-  const isProviderHost = (hostname: string) =>
-    hostname === 'alqaseh.com' || hostname.endsWith('.alqaseh.com');
   if (
     apiUrl.protocol !== 'https:' || pageUrl.protocol !== 'https:' ||
-    !isProviderHost(apiUrl.hostname) || !isProviderHost(pageUrl.hostname) ||
-    apiUrl.hostname.includes('test') || pageUrl.hostname.includes('test') ||
-    !pageUrl.pathname.startsWith('/pay/')
+    apiUrl.origin !== 'https://api.alqaseh.com' || apiUrl.pathname.replace(/\/$/, '') !== '/v1' ||
+    pageUrl.origin !== 'https://pay.alqaseh.com' || pageUrl.pathname !== '/pay/' ||
+    apiUrl.username || apiUrl.password || apiUrl.search || apiUrl.hash ||
+    pageUrl.username || pageUrl.password || pageUrl.search || pageUrl.hash
   ) {
     throw new Error('Invalid Al-Qaseh production endpoint configuration');
   }
@@ -47,8 +46,9 @@ function normalizeOrderId(value: string): string {
 }
 
 function credentials() {
-  const clientId = Deno.env.get('ALQASEH_CLIENT_ID');
-  const clientSecret = Deno.env.get('ALQASEH_CLIENT_SECRET');
+  const production = Deno.env.get('ALQASEH_ENVIRONMENT')?.toLowerCase() === 'production';
+  const clientId = Deno.env.get(production ? 'ALQASEH_PRODUCTION_CLIENT_ID' : 'ALQASEH_CLIENT_ID');
+  const clientSecret = Deno.env.get(production ? 'ALQASEH_PRODUCTION_CLIENT_SECRET' : 'ALQASEH_CLIENT_SECRET');
   if (!clientId || !clientSecret) throw new Error('Al-Qaseh credentials not configured');
   return 'Basic ' + btoa(clientId + ':' + clientSecret);
 }
@@ -58,7 +58,7 @@ async function providerRequest(path: string, init: RequestInit = {}) {
   headers.set('Authorization', credentials());
   headers.set('Accept', 'application/json');
   if (init.body) headers.set('Content-Type', 'application/json');
-  const res = await fetch(gatewayConfig().api + path, { ...init, headers });
+  const res = await fetch(gatewayConfig().api + path, { ...init, headers, redirect: 'error' });
   const raw = await res.text();
   let payload: any = {};
   try { payload = raw ? JSON.parse(raw) : {}; }
