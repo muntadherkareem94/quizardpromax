@@ -1,6 +1,6 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { createAlqasehPayment } from '../_shared/alqaseh.ts';
+import { createAlqasehPayment, getAlqasehEnvironment } from '../_shared/alqaseh.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -71,8 +71,9 @@ Deno.serve(async (req: Request) => {
 
     // Account ownership and eligibility are checked using the user's
     // Supabase session and server-side catalogue/pricing data.
-    // This gateway is UAT: no real funds are charged.
+    // Environment and price are selected on the server.
 
+    const environment = getAlqasehEnvironment();
     const body = await req.json();
 
 
@@ -125,6 +126,7 @@ const { data: quote, error: quoteError } =
     // Al-Qaseh adds order_id/payment_id/status to this clean return URL.
 
     const { paymentId, checkoutUrl } = await createAlqasehPayment({
+      environment,
       orderId: requestId,
       amountIQD: Number(quote.net_iqd),
       description: 'Quizard plan change to ' + targetPlan + ' (' + months + ' months)',
@@ -137,7 +139,7 @@ const { data: quote, error: quoteError } =
       .from('qz_card_checkouts')
       .update({
         provider_payment_id: paymentId,
-        provider: 'alqaseh',
+        provider: 'alqaseh', alqaseh_environment: environment,
         status: 'pending'
       })
       .eq('request_id', requestId)
