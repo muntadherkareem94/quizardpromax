@@ -7,12 +7,12 @@
  */
 
 :root {
-    --qzp-primary: #176b91;
-    --qzp-primary-dark: #124a67;
+    --qzp-primary: #4338ca;
+    --qzp-primary-dark: #245a72;
     --qzp-ink: #17354a;
     --qzp-muted: #728397;
     --qzp-border: #e2eaf2;
-    --qzp-bg: #f1f6fa;
+    --qzp-bg: #3da0be;
     --qzp-white: #ffffff;
     --qzp-radius: 18px;
     --qzp-shadow: 0 8px 28px rgba(27, 65, 89, 0.055);
@@ -21,12 +21,7 @@
 /* Page background and navigation */
 
 body {
-    background: linear-gradient(
-        145deg,
-        #eaf4f8 0%,
-        #f4f8fb 48%,
-        #f8fafc 100%
-    ) !important;
+    background: var(--qzp-bg) !important;
     color: var(--qzp-ink);
     font-family: 'Inter', Arial, sans-serif;
 }
@@ -67,7 +62,7 @@ main.qz-profile-main {
 #profileTitleContainer {
     grid-column: 1 / -1;
     display: block !important;
-    text-align: left;
+    text-align: start;
     padding: 4px 3px;
     margin-bottom: 20px !important;
 }
@@ -75,7 +70,7 @@ main.qz-profile-main {
 #profileTitleContainer::before {
     content: "QUIZARD ACCOUNT";
     display: block;
-    color: var(--qzp-primary);
+    color: #17354a;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.7px;
@@ -85,15 +80,15 @@ main.qz-profile-main {
 #profileTitleContainer h1 {
     font-size: clamp(26px, 3vw, 34px);
     font-weight: 800;
-    color: var(--qzp-ink);
+    color: #ffffff;
     line-height: 1.2;
 }
 
 #profileTitleContainer::after {
     content: "Your account, subscriptions and learning activity";
     display: block;
-    color: var(--qzp-muted);
-    font-size: 13px;
+    color: #17354a;
+    font-size: 14px;
     margin-top: 8px;
 }
 
@@ -200,9 +195,9 @@ main.qz-profile-main {
 }
 
 #openChangePasswordBtn {
-    background: #edf2fd;
-    color: #5549a9;
-    border: 1px solid #dedbf8;
+    background: linear-gradient(110deg,#9333ea,#4338ca);
+    color: #fff;
+    border: 1px solid transparent;
     border-radius: 10px;
     padding: 10px 17px;
     font-weight: 700;
@@ -210,7 +205,7 @@ main.qz-profile-main {
 }
 
 #openChangePasswordBtn:hover {
-    background: #e3e4fb;
+    background: #4338ca;
 }
 
 #passwordStatusMessage {
@@ -298,13 +293,13 @@ main.qz-profile-main {
 }
 
 #qzLibrarySection > div:nth-child(2) > div:first-child {
-    background: #eff7fc;
-    border-color: #deecf6;
+    background: #eaf6fa;
+    border-color: #cce5ee;
 }
 
 #qzLibrarySection > div:nth-child(2) > div:nth-child(2) {
-    background: #f6f3fd;
-    border-color: #ece6f9;
+    background: #f3edff;
+    border-color: #e6dafd;
 }
 
 #qzLibrarySection > div:nth-child(2) p {
@@ -476,7 +471,7 @@ main.qz-profile-main {
     font-size: 21px;
     color: var(--qzp-ink);
     font-weight: 800;
-    text-align: left;
+    text-align: start;
     margin-bottom: 20px;
 }
 
@@ -608,3 +603,16 @@ main.qz-profile-main {
         padding: 21px 17px !important;
     }
 }
+
+/* Match the original Quizard palette; profile-only RTL polish. */
+html[dir="rtl"] #profileTitleContainer::before{content:"حساب كويزارد";letter-spacing:normal;font-family:"Tajawal",Arial,sans-serif;font-size:13px}
+html[dir="rtl"] #profileTitleContainer::after{content:"حسابك، اشتراكاتك ونشاطك التعليمي";font-family:"Tajawal",Arial,sans-serif}
+.qz-profile-page > .space-y-4.mb-10 > .flex.items-center > span:first-child{font-size:14px;color:#496477}
+#userEmail,#userSpecialty,#memberSince{font-size:14px;text-align:start}
+html[dir="rtl"] #userEmail{text-align:right}
+#qzLibrarySection > div:nth-child(2) p,#statsContainer p:first-child{font-size:13px;color:#496477}
+#qzLibrarySection [role="tab"],#changePhotoButton,#openChangePasswordBtn,#qzLibraryRefresh{font-size:13px}
+#qzLibrarySection [role="tab"][aria-selected="true"]{background:linear-gradient(110deg,#9333ea,#4338ca)!important}
+#qzLibrarySection button[data-qz-upgrade-plan],#qzLibrarySection button[data-qz-renew-plan],#qzLibrarySection button[data-qz-plan-book]{background:linear-gradient(110deg,#9333ea,#4338ca);color:#fff}
+#qzLibrarySection h2 + p,#qzLibraryStatus{color:#496477;font-size:13px}
+@media(max-width:480px){#userEmail,#userSpecialty,#memberSince{font-size:12px}.qz-profile-page > .space-y-4.mb-10 > .flex.items-center > span:first-child{font-size:12px}#qzLibrarySection [role="tab"]{font-size:12px}}
