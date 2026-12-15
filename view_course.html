@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-default-lang="en" data-title-en="Quizard - Video Course" data-title-ar="كويزارد | المحاضرات">
 <head>
     <meta charset="UTF-8">
     <meta name="view-transition" content="same-origin">
@@ -13,17 +13,18 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Quizard">
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/qz-language.css?v=6"><script defer src="/qz-i18n.js?v=4"></script><style>html[dir=rtl] body{font-family:Inter,"Tajawal",Arial,sans-serif}html[dir=rtl] button,html[dir=rtl] input{font-family:inherit}html[dir=rtl] #cardFrontText,html[dir=rtl] #cardBackText{direction:ltr;unicode-bidi:isolate;font-family:Inter,Arial,sans-serif}html[dir=rtl] #cardCounterBadge{direction:ltr}html[dir=rtl] #courseDescription,html[dir=rtl] #courseTitle{direction:ltr;unicode-bidi:isolate}@media(max-width:480px){header .qz-language-toggle{width:72px}header.qz-fixed-header{padding-inline:10px}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
 </head>
 <body class="flex flex-col min-h-screen" style="background-color: #3da0be;">
 
-    <header class="container mx-auto max-w-6xl mt-8 px-4">
+    <header class="qz-fixed-header container mx-auto max-w-6xl mt-8 px-4">
         <div class="bg-white shadow-md py-2 px-6 flex items-center justify-between z-20 rounded-xl">
-            <div class="flex-1">
-                <a href="dashboard.html" class="text-gray-600 hover:text-gray-800 transition" title="Back to Dashboard">
+            <div class="flex-1 flex items-center gap-2">
+                <a href="dashboard.html" class="text-gray-600 hover:text-gray-800 transition" title="Back to Dashboard" data-i18n-title-en="Back to Dashboard" data-i18n-title-ar="العودة إلى لوحة التحكم">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
-                </a>
+                </a><button type="button" class="qz-language-toggle" data-qz-language-toggle data-current-lang="en" aria-label="Arabic language / اللغة العربية" aria-pressed="false"><span lang="en">EN</span><span lang="ar">عربي</span></button>
             </div>
             <div class="flex-shrink-0">
                 <a href="dashboard.html"><img src="images/logo.png" alt="Quizard Logo" class="h-16"></a>
@@ -34,7 +35,7 @@
     </header>
 
     <main class="flex-grow container mx-auto max-w-6xl px-4 py-8">
-        <div id="loadingState" class="text-center text-white text-xl">Loading course...</div>
+        <div id="loadingState" class="text-center text-white text-xl"><span data-i18n-en="Loading course..." data-i18n-ar="جارٍ تحميل المحاضرة...">Loading course...</span></div>
         
         <div id="courseContainer" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-8">
            <div class="lg:col-span-2">
@@ -61,7 +62,7 @@
                 <button id="volumeBtn" class="text-white"></button>
                 <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1" class="w-0 group-hover/volume:w-24 transition-all duration-300 ml-2">
             </div>
-            <button id="fullscreenBtn" class="text-white" title="Fullscreen">
+            <button id="fullscreenBtn" class="text-white" title="Fullscreen" data-i18n-title-en="Fullscreen" data-i18n-title-ar="ملء الشاشة">
                 <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 1v4m0 0h-4m4 0l-5-5"></path></svg>
             </button>
         </div>
@@ -76,7 +77,7 @@
 </div>
 
             <div class="lg:col-span-1 bg-white rounded-xl shadow-lg p-6">
-                <h2 class="text-2xl font-bold text-gray-800 mb-4">Lessons</h2>
+                <h2 class="text-2xl font-bold text-gray-800 mb-4"><span data-i18n-en="Lessons" data-i18n-ar="الدروس">Lessons</span></h2>
                 <ul id="lessonsList" class="space-y-2 h-96 overflow-y-auto">
                     </ul>
             </div>
@@ -85,6 +86,7 @@
 
 <script type="module">
 import { supabase } from './supabaseClient.js';
+import {tr,label,setLabel} from './qz-payment-i18n.js';
 
 
     const dom = {
@@ -123,7 +125,7 @@ import { supabase } from './supabaseClient.js';
         dom.mainVideoPlayer.pause();
         dom.mainVideoPlayer.removeAttribute('src');
         dom.mainVideoPlayer.load();
-        dom.currentLessonTitle.textContent = lesson.title + ' — authorizing playback…';
+        setLabel(dom.currentLessonTitle,lesson.title+' — authorizing playback…',lesson.title+' — جارٍ التحقق من صلاحية التشغيل…');
         updatePlaylistStyle();
         updateNavButtons();
         try {
@@ -133,11 +135,11 @@ import { supabase } from './supabaseClient.js';
             const signed = new URL(data.signed_url);
             if (signed.origin !== 'https://ftcttxpmuqhqtbcdwgtr.supabase.co' || !signed.pathname.startsWith('/storage/v1/object/sign/course_videos/')) throw new Error('Unexpected playback URL');
             dom.mainVideoPlayer.src = signed.href;
-            dom.currentLessonTitle.textContent = lesson.title;
+            setLabel(dom.currentLessonTitle,lesson.title,lesson.title);
             dom.mainVideoPlayer.play().catch(() => {});
         } catch {
             if (request !== lessonRequest) return;
-            dom.currentLessonTitle.textContent = lesson.title + ' — playback unavailable. Select the lesson to retry.';
+            setLabel(dom.currentLessonTitle,lesson.title+' — playback unavailable. Select the lesson to retry.',lesson.title+' — تعذّر التشغيل. اختر الدرس للمحاولة مجدداً.');
         }
     }
     
@@ -200,11 +202,11 @@ import { supabase } from './supabaseClient.js';
         try {
             const urlParams = new URLSearchParams(window.location.search);
             const courseId = urlParams.get('id');
-            if (!courseId) { dom.loadingState.textContent = 'Error: Course ID not found.'; return; }
+            if (!courseId) { setLabel(dom.loadingState,"Error: Course ID not found.","معرّف المحاضرة غير موجود."); return; }
 
             const { data: accessData, error: accessError } = await supabase.rpc('check_video_course_access', { p_course_id: courseId });
             if (accessError || !accessData) {
-                 document.querySelector('main').innerHTML = `<div class="text-center p-10 bg-white rounded-xl shadow-lg"><h1 class="text-3xl font-bold text-red-600 mb-4">🔒 Access Denied</h1><p class="text-gray-700 mb-6">This is premium content.</p><a href="dashboard.html" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded-lg">Back to Dashboard</a></div>`;
+                 document.querySelector('main').innerHTML = `<div class="text-center p-10 bg-white rounded-xl shadow-lg"><h1 class="text-3xl font-bold text-red-600 mb-4">${label("🔒 Access Denied","🔒 الوصول غير متاح")}</h1><p class="text-gray-700 mb-6">${label("This is premium content.","هذا محتوى مدفوع.")}</p><a href="dashboard.html" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded-lg">${label("Back to Dashboard","العودة إلى لوحة التحكم")}</a></div>`;
                 return;
             }
             
@@ -234,7 +236,7 @@ import { supabase } from './supabaseClient.js';
                 }));
                 loadLesson(0);
             } else {
-                dom.lessonsList.innerHTML = '<p class="text-gray-500">No lessons available for this course.</p>';
+                dom.lessonsList.innerHTML = '<p class="text-gray-500">'+label('No lessons available for this course.','لا توجد دروس متاحة لهذه المحاضرة.')+'</p>';
                 dom.customControls.style.display = 'none';
             }
 
@@ -242,7 +244,7 @@ import { supabase } from './supabaseClient.js';
             dom.courseContainer.classList.remove('hidden');
         } catch (error) {
             console.error('Error loading course:', error);
-            dom.loadingState.textContent = 'Failed to load course details.';
+            setLabel(dom.loadingState,"Failed to load course details.","تعذّر تحميل تفاصيل المحاضرة.");
         }
     });
 
