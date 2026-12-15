@@ -163,6 +163,26 @@
     <meta name="apple-mobile-web-app-title" content="Quizard">
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/qz-language.css?v=5"><script defer src="/qz-i18n.js?v=4"></script><style>html[dir=rtl] body{font-family:Inter,"Tajawal",Arial,sans-serif}html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select{font-family:inherit}html[dir=rtl] #profileDropdownMenu{right:auto;left:0}html[dir=rtl] .dropdown-item svg,html[dir=rtl] .dropdown-item img{margin-right:0;margin-inline-end:.75rem}html[dir=rtl] header a[title] svg{transform:scaleX(-1)}html[dir=rtl] #goalStatusBadge,html[dir=rtl] #goalRefreshNote{margin-left:0!important;margin-inline-start:auto!important}html[dir=rtl] .donut-label{letter-spacing:normal}html[dir=rtl] .day-target-cell input,html[dir=rtl] .donut-value,html[dir=rtl] .text-metric{direction:ltr;unicode-bidi:isolate}html[dir=rtl] #strengthsList li>span:first-child,html[dir=rtl] #weaknessesList li>span:first-child{direction:ltr;unicode-bidi:isolate}@media(max-width:480px){header .qz-language-toggle{width:72px}header .h-16{height:3rem}header{padding-inline:10px!important}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
+<style id="qz-analytics-visual-v1">
+/* Only the analytics panel and its drilldown; never the daily goal. */
+#analyticsContainer{max-width:1180px;margin-inline:auto}
+#analyticsContainer .custom-card{background:#fff;border:1px solid #e6edf2;border-radius:16px;box-shadow:0 6px 20px #16365312;padding:clamp(16px,2.5vw,25px)}
+#analyticsContainer .qz-analytics-grid{gap:20px;margin-bottom:24px}
+#analyticsContainer .qz-analytics-metrics>div{background:#fff;border:1px solid #e6edf2;border-radius:16px;padding:20px 12px;box-shadow:0 4px 16px #16365312}
+#analyticsContainer .qz-analytics-metrics .text-label{color:#496477;font-size:15px;line-height:1.55}
+#analyticsContainer .qz-analytics-metrics .text-metric{display:block;color:#19354e;font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.4;margin-top:8px}
+#analyticsContainer .custom-card h3{font-size:clamp(17px,2vw,20px);line-height:1.5;margin-bottom:18px}
+#analyticsContainer .qz-chart-heading{color:#19354e}
+#analyticsContainer .qz-chart-scroll,#drilldownModal .qz-chart-scroll{max-height:460px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#analyticsContainer .qz-chart-frame,#drilldownModal .qz-chart-frame{position:relative;width:100%;min-width:0}
+#analyticsContainer .qz-trend-frame{height:clamp(225px,32vw,340px)}
+#analyticsContainer #strengthsList li,#analyticsContainer #weaknessesList li{gap:12px;padding:9px 0;border-bottom:1px solid #eef2f6;font-size:14px;line-height:1.5}
+#analyticsContainer #strengthsList li:last-child,#analyticsContainer #weaknessesList li:last-child{border-bottom:0}
+#analyticsContainer #strengthsList li>span:first-child,#analyticsContainer #weaknessesList li>span:first-child{overflow-wrap:anywhere;min-width:0}
+#analyticsContainer #strengthsList li>span:last-child,#analyticsContainer #weaknessesList li>span:last-child{flex-shrink:0}
+#drilldownModal>div{max-height:90vh;overflow-y:auto}
+@media(max-width:640px){#analyticsContainer .qz-analytics-grid{gap:12px;margin-bottom:16px}#analyticsContainer .qz-analytics-metrics>div{padding:14px 10px}#analyticsContainer .custom-card{padding:15px}#drilldownModal>div{padding:16px}}
+</style>
 </head>
 <body>
 <header class="bg-white shadow-md py-4 px-6 md:px-10 flex items-center justify-between z-20 rounded-xl max-w-4xl mx-auto mt-8">
@@ -291,7 +311,7 @@
             <button data-days="all" class="custom-filter-button active"><span data-i18n-en="All Time" data-i18n-ar="كل المدة">All Time</span></button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 text-center">
+        <div class="qz-analytics-grid qz-analytics-metrics grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 text-center">
             <div>
                 <p class="text-label font-bold text-white"><span data-i18n-en="Overall Average Score" data-i18n-ar="متوسط الدرجة الكلي">Overall Average Score</span></p>
                 <span id="avgScore" class="text-metric">0%</span>
@@ -306,7 +326,7 @@
             </div>
         </div>
         
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+        <div class="qz-analytics-grid grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
             <div class="custom-card">
                 <h3 class="text-xl font-bold text-green-600 mb-4"><span data-i18n-en="Top Strengths" data-i18n-ar="نقاط القوة">Top Strengths</span></h3>
                 <ul id="strengthsList" class="space-y-3"></ul>
@@ -317,19 +337,19 @@
             </div>
         </div>
 
-        <div class="custom-card mb-12">
-            <h3 class="text-xl font-bold text-black"><span data-i18n-en="Performance Over Time" data-i18n-ar="الأداء عبر الزمن">Performance Over Time</span></h3>
-            <div class="h-80"><canvas id="performanceTrendChart"></canvas></div>
+        <div class="custom-card qz-analytics-grid mb-12">
+            <h3 class="qz-chart-heading text-xl font-bold text-black"><span data-i18n-en="Performance Over Time" data-i18n-ar="الأداء عبر الزمن">Performance Over Time</span></h3>
+            <div class="qz-chart-frame qz-trend-frame"><canvas id="performanceTrendChart"></canvas></div>
         </div>
         
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="qz-analytics-grid grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div class="custom-card">
-               <h3 class="text-xl font-bold text-black"><span data-i18n-en="Performance by Discipline" data-i18n-ar="الأداء حسب الموضوع">Performance by Discipline</span></h3>
-                <div class="h-96"><canvas id="disciplinePerformanceChart"></canvas></div>
+               <h3 class="qz-chart-heading text-xl font-bold text-black"><span data-i18n-en="Performance by Discipline" data-i18n-ar="الأداء حسب الموضوع">Performance by Discipline</span></h3>
+                <div class="qz-chart-scroll"><div class="qz-chart-frame" style="height:230px"><canvas id="disciplinePerformanceChart"></canvas></div></div>
             </div>
             <div class="custom-card">
-                <h3 class="text-xl font-bold text-black"><span data-i18n-en="Performance by Book" data-i18n-ar="الأداء حسب الكتاب">Performance by Book</span></h3>
-                <div class="h-96"><canvas id="bookPerformanceChart"></canvas></div>
+                <h3 class="qz-chart-heading text-xl font-bold text-black"><span data-i18n-en="Performance by Book" data-i18n-ar="الأداء حسب الكتاب">Performance by Book</span></h3>
+                <div class="qz-chart-scroll"><div class="qz-chart-frame" style="height:230px"><canvas id="bookPerformanceChart"></canvas></div></div>
             </div>
         </div>
     </div>
@@ -339,7 +359,7 @@
     <div id="drilldownModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full">
             <h3 id="drilldownTitle" class="text-2xl font-bold text-gray-800 mb-6"><span data-i18n-en="Detailed Performance" data-i18n-ar="الأداء التفصيلي">Detailed Performance</span></h3>
-            <div class="h-96"><canvas id="drilldownChart"></canvas></div>
+            <div class="qz-chart-scroll"><div class="qz-chart-frame" style="height:230px"><canvas id="drilldownChart"></canvas></div></div>
             <button id="closeDrilldownModal" class="mt-6 w-full py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg"><span data-i18n-en="Close" data-i18n-ar="إغلاق">Close</span></button>
         </div>
     </div>
@@ -431,6 +451,11 @@ document.addEventListener('qz:languagechange',()=>{
         if(!chart)continue;
         if(chart.data.datasets[0])chart.data.datasets[0].label=tr(en,ar);
         if(id==='performanceTrendChart')chart.data.labels=chart.data.labels.map((_,i)=>tr(`Quiz ${i+1}`,`امتحان ${i+1}`));
+        if(chart.options.scales?.x?.ticks && id==='performanceTrendChart')chart.options.scales.x.ticks.font=analyticsChartFont();
+        if(chart.options.scales?.y?.ticks && id==='performanceTrendChart')chart.options.scales.y.ticks.font=analyticsChartFont();
+        if(chart.options.scales?.x?.ticks && id!=='performanceTrendChart')chart.options.scales.x.ticks.font=analyticsChartFont();
+        if(chart.options.plugins?.legend?.labels && id==='performanceTrendChart')chart.options.plugins.legend.labels.font=analyticsChartFont();
+        if(chart.options.plugins?.tooltip){chart.options.plugins.tooltip.titleFont=analyticsChartFont();chart.options.plugins.tooltip.bodyFont=analyticsChartFont();}
         chart.update('none');
     }
 });
@@ -809,30 +834,61 @@ function startActiveSessionHeartbeat() {
             }
         }
         
+        // Scoped chart styling. Never register global Chart defaults or plugins.
+        const analyticsChartFont = () => ({family: tr('Inter, Arial, sans-serif','Tajawal, Arial, sans-serif'),size:13,weight:'500'});
+        const analyticsChartEmpty = {
+            id:'qzAnalyticsEmpty',
+            afterDraw(chart){
+                if(chart.data.datasets.some(d=>d.data.length>0))return;
+                const area=chart.chartArea;if(!area)return;
+                const ctx=chart.ctx;ctx.save();ctx.fillStyle='#64748b';
+                ctx.font='500 14px '+analyticsChartFont().family;ctx.textAlign='center';ctx.textBaseline='middle';
+                ctx.fillText(tr('No data for this period.','لا توجد بيانات لهذه المدة.'),(area.left+area.right)/2,(area.top+area.bottom)/2,Math.max(1,area.width-12));ctx.restore();
+            }
+        };
+        const analyticsBarValues = {
+            id:'qzAnalyticsBarValues',
+            afterDatasetsDraw(chart){
+                const area=chart.chartArea;const ctx=chart.ctx;if(!area)return;
+                ctx.save();ctx.font='600 12px Inter, Arial, sans-serif';ctx.textBaseline='middle';
+                chart.getDatasetMeta(0).data.forEach((bar,i)=>{
+                    const value=Number(chart.data.datasets[0].data[i]);if(!Number.isFinite(value))return;
+                    const props=bar.getProps(['x','y','base'],false);const text=Math.round(value)+'%';
+                    const width=ctx.measureText(text).width;const inside=Math.abs(props.x-props.base)>width+16;
+                    ctx.fillStyle=inside?'#fff':'#334155';ctx.textAlign=inside?'right':'left';
+                    const x=inside?props.x-8:Math.min(props.x+7,area.right-width);
+                    ctx.fillText(text,x,props.y);
+                });ctx.restore();
+            }
+        };
+        function analyticsBarOptions(canvasId,labels,onClick){
+            const canvas=document.getElementById(canvasId);
+            canvas.parentElement.style.height=Math.max(210,labels.length*46+62)+'px';
+            return {indexAxis:'y',responsive:true,maintainAspectRatio:false,
+                layout:{padding:{right:12,top:8,bottom:3}},
+                scales:{x:{beginAtZero:true,max:100,ticks:{stepSize:25,color:'#64748b',font:analyticsChartFont(),callback:value=>value+'%'},grid:{color:'#e9eef4'},border:{display:false}},
+                    y:{ticks:{autoSkip:false,color:'#334155',font:{family:'Inter, Arial, sans-serif',size:12},callback:function(value){const full=String(this.getLabelForValue(value));const limit=canvas.clientWidth<420?19:32;return full.length>limit?full.slice(0,limit-1)+'…':full;}},grid:{display:false},border:{display:false},afterFit:scale=>{scale.width=Math.min(scale.width,Math.max(90,canvas.clientWidth*.44));}}},
+                plugins:{legend:{display:false},tooltip:{titleFont:analyticsChartFont(),bodyFont:analyticsChartFont(),padding:12,displayColors:false,callbacks:{label:ctx=>ctx.dataset.label+': '+Math.round(ctx.parsed.x)+'%'}}},
+                ...(onClick?{onClick,onHover:(event,elements)=>{canvas.style.cursor=elements.length?'pointer':'default';}}:{})};
+        }
         function renderTrendChart(labels, data) {
             const ctx = document.getElementById('performanceTrendChart').getContext('2d');
             if(trendChart) trendChart.destroy();
-            trendChart = new Chart(ctx, { type: 'line', data: { labels: labels, datasets: [{ label: tr('Average Score','متوسط الدرجة'), data: data, borderColor: '#8b5cf6', backgroundColor: 'rgba(139, 92, 246, 0.1)', fill: true, tension: 0.3 }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100, ticks: { callback: value => `${value}%` } } } } });
+            trendChart = new Chart(ctx, { type:'line', data:{labels, datasets:[{label:tr('Average Score','متوسط الدرجة'),data,borderColor:'#7c3aed',backgroundColor:'rgba(139,92,246,0.10)',fill:true,tension:0.3,borderWidth:3,pointRadius:data.length>40?2:4,pointHoverRadius:6,pointBackgroundColor:'#7c3aed',pointBorderColor:'#fff',pointBorderWidth:1.5}]},
+                plugins:[analyticsChartEmpty],options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:8,right:12}},scales:{x:{ticks:{color:'#64748b',font:analyticsChartFont(),maxTicksLimit:8},grid:{display:false},border:{display:false}},y:{beginAtZero:true,max:100,ticks:{stepSize:25,color:'#64748b',font:analyticsChartFont(),callback:value=>value+'%'},grid:{color:'#e9eef4'},border:{display:false}}},plugins:{legend:{labels:{usePointStyle:true,boxWidth:9,color:'#334155',font:analyticsChartFont()}},tooltip:{titleFont:analyticsChartFont(),bodyFont:analyticsChartFont(),padding:12,callbacks:{label:ctx=>ctx.dataset.label+': '+Math.round(ctx.parsed.y)+'%'}}}}});
         }
-
         function renderBarChart(canvasId, chartData, type) {
             const ctx = document.getElementById(canvasId).getContext('2d');
             let chartInstance = canvasId.includes('discipline') ? disciplineChart : bookChart;
             if(chartInstance) chartInstance.destroy();
-            
             const newChart = new Chart(ctx, {
-                type: 'bar',
-                data: { labels: chartData.labels, datasets: [{ label: tr(`Correct % by ${type}`,type==='Discipline'?'نسبة الإجابات الصحيحة حسب الموضوع':'نسبة الإجابات الصحيحة حسب الكتاب'), data: chartData.data, backgroundColor: '#a78bfa', borderColor: '#8b5cf6', borderWidth: 1 }] },
-                options: {
-                    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-                    scales: { x: { beginAtZero: true, max: 100, ticks: { callback: value => `${value}%` } } },
-                    plugins: { legend: { display: false } },
-                    onClick: (e, elements) => handleChartClick(e, elements, newChart, chartData, type)
-                }
+                type:'bar',
+                data:{labels:chartData.labels,datasets:[{label:tr(`Correct % by ${type}`,type==='Discipline'?'نسبة الإجابات الصحيحة حسب الموضوع':'نسبة الإجابات الصحيحة حسب الكتاب'),data:chartData.data,backgroundColor:'#8b5cf6',borderRadius:7,borderSkipped:false,maxBarThickness:24}]},
+                plugins:[analyticsChartEmpty,analyticsBarValues],
+                options:analyticsBarOptions(canvasId,chartData.labels,(e,elements)=>handleChartClick(e,elements,newChart,chartData,type))
             });
-
-            if (canvasId.includes('discipline')) disciplineChart = newChart;
-            else bookChart = newChart;
+            if(canvasId.includes('discipline')) disciplineChart=newChart;
+            else bookChart=newChart;
         }
 function handleChartClick(e, elements, chart, chartData, type) {
     if (elements.length === 0) return;
@@ -871,13 +927,9 @@ function handleChartClick(e, elements, chart, chartData, type) {
 }
 
         function renderDrilldownChart(labels, data) {
-            const ctx = document.getElementById('drilldownChart').getContext('2d');
-            if(drilldownChart) drilldownChart.destroy();
-            drilldownChart = new Chart(ctx, {
-                type: 'bar',
-                data: { labels: labels, datasets: [{ label: tr('Correct %','نسبة الإجابات الصحيحة'), data: data, backgroundColor: '#8b5cf6' }] },
-                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, max: 100, ticks: { callback: value => `${value}%` } } }, plugins: { legend: { display: false } } }
-            });
+            const ctx=document.getElementById('drilldownChart').getContext('2d');
+            if(drilldownChart)drilldownChart.destroy();
+            drilldownChart=new Chart(ctx,{type:'bar',data:{labels,datasets:[{label:tr('Correct %','نسبة الإجابات الصحيحة'),data,backgroundColor:'#8b5cf6',borderRadius:7,borderSkipped:false,maxBarThickness:24}]},plugins:[analyticsChartEmpty,analyticsBarValues],options:analyticsBarOptions('drilldownChart',labels)});
         }
 
 // =====================================================================
