@@ -14,6 +14,7 @@
   document.querySelectorAll('[data-i18n-aria-ar][data-i18n-aria-en]').forEach(node=>node.setAttribute('aria-label',lang==='ar'?node.dataset.i18nAriaAr:node.dataset.i18nAriaEn));
   document.querySelectorAll('[data-i18n-placeholder-ar][data-i18n-placeholder-en]').forEach(node=>node.setAttribute('placeholder',lang==='ar'?node.dataset.i18nPlaceholderAr:node.dataset.i18nPlaceholderEn));
   document.querySelectorAll('[data-i18n-label-ar][data-i18n-label-en]').forEach(node=>node.setAttribute('label',lang==='ar'?node.dataset.i18nLabelAr:node.dataset.i18nLabelEn));
+  document.querySelectorAll('[data-i18n-title-ar][data-i18n-title-en]').forEach(node=>node.setAttribute('title',lang==='ar'?node.dataset.i18nTitleAr:node.dataset.i18nTitleEn));
   const root=document.documentElement;
   if(root.dataset.titleAr&&root.dataset.titleEn)document.title=lang==='ar'?root.dataset.titleAr:root.dataset.titleEn;
   document.querySelectorAll('[data-qz-lang]').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.qzLang===lang)));
