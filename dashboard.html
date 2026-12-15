@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="view-transition" content="same-origin">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Quizard - Dashboard</title>
     
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js" defer></script>
     <link rel="stylesheet" href="tailwind.css">
     <link rel="stylesheet" href="main-styles.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/slim-select/2.8.2/slimselect.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/slim-select/2.8.2/slimselect.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slim-select/2.8.2/slimselect.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     
     <link href="https://cdnjs.cloudflare.com/ajax/libs/slim-select/2.8.2/slimselect.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     
     
@@ -438,15 +440,7 @@ if ('serviceWorker' in navigator) {
       });
   });
 
-  // NEW: Detect when the new Service Worker takes over and force a refresh
-  let refreshing = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!refreshing) {
-      refreshing = true;
-      console.log('New update found! Reloading page to apply changes...');
-      window.location.reload();
-    }
-  });
+  // Apply new assets on the next navigation; do not interrupt an active form.
 }
 
 // ... the rest of your dashboard.html script follows
@@ -1712,7 +1706,7 @@ function renderVideoCourses(coursesToRender, userData, purchasedCourseIds = new 
 
             <div class="p-6 flex flex-col flex-grow">
                 <div class="relative h-48 overflow-hidden bg-gray-200 flex items-center justify-center mb-4 rounded-lg">
-                    <img src="${course.thumbnail_url || 'images/placeholder.png'}" alt="${course.title}" class="w-full h-full object-contain transition-transform duration-500 ${!isLocked ? 'group-hover:scale-105' : ''}">
+                    <img loading="lazy" decoding="async" src="${course.thumbnail_url || 'images/placeholder.png'}" alt="${course.title}" class="w-full h-full object-contain transition-transform duration-500 ${!isLocked ? 'group-hover:scale-105' : ''}">
                 </div>
                 <h3 class="text-xl font-bold text-gray-800 mb-2">${course.title}</h3>
                 <p class="text-gray-600 text-sm flex-grow mb-4 line-clamp-3">${course.description}</p>
@@ -1925,7 +1919,7 @@ function renderBooks(booksToRender, userData, bookStats = {}) {
                     >FREE</span>
                 ` : ''}
 
-                <img src="${imgSrc}"
+                <img loading="lazy" decoding="async" src="${imgSrc}"
                      alt="${book.title}"
                      class="h-full w-auto object-contain drop-shadow-md transition-transform duration-500 group-hover:scale-105">
             </div>
@@ -2125,13 +2119,13 @@ function handleSearch() {
     if (accessibleBookResults.length > 0) {
         resultsHTML += '<h3 class="text-2xl font-bold text-white mt-6 mb-3">Books</h3>';
         accessibleBookResults.forEach(item => {
-            resultsHTML += `<a href="book_chapters.html?bookId=${item.book_data.id}" class="bg-white p-4 rounded-lg shadow flex items-center justify-between"><div class="flex items-center min-w-0"><img src="${item.book_data.image}" class="w-10 h-16 object-contain mr-4 flex-shrink-0"><div class="min-w-0"><p class="font-semibold text-gray-800 truncate">${item.book_data.title}</p><p class="text-sm text-gray-500 truncate">${item.book_data.description}</p></div></div><span class="text-sm text-purple-600 font-semibold flex-shrink-0 ml-4">View Chapters &rarr;</span></a>`;
+            resultsHTML += `<a href="book_chapters.html?bookId=${item.book_data.id}" class="bg-white p-4 rounded-lg shadow flex items-center justify-between"><div class="flex items-center min-w-0"><img loading="lazy" decoding="async" src="${item.book_data.image}" class="w-10 h-16 object-contain mr-4 flex-shrink-0"><div class="min-w-0"><p class="font-semibold text-gray-800 truncate">${item.book_data.title}</p><p class="text-sm text-gray-500 truncate">${item.book_data.description}</p></div></div><span class="text-sm text-purple-600 font-semibold flex-shrink-0 ml-4">View Chapters &rarr;</span></a>`;
         });
     }
     if (accessibleVideoResults.length > 0) {
         resultsHTML += '<h3 class="text-2xl font-bold text-white mt-6 mb-3">Video Courses</h3>';
         accessibleVideoResults.forEach(course => {
-            resultsHTML += `<a href="view_course.html?id=${course.id}" class="bg-white p-4 rounded-lg shadow flex items-center justify-between"><div class="flex items-center min-w-0"><img src="${course.thumbnail_url}" class="w-16 h-10 object-cover mr-4 flex-shrink-0 rounded"><div class="min-w-0"><p class="font-semibold text-gray-800 truncate">${course.title}</p><p class="text-sm text-gray-500 truncate">${course.description}</p></div></div><span class="text-sm text-indigo-600 font-semibold flex-shrink-0 ml-4">Watch Course &rarr;</span></a>`;
+            resultsHTML += `<a href="view_course.html?id=${course.id}" class="bg-white p-4 rounded-lg shadow flex items-center justify-between"><div class="flex items-center min-w-0"><img loading="lazy" decoding="async" src="${course.thumbnail_url}" class="w-16 h-10 object-cover mr-4 flex-shrink-0 rounded"><div class="min-w-0"><p class="font-semibold text-gray-800 truncate">${course.title}</p><p class="text-sm text-gray-500 truncate">${course.description}</p></div></div><span class="text-sm text-indigo-600 font-semibold flex-shrink-0 ml-4">Watch Course &rarr;</span></a>`;
         });
     }
     if (accessibleChapterResults.length > 0) {
@@ -3487,7 +3481,7 @@ function renderFlashcardDisciplines(disciplinesToRender) {
         
         card.innerHTML = `
             <div class="h-32 sm:h-40 bg-white relative group overflow-hidden border-b border-gray-100 flex items-center justify-center p-2">
-                <img src="${discipline.imageUrl || 'https://via.placeholder.com/400x200?text=' + discipline.name}" alt="${discipline.name}" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
+                <img loading="lazy" decoding="async" src="${discipline.imageUrl || 'https://via.placeholder.com/400x200?text=' + discipline.name}" alt="${discipline.name}" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
             </div>
             <div class="p-3 sm:p-4 flex items-end justify-between flex-grow gap-2 sm:gap-3">
                 <div class="flex-1 min-w-0"> 
@@ -3549,7 +3543,7 @@ function renderFlashcardBooks(booksToRender, userData) {
         card.innerHTML = `
             ${lockOverlay}
             <div class="h-64 bg-gray-50 flex items-center justify-center p-4 relative border-b border-gray-100 rounded-t-2xl overflow-hidden">
-                <img src="${imgSrc}" alt="${book.title}" class="h-full w-auto object-contain drop-shadow-md transition-transform duration-500 group-hover:scale-105">
+                <img loading="lazy" decoding="async" src="${imgSrc}" alt="${book.title}" class="h-full w-auto object-contain drop-shadow-md transition-transform duration-500 group-hover:scale-105">
             </div>
             <div class="p-5 flex flex-col flex-grow rounded-b-2xl">
                 <div class="mb-3">
@@ -3629,7 +3623,7 @@ async function loadDisciplines() {
 
             card.innerHTML = `
                 <div class="h-32 sm:h-40 bg-white relative group overflow-hidden border-b border-gray-100 flex items-center justify-center p-2">
-                    <img src="${discipline.imageUrl || 'https://via.placeholder.com/400x200?text=' + discipline.name}" alt="${discipline.name}" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
+                    <img loading="lazy" decoding="async" src="${discipline.imageUrl || 'https://via.placeholder.com/400x200?text=' + discipline.name}" alt="${discipline.name}" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105">
                 </div>
                 <div class="p-3 sm:p-4 flex items-end justify-between flex-grow gap-2 sm:gap-3">
                     <div class="flex-1 min-w-0"> 
