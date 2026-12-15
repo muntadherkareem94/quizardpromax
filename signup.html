@@ -235,7 +235,6 @@
         }
 
         try {
-            const userRole = (email.toLowerCase() === 'muntadherkareem@gmail.com') ? 'admin' : 'user';
 
             // Step 1: Create the user in Supabase Authentication
             // The SQL trigger will automatically create the matching row in public.users
@@ -243,12 +242,10 @@
     email: email,
     password: password,
     options: {
-        emailRedirectTo: 'https://quizardpromax.netlify.app/',
+        emailRedirectTo: 'https://quizardiq.com/',
         data: {
             username: username,
-            speciality: speciality,
-            role: userRole,
-            account_type: 'free'
+            speciality: speciality
         }
     }
 });
