@@ -1744,7 +1744,7 @@ body.hl-mode-on .hl-target {
     </div>
 
     <p class="text-sm text-gray-600 mb-3">
-      Turn highlight mode on, then tap/click the <b>question</b>, any <b>option</b>, or the <b>explanation</b>.
+      <span data-i18n-en="Turn highlight mode on, then tap/click the question, any option, or the explanation." data-i18n-ar="فعّل وضع التمييز، ثم اضغط على السؤال أو أي خيار أو الشرح.">Turn highlight mode on, then tap/click the question, any option, or the explanation.</span>
     </p>
 
     <div class="grid grid-cols-4 gap-2 mb-3" id="highlightColorGrid">
@@ -3128,7 +3128,7 @@ async function loadCoreData() {
                 updateTimerDisplay();
                 if (timeRemaining < 0) {
                     clearInterval(quizTimerInterval);
-                    alert("Time's up!");
+                    alert(tr("Time's up!","انتهى الوقت!"));
                     showResults();
                 }
             }, 1000);
@@ -3500,7 +3500,7 @@ async function loadChapterQuiz() {
     try {
         const { data: chapterData, error: chapterError } = await supabase.from('chapters').select('*').eq('id', chapterId).single();
         if (chapterError) throw new Error("Chapter not found.");
-        dom.quizTitle.textContent = `Quiz for: Ch. ${chapterData.chapterNumber} - ${chapterData.name}`;
+        setLabel(dom.quizTitle,`Quiz for: Ch. ${chapterData.chapterNumber} - ${chapterData.name}`,`امتحان الفصل ${chapterData.chapterNumber} - ${chapterData.name}`);
 
         const questionData = [];
         const pageSize = 1000;
@@ -3525,7 +3525,7 @@ async function loadChapterQuiz() {
         const chapterQuestions = cachedQuestions.filter(q => q.chapter_id === chapterId || q.chapterId === chapterId);
         
         if (chapterQuestions.length > 0) {
-            dom.quizTitle.textContent = `Offline Quiz (Chapter)`;
+            setLabel(dom.quizTitle,`Offline Quiz (Chapter)`,`امتحان دون اتصال (الفصل)`);
             // Sort by question number to ensure correct order
             chapterQuestions.sort((a, b) => (parseInt(a.questionNumber) || 0) - (parseInt(b.questionNumber) || 0));
             quizData.questions = chapterQuestions;
@@ -3540,7 +3540,7 @@ async function loadBookQuiz() {
     try {
         const { data: bookData, error: bookError } = await supabase.from('books').select('title').eq('id', bookId).single();
         if (bookError) throw new Error("Book not found.");
-        dom.quizTitle.textContent = `Book Quiz: ${bookData.title}`;
+        setLabel(dom.quizTitle,`Book Quiz: ${bookData.title}`,`امتحان الكتاب: ${bookData.title}`);
 
         const { data: chaptersData, error: chaptersError } = await supabase.from('chapters').select('id, chapterNumber, name').eq('book_id', bookId);
         if (chaptersError) throw chaptersError;
@@ -3582,7 +3582,7 @@ async function loadBookQuiz() {
     } catch (networkError) {
         console.warn("Network offline. Attempting to load book from local cache...", networkError);
         const cachedBook = JSON.parse(localStorage.getItem(`offline_book_${bookId}_data`)) || { title: 'Offline Book' };
-        dom.quizTitle.textContent = `Offline Book Quiz: ${cachedBook.title}`;
+        setLabel(dom.quizTitle,`Offline Book Quiz: ${cachedBook.title}`,`امتحان الكتاب دون اتصال: ${cachedBook.title}`);
         
         const cachedQuestions = JSON.parse(localStorage.getItem(`offline_book_${bookId}_questions`)) || [];
         if (cachedQuestions.length > 0) {
@@ -3594,7 +3594,7 @@ async function loadBookQuiz() {
 }
 async function loadDisciplineQuiz() {
     const disciplineName = urlParams.get('disciplineName');
-    dom.quizTitle.textContent = `Discipline Quiz: ${disciplineName}`;
+    setLabel(dom.quizTitle,`Discipline Quiz: ${disciplineName}`,`امتحان الموضوع: ${disciplineName}`);
 
     const priorityOrderJSON = urlParams.get('priority');
     const chapterIdsInOrder = priorityOrderJSON ? JSON.parse(decodeURIComponent(priorityOrderJSON)) : [];
@@ -3634,7 +3634,7 @@ async function loadDisciplineQuiz() {
         const disciplineQuestions = allCachedQuestions.filter(q => chapterIdsInOrder.includes(q.chapter_id));
 
         if (disciplineQuestions.length > 0) {
-            dom.quizTitle.textContent = `Offline Discipline: ${disciplineName}`;
+            setLabel(dom.quizTitle,`Offline Discipline: ${disciplineName}`,`امتحان الموضوع دون اتصال: ${disciplineName}`);
             
             // Sort by priority order
             disciplineQuestions.sort((a, b) => {
@@ -4713,13 +4713,13 @@ function renderQuizGoalDonuts(stats) {
     const todayTrack = todayTarget === 0 ? '#f3e8ff' : 'rgba(139,92,246,0.15)';
     quizGoalTodayChart = makeQuizGoalDonutChart('donutToday', todayPercent, '#8b5cf6', todayTrack);
 
-    document.getElementById('donutTodayVal').textContent = todayTarget === 0
+    setLabel(document.getElementById('donutTodayVal'),todayTarget === 0
         ? 'Rest day'
-        : `${todayAnswered} / ${todayTarget}`;
+        : `${todayAnswered} / ${todayTarget}`,todayTarget === 0 ? 'يوم راحة' : `${todayAnswered} / ${todayTarget}`);
 
-    document.getElementById('donutTodaySub').textContent = todayTarget === 0
+    setLabel(document.getElementById('donutTodaySub'),todayTarget === 0
         ? 'No target set today'
-        : `${todayPercent}% of today's target`;
+        : `${todayPercent}% of today's target`,todayTarget === 0 ? 'لا يوجد هدف اليوم' : `${todayPercent}% من هدف اليوم`);
 
     const absBalance = Math.abs(runningBalance);
     const weekTotalTarget = weekTarget || todayTarget || 1;
@@ -4760,7 +4760,7 @@ function renderQuizGoalDonuts(stats) {
             ? '#dc2626'
             : '#1f2937';
 
-    document.getElementById('donutBalanceSub').textContent = balanceLabel;
+    setLabel(document.getElementById('donutBalanceSub'),balanceLabel,runningBalance>0?`${runningBalance} سؤال فوق الهدف`:runningBalance<0?`متبقي ${absBalance} سؤال`:'على المسار الصحيح!');
     document.getElementById('donutBalanceSub').style.color = runningBalance > 0
         ? '#059669'
         : runningBalance < 0
@@ -4770,13 +4770,13 @@ function renderQuizGoalDonuts(stats) {
     const weekTrack = weekTarget === 0 ? '#fef9c3' : 'rgba(245,158,11,0.15)';
     quizGoalWeekChart = makeQuizGoalDonutChart('donutWeek', weekPercent, '#f59e0b', weekTrack);
 
-    document.getElementById('donutWeekVal').textContent = weekTarget === 0
+    setLabel(document.getElementById('donutWeekVal'),weekTarget === 0
         ? 'Rest week'
-        : `${weekAnswered} / ${weekTarget}`;
+        : `${weekAnswered} / ${weekTarget}`,weekTarget === 0 ? 'أسبوع راحة' : `${weekAnswered} / ${weekTarget}`);
 
-    document.getElementById('donutWeekSub').textContent = weekTarget === 0
+    setLabel(document.getElementById('donutWeekSub'),weekTarget === 0
         ? 'No targets set this week'
-        : `${weekPercent}% of weekly target`;
+        : `${weekPercent}% of weekly target`,weekTarget === 0 ? 'لا توجد أهداف هذا الأسبوع' : `${weekPercent}% من هدف الأسبوع`);
 
     const badge = document.getElementById('goalStatusBadge');
     badge.className = 'goal-status-badge';
@@ -4831,7 +4831,7 @@ async function refreshQuizGoalData({ silent = true } = {}) {
     }
 
     if (note) {
-        note.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+        setLabel(note,`Last updated: ${new Date().toLocaleTimeString()}`,`آخر تحديث: ${new Date().toLocaleTimeString()}`);
         note.classList.remove('hidden');
     }
 }
@@ -5213,7 +5213,7 @@ async function showResults(resultsData = null) {
                 userId: currentUserId,
                 quizType: quizType,
                 score: score,
-                quizTitle: dom.quizTitle.textContent,
+                quizTitle: dom.quizTitle.dataset.i18nEn || dom.quizTitle.textContent,
                 correctAnswers: correct,
                 wrongAnswers: wrong,
                 totalQuestions: data.questions.length,
