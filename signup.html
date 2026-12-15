@@ -188,6 +188,11 @@
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
+        // Campaign landing pages may preselect a known specialty, but users can change it.
+        if (new URLSearchParams(location.search).get('speciality') === 'Clinical Pharmacy') {
+            document.getElementById('speciality').value = 'Clinical Pharmacy';
+        }
+
         try {
             const { data: { session } } = await supabase.auth.getSession();
 
