@@ -2,6 +2,7 @@
 
 
 import { supabase } from './supabaseClient.js';
+import {tr,label,setLabel} from './qz-payment-i18n.js';
 
 // The Dashboard and Profile share subscription-modal.js.
 // Its public entry point is window.openSubscriptionModal().
@@ -21,27 +22,27 @@ const escapeHtml = value => String(value ?? '')
     .replaceAll("'", '&#39;');
 
 function formatDate(value) {
-    if (!value) return 'No expiry';
+    if (!value) return label('No expiry','بدون انتهاء');
 
     const date = new Date(value);
 
     return Number.isFinite(date.getTime())
-        ? date.toLocaleString()
-        : 'Unknown date';
+        ? label(date.toLocaleString(),date.toLocaleString('ar-IQ',{numberingSystem:'latn'}))
+        : label('Unknown date','تاريخ غير معروف');
 }
 
 function remainingDays(value) {
-    if (!value) return 'Lifetime access';
+    if (!value) return label('Lifetime access','وصول دائم');
 
     const milliseconds = new Date(value).getTime() - Date.now();
 
-    if (!Number.isFinite(milliseconds)) return 'Unknown';
+    if (!Number.isFinite(milliseconds)) return label('Unknown','غير معروف');
 
-    if (milliseconds <= 0) return 'Expired';
+    if (milliseconds <= 0) return label('Expired','منتهي');
 
     const days = Math.ceil(milliseconds / 86400000);
 
-    return `${days} day${days === 1 ? '' : 's'} remaining`;
+    return label(`${days} day${days === 1 ? '' : 's'} remaining`,days===1?'متبقي يوم واحد':`متبقي ${days} يوم`);
 }
 
 function activeAt(start, expiry) {
@@ -59,7 +60,7 @@ function badge(text, active) {
     return `
         <span class="${classes} text-xs font-semibold
                      px-2 py-1 rounded-full">
-            ${escapeHtml(text)}
+            ${label(text,({"Accessible Now":"متاح الآن","Individual License Active":"ترخيص الكتاب نشط","Expired / Cancelled":"منتهي / ملغى","Active override":"صلاحية إدارية نشطة","Free override":"صلاحية مجانية إدارية","Scheduled":"مجدول","Administrative override applies":"تُطبق الصلاحية الإدارية","Active":"نشط","PAID":"مدفوع","PENDING":"قيد الانتظار","CREATED":"تم إنشاء الطلب","FAILED":"فشل الدفع","CANCELLED":"ملغى","CANCELED":"ملغى","EXPIRED":"منتهي","REFUNDED":"مسترد"})[text]||text)}
         </span>
     `;
 }
@@ -96,14 +97,14 @@ function renderBooks(books, accessRows = []) {
         container.innerHTML = `
             <div class="bg-gray-50 rounded-xl p-6 text-center">
                 <p class="font-semibold text-gray-700">
-                    No individually purchased books yet.
+                    ${label("No individually purchased books yet.","لا توجد كتب مشتراة بشكل منفرد بعد.")}
                 </p>
                 <p class="text-sm text-gray-500 mt-2">
-                    Free books remain available on Dashboard.
+                    ${label("Free books remain available on Dashboard.","الكتب المجانية تبقى متاحة في لوحة التحكم.")}
                 </p>
                 <a href="store.html"
                    class="inline-block mt-4 text-blue-700 font-semibold">
-                    Explore Store
+                    ${label("Explore Store","تصفّح المتجر")}
                 </a>
             </div>
         `;
@@ -128,7 +129,7 @@ function renderBooks(books, accessRows = []) {
             : `<div class="w-16 h-24 bg-blue-50 rounded
                            flex items-center justify-center
                            text-blue-700 font-bold">
-                    Book
+                    ${label("Book","كتاب")}
                </div>`;
 
    
@@ -153,7 +154,7 @@ const action = canRenew
                    bg-blue-600 hover:bg-blue-700
                    text-white font-semibold
                    text-sm px-4 py-2 rounded-lg">
-            Renew Book Access
+            ${label("Renew Book Access","تجديد الوصول إلى الكتاب")}
         </button>
       `
     : `
@@ -162,16 +163,13 @@ const action = canRenew
                   bg-green-50 hover:bg-green-100
                   text-green-800 font-semibold
                   text-sm px-4 py-2 rounded-lg">
-            Open in Dashboard
+            ${label("Open in Dashboard","فتح في لوحة التحكم")}
         </a>
 
         ${!active && hasCurrentAccess
             ? `
                 <p class="text-xs text-green-700 mt-2">
-                    This book is already available through
-                    your current membership or another
-                    active entitlement.
-                    No additional purchase is needed.
+                    ${label("This book is already available through your current membership or another active entitlement. No additional purchase is needed.","هذا الكتاب متاح ضمن اشتراكك الحالي أو صلاحية أخرى نشطة. لا تحتاج إلى شراء إضافي.")}
                 </p>
               `
             : ''}
@@ -204,11 +202,11 @@ ${badge(
                     </div>
 
                     <p class="text-sm text-gray-600">
-                        Granted: ${formatDate(book.granted_at)}
+                        ${label("Granted:","تاريخ التفعيل:")} ${formatDate(book.granted_at)}
                     </p>
 
                     <p class="text-sm text-gray-600">
-                        Expires: ${formatDate(book.expires_at)}
+                        ${label("Expires:","تاريخ الانتهاء:")} ${formatDate(book.expires_at)}
                     </p>
 
 
@@ -218,7 +216,7 @@ ${badge(
               : 'text-gray-500'}">
 
     ${!active && hasCurrentAccess
-        ? 'Individual license expired, but book access is active.'
+        ? label('Individual license expired, but book access is active.','انتهى الترخيص المنفرد، لكن الوصول إلى الكتاب لا يزال نشطاً.')
         : remainingDays(book.expires_at)}
 </p>
 
@@ -327,7 +325,7 @@ function renderPlans(plans, override, payments = []) {
                             rounded-xl p-4 space-y-2">
                 <div class="flex flex-wrap gap-2 items-center">
                     <strong class="text-gray-800">
-                        Administrative Plan:
+                        ${label("Administrative Plan:","الخطة الإدارية:")}
                         ${escapeHtml(override.plan_slug.toUpperCase())}
                     </strong>
 
@@ -338,17 +336,16 @@ function renderPlans(plans, override, payments = []) {
                 </div>
 
                 <p class="text-sm text-gray-600">
-                    Specialty:
-                    ${escapeHtml(override.speciality || 'Not assigned')}
+                    ${label("Specialty:","الاختصاص:")}
+                    ${override.speciality?escapeHtml(override.speciality):label('Not assigned','غير محدد')}
                 </p>
 
                 <p class="text-sm text-gray-600">
-                    Expires: ${formatDate(override.expires_at)}
+                    ${label("Expires:","تاريخ الانتهاء:")} ${formatDate(override.expires_at)}
                 </p>
 
                 <p class="text-xs text-gray-600">
-                    Administrative access rules take priority over
-                    subscription-based book access.
+                    ${label("Administrative access rules take priority over subscription-based book access.","صلاحيات الوصول الإدارية لها الأولوية على صلاحيات الاشتراك.")}
                 </p>
             </article>
         `);
@@ -424,13 +421,12 @@ const renewButton = canUpgrade
                    bg-purple-600 hover:bg-purple-700
                    text-white font-semibold text-sm">
             ${plan.plan_slug === 'platinum'
-                ? 'Upgrade Platinum Duration'
-                : 'Upgrade Plan or Duration'}
+                ? label('Upgrade Platinum Duration','تمديد مدة Platinum')
+                : label('Upgrade Plan or Duration','ترقية الخطة أو المدة')}
         </button>
 
         <p class="text-xs text-gray-500 mt-2">
-            Your unused subscription value will be
-            deducted from the new plan price.
+            ${label("Your unused subscription value will be deducted from the new plan price.","تُخصم القيمة المتبقية من اشتراكك الحالي من سعر الخطة الجديدة.")}
         </p>
       `
     : canRenew
@@ -443,9 +439,7 @@ const renewButton = canUpgrade
                        mt-3 px-4 py-2 rounded-lg
                        bg-blue-600 hover:bg-blue-700
                        text-white font-semibold text-sm">
-                Renew ${escapeHtml(
-                    String(plan.plan_slug).toUpperCase()
-                )} Plan
+                ${label('Renew '+String(plan.plan_slug).toUpperCase()+' Plan','تجديد خطة '+String(plan.plan_slug).toUpperCase())}
             </button>
           `
         : isMaximumPlan
@@ -454,19 +448,17 @@ const renewButton = canUpgrade
                     class="mt-3 px-4 py-2 rounded-lg
                            bg-gray-200 text-gray-500
                            text-sm font-semibold cursor-not-allowed">
-                    Maximum Plan — No Upgrade Available
+                    ${label("Maximum Plan — No Upgrade Available","أعلى خطة — لا توجد ترقية متاحة")}
                 </button>
 
                 <p class="text-xs text-green-700 mt-2">
-                    Your 12-month Platinum membership is
-                    the highest available subscription.
+                    ${label("Your 12-month Platinum membership is the highest available subscription.","اشتراك Platinum لمدة 12 شهراً هو أعلى اشتراك متاح.")}
                 </p>
               `
             : valid && !currentMonths
                 ? `
                     <p class="text-xs text-gray-500 mt-2">
-                        Contact support to manage this
-                        subscription's duration.
+                        ${label("Contact support to manage this subscription's duration.","تواصل مع الدعم لإدارة مدة هذا الاشتراك.")}
                     </p>
                   `
                 : '';
@@ -488,18 +480,16 @@ items.push(`
                 </div>
 
                 <p class="text-sm text-gray-600">
-                    Specialty:
-                    ${escapeHtml(
-                        plan.speciality || 'General membership'
-                    )}
+                    ${label("Specialty:","الاختصاص:")}
+                    ${plan.speciality?escapeHtml(plan.speciality):label('General membership','اشتراك عام')}
                 </p>
 
                 <p class="text-sm text-gray-600">
-                    Starts: ${formatDate(plan.starts_at)}
+                    ${label("Starts:","تاريخ البدء:")} ${formatDate(plan.starts_at)}
                 </p>
 
                 <p class="text-sm text-gray-600">
-                    Expires: ${formatDate(plan.expires_at)}
+                    ${label("Expires:","تاريخ الانتهاء:")} ${formatDate(plan.expires_at)}
                 </p>
 
 
@@ -518,10 +508,10 @@ ${renewButton}
     if (!items.length) {
         items.push(`
             <div class="bg-gray-50 rounded-xl p-6 text-center">
-                <strong>No subscription plans found.</strong>
+                <strong>${label("No subscription plans found.","لا توجد اشتراكات.")}</strong>
 
                 <p class="text-sm text-gray-500 mt-2">
-                    You're welcome to continue with Free books.
+                    ${label("You're welcome to continue with Free books.","يمكنك الاستمرار باستخدام الكتب المجانية.")}
                 </p>
             </div>
         `);
@@ -531,7 +521,7 @@ ${renewButton}
         <a href="dashboard.html"
            class="inline-block px-4 py-2 rounded-lg
                   bg-blue-600 text-white font-semibold text-sm">
-            Explore Subscription Plans
+            ${label("Explore Subscription Plans","تصفّح خطط الاشتراك")}
         </a>
     `);
 
@@ -544,7 +534,7 @@ function renderPayments(payments) {
     if (!payments.length) {
         container.innerHTML = `
             <p class="text-gray-500 text-sm">
-                No checkout transactions found.
+                ${label("No checkout transactions found.","لا توجد معاملات دفع.")}
             </p>
         `;
         return;
@@ -552,9 +542,7 @@ function renderPayments(payments) {
 
     container.innerHTML = `
         <p class="text-xs text-gray-500 mb-3">
-            Showing up to 50 recent Qi checkout records.
-            A paid transaction remains in the history even
-            when its book license has expired or been cancelled.
+            ${label("Showing up to 50 recent Qi checkout records. A paid transaction remains in the history even when its book license has expired or been cancelled.","عرض آخر 50 معاملة دفع كحد أقصى. تبقى المعاملة المدفوعة في السجل حتى بعد انتهاء صلاحية الكتاب أو إلغائها.")}
         </p>
 
         ${payments.map(payment => {
@@ -583,7 +571,7 @@ function renderPayments(payments) {
                     <div class="flex flex-wrap gap-2
                                 justify-between items-center">
                         <strong class="text-gray-800">
-                            ${escapeHtml(name)}
+                            ${isBook?(payment.book_title?escapeHtml(payment.book_title):label('Individual Book','كتاب منفرد')):label(name,'اشتراك '+String(payment.plan_slug||'Plan').toUpperCase())}
                         </strong>
 
                         ${badge(
@@ -594,18 +582,18 @@ function renderPayments(payments) {
 
                     <p class="text-sm text-gray-600">
                         ${amount}
-                        ${escapeHtml(payment.currency || 'IQD')}
-                        ${duration ? ` · ${duration} months` : ''}
+                        ${(payment.currency||'IQD')==='IQD'?label('IQD','د.ع'):escapeHtml(payment.currency)}
+                        ${duration ? ' · '+label(duration+' months',duration+' أشهر') : ''}
                     </p>
 
                     <p class="text-xs text-gray-500">
                         ${paid
-                            ? 'Paid: ' + formatDate(payment.paid_at)
-                            : 'Created: ' + formatDate(payment.created_at)}
+                            ? label('Paid:','تاريخ الدفع:')+' '+formatDate(payment.paid_at)
+                            : label('Created:','تاريخ الإنشاء:')+' '+formatDate(payment.created_at)}
                     </p>
 
                     <p class="text-xs text-gray-500 break-all">
-                        Reference:
+                        ${label("Reference:","الرقم المرجعي:")}
                         ${escapeHtml(payment.request_id)}
                     </p>
                 </article>
@@ -649,7 +637,7 @@ async function loadLibrary() {
     const status = $('qzLibraryStatus');
 
     refresh.disabled = true;
-    status.textContent = 'Loading your purchases...';
+    setLabel(status,'Loading your purchases...','جارٍ تحميل مشترياتك...');
 
     try {
         const {
@@ -717,14 +705,12 @@ renderPayments(payments);
         $('qzLibraryPaymentCount').textContent =
             payments.length;
 
-        status.textContent =
-            'Your library is up to date.';
+        setLabel(status,'Your library is up to date.','تم تحديث مكتبتك.');
 
     } catch (error) {
         console.error('My Library:', error);
 
-        status.textContent =
-            'Unable to load your library: ' + error.message;
+        setLabel(status,'Unable to load your library: '+error.message,'تعذّر تحميل مكتبتك. حاول مجدداً.');
 
     } finally {
         refresh.disabled = false;
@@ -774,8 +760,7 @@ $('qzLibraryPlans').addEventListener('click', event => {
         ![3, 6, 12].includes(currentMonths)
     ) {
         window.alert(
-            'Unable to identify your current plan. ' +
-            'Please refresh Personal Profile.'
+            tr('Unable to identify your current plan. Please refresh Personal Profile.','تعذّر تحديد اشتراكك الحالي. حدّث الملف الشخصي.')
         );
         return;
     }
@@ -786,8 +771,7 @@ $('qzLibraryPlans').addEventListener('click', event => {
 
     if (typeof window.openSubscriptionModal !== 'function') {
         window.alert(
-            'The subscription window is unavailable. ' +
-            'Please refresh the page.'
+            tr('The subscription window is unavailable. Please refresh the page.','نافذة الاشتراك غير متاحة. حدّث الصفحة.')
         );
         return;
     }
@@ -878,7 +862,7 @@ $('qzLibraryPlans').addEventListener('click', async event => {
     } catch (error) {
         console.error('Plan renewal:', error);
         window.alert(
-            'Unable to open plan renewal: ' + error.message
+            tr('Unable to open plan renewal: '+error.message,'تعذّر فتح تجديد الاشتراك. تحقق من اختصاصك أو تواصل مع الدعم.')
         );
 
     } finally {

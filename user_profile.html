@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-default-lang="en" data-title-ar="كويزارد | الملف الشخصي" data-title-en="User Profile">
 <head>
     <meta charset="UTF-8">
     <meta name="view-transition" content="same-origin">
@@ -16,6 +16,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Quizard">
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/qz-language.css?v=5"><script defer src="/qz-i18n.js?v=4"></script><style>html[dir=rtl] body{font-family:Inter,"Tajawal",Arial,sans-serif}html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select{font-family:inherit}html[dir=rtl] #profileDropdownMenu{right:auto;left:0}html[dir=rtl] .dropdown-item svg,html[dir=rtl] .dropdown-item img{margin-right:0;margin-inline-end:.75rem}html[dir=rtl] header a[title] svg{transform:scaleX(-1)}html[dir=rtl] #userEmail,html[dir=rtl] #newProfilePassword{direction:ltr;unicode-bidi:isolate}html[dir=rtl] #qzLibraryBooks h3{direction:ltr;unicode-bidi:isolate}@media(max-width:480px){header .qz-language-toggle{width:72px}header .h-16{height:3rem}header{padding-inline:10px!important}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
 </head>
 
 <style> 
@@ -43,22 +44,22 @@
     <!-- Header -->
 <div class="container mx-auto max-w-4xl mt-8 px-4">
     <header class="bg-white shadow-md py-2 px-6 flex items-center justify-between z-20 rounded-xl">
-        <div class="flex-1">
-            <a href="dashboard.html" class="text-gray-600 hover:text-gray-800 transition" title="Back to Dashboard">
+        <div class="flex-1 flex items-center gap-2">
+            <a href="dashboard.html" class="text-gray-600 hover:text-gray-800 transition" title="Back to Dashboard" data-i18n-title-en="Back to Dashboard" data-i18n-title-ar="العودة إلى لوحة التحكم">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
-            </a>
+            </a><button type="button" class="qz-language-toggle" data-qz-language-toggle data-current-lang="en" aria-label="Arabic language / اللغة العربية" aria-pressed="false"><span lang="en">EN</span><span lang="ar">عربي</span></button>
         </div>
         <div class="flex-shrink-0">
             <a href="dashboard.html"><img src="images/logo.png" alt="Quizard Logo" class="h-16"></a>
         </div>
         <div class="flex-1 flex justify-end items-center space-x-3">
-            <button id="notificationButton" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition" title="Notifications">
+            <button id="notificationButton" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition" title="Notifications" data-i18n-title-en="Notifications" data-i18n-title-ar="الإشعارات">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
             </button>
             <div class="relative">
-                <button id="profileDropdownButton" class="w-10 h-10 rounded-full bg-gray-200 flex justify-center items-center overflow-hidden" title="Account"></button>
+                <button id="profileDropdownButton" class="w-10 h-10 rounded-full bg-gray-200 flex justify-center items-center overflow-hidden" title="Account" data-i18n-title-en="Account" data-i18n-title-ar="الحساب"></button>
                 <div class="absolute bottom-0 right-0 w-4 h-4 bg-gray-200 rounded-full flex items-center justify-center border-2 border-white pointer-events-none">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                 </div>
@@ -66,31 +67,31 @@
                      <a href="user_profile.html" class="flex items-center p-3 hover:bg-gray-100 rounded-lg">
                         <div id="dropdownProfileImage" class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden mr-4 flex-shrink-0"></div>
                         <div>
-                            <p id="dropdownUsername" class="font-semibold text-gray-800 break-all">Loading...</p>
-                            <p class="text-sm text-gray-500">View your profile</p>
+                            <p id="dropdownUsername" class="font-semibold text-gray-800 break-all"><span data-i18n-en="Loading..." data-i18n-ar="جارٍ التحميل...">Loading...</span></p>
+                            <p class="text-sm text-gray-500"><span data-i18n-en="View your profile" data-i18n-ar="عرض ملفك الشخصي">View your profile</span></p>
                         </div>
                     </a>
                     <hr class="my-2">
                     <a href="dashboard.html" class="dropdown-item">
                          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
-                        <span>Dashboard</span>
+                        <span><span data-i18n-en="Dashboard" data-i18n-ar="لوحة التحكم">Dashboard</span></span>
                     </a>
                     <a href="performance_analytics.html" class="dropdown-item">
                         <img src="images/performance-analysis.png" alt="Performance Analytics" class="h-6 w-6 mr-3">
-                        <span>Performance Analytics</span>
+                        <span><span data-i18n-en="Performance Analytics" data-i18n-ar="تحليل الأداء">Performance Analytics</span></span>
                     </a>
                     <a href="#" class="dropdown-item">
                         <svg xmlns="http://www.w.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                        <span>Settings</span>
+                        <span><span data-i18n-en="Settings" data-i18n-ar="الإعدادات">Settings</span></span>
                     </a>
                     <a href="store.html" class="dropdown-item">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                        <span>Store</span>
+                        <span><span data-i18n-en="Store" data-i18n-ar="المتجر">Store</span></span>
                     </a>
                     <hr class="my-2">
                     <button id="logoutButton" class="dropdown-item w-full text-left">
                          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
-                        <span>Log Out</span>
+                        <span><span data-i18n-en="Log Out" data-i18n-ar="تسجيل الخروج">Log Out</span></span>
                     </button>
                 </div>
             </div>
@@ -103,7 +104,7 @@
         <div class="bg-white rounded-xl shadow-lg p-8 qz-profile-page">
 
           <div id="profileTitleContainer" class="flex items-center justify-center gap-x-3 mb-8">
-    <h1 class="text-3xl font-bold text-gray-800">My Profile</h1>
+    <h1 class="text-3xl font-bold text-gray-800"><span data-i18n-en="My Profile" data-i18n-ar="ملفي الشخصي">My Profile</span></h1>
     </div>
 
             <!-- Profile Picture Upload Section -->
@@ -113,7 +114,7 @@
                 </div>
                 <input type="file" id="photoUpload" class="hidden" accept="image/*">
                 <button id="changePhotoButton" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg text-sm">
-                    Change Photo
+                    <span data-i18n-en="Change Photo" data-i18n-ar="تغيير الصورة">Change Photo</span>
                 </button>
                 <p id="uploadStatus" class="text-sm text-gray-500 mt-2"></p>
             </div>
@@ -121,21 +122,21 @@
             <!-- Profile Details Section -->
             <div class="space-y-4 mb-10">
                 <div class="flex items-center">
-                    <span class="font-semibold text-gray-600 w-32">Email:</span>
-                    <span id="userEmail" class="text-gray-800">loading...</span>
+                    <span class="font-semibold text-gray-600 w-32"><span data-i18n-en="Email:" data-i18n-ar="البريد الإلكتروني:">Email:</span></span>
+                    <span id="userEmail" class="text-gray-800"><span data-i18n-en="loading..." data-i18n-ar="جارٍ التحميل...">loading...</span></span>
                 </div>
                 <div class="flex items-center">
-                    <span class="font-semibold text-gray-600 w-32">Specialty:</span>
-                    <span id="userSpecialty" class="text-gray-800">loading...</span>
+                    <span class="font-semibold text-gray-600 w-32"><span data-i18n-en="Specialty:" data-i18n-ar="الاختصاص:">Specialty:</span></span>
+                    <span id="userSpecialty" class="text-gray-800"><span data-i18n-en="loading..." data-i18n-ar="جارٍ التحميل...">loading...</span></span>
                 </div>
                  <div class="flex items-center">
-                    <span class="font-semibold text-gray-600 w-32">Member Since:</span>
-                    <span id="memberSince" class="text-gray-800">loading...</span>
+                    <span class="font-semibold text-gray-600 w-32"><span data-i18n-en="Member Since:" data-i18n-ar="عضو منذ:">Member Since:</span></span>
+                    <span id="memberSince" class="text-gray-800"><span data-i18n-en="loading..." data-i18n-ar="جارٍ التحميل...">loading...</span></span>
                 </div>
                 
                 <div class="pt-4 border-t mt-4">
                     <button id="openChangePasswordBtn" class="bg-purple-100 hover:bg-purple-200 text-purple-700 font-semibold py-2 px-4 rounded-lg text-sm transition">
-                        Change Password
+                        <span data-i18n-en="Change Password" data-i18n-ar="تغيير كلمة المرور">Change Password</span>
                     </button>
                     <p id="passwordStatusMessage" class="text-sm mt-2 hidden"></p>
                 </div>
@@ -152,12 +153,11 @@
 
         <div>
             <h2 class="text-2xl font-bold text-gray-800">
-                My Library &amp; Subscriptions
+                <span data-i18n-en="My Library &amp; Subscriptions" data-i18n-ar="مكتبتي واشتراكاتي">My Library &amp; Subscriptions</span>
             </h2>
 
             <p class="text-gray-500 text-sm mt-1">
-                Manage your purchased access and view
-                your payment history.
+                <span data-i18n-en="Manage your purchased access and view your payment history." data-i18n-ar="إدارة الكتب والاشتراكات المشتراة والاطلاع على سجل الدفع.">Manage your purchased access and view your payment history.</span>
             </p>
         </div>
 
@@ -166,7 +166,7 @@
             class="bg-blue-50 text-blue-800
                    hover:bg-blue-100 px-4 py-2
                    rounded-lg font-semibold text-sm">
-            Refresh
+            <span data-i18n-en="Refresh" data-i18n-ar="تحديث">Refresh</span>
         </button>
     </div>
 
@@ -175,7 +175,7 @@
 
         <div class="bg-blue-50 p-4 rounded-xl">
             <p class="text-gray-500 text-xs">
-                Active Individual Books
+                <span data-i18n-en="Active Individual Books" data-i18n-ar="الكتب المنفردة النشطة">Active Individual Books</span>
             </p>
             <strong id="qzLibraryBookCount"
                 class="text-2xl text-blue-800">—</strong>
@@ -183,7 +183,7 @@
 
         <div class="bg-purple-50 p-4 rounded-xl">
             <p class="text-gray-500 text-xs">
-                Current Plans
+                <span data-i18n-en="Current Plans" data-i18n-ar="الاشتراكات الحالية">Current Plans</span>
             </p>
             <strong id="qzLibraryPlanCount"
                 class="text-2xl text-purple-800">—</strong>
@@ -191,7 +191,7 @@
 
         <div class="bg-gray-50 p-4 rounded-xl">
             <p class="text-gray-500 text-xs">
-                Recent Transactions
+                <span data-i18n-en="Recent Transactions" data-i18n-ar="المعاملات الأخيرة">Recent Transactions</span>
             </p>
             <strong id="qzLibraryPaymentCount"
                 class="text-2xl text-gray-800">—</strong>
@@ -200,14 +200,14 @@
 
     <div class="flex gap-2 flex-wrap mb-5"
          role="tablist"
-         aria-label="Library sections">
+         aria-label="Library sections" data-i18n-aria-en="Library sections" data-i18n-aria-ar="أقسام المكتبة">
 
         <button type="button"
             role="tab"
             data-qz-library-tab="books"
             class="bg-blue-600 text-white px-4 py-2
                    rounded-lg text-sm font-semibold">
-            My Books
+            <span data-i18n-en="My Books" data-i18n-ar="كتبي">My Books</span>
         </button>
 
         <button type="button"
@@ -215,7 +215,7 @@
             data-qz-library-tab="plans"
             class="bg-gray-100 text-gray-700 px-4 py-2
                    rounded-lg text-sm font-semibold">
-            My Plans
+            <span data-i18n-en="My Plans" data-i18n-ar="اشتراكاتي">My Plans</span>
         </button>
 
         <button type="button"
@@ -223,7 +223,7 @@
             data-qz-library-tab="payments"
             class="bg-gray-100 text-gray-700 px-4 py-2
                    rounded-lg text-sm font-semibold">
-            Payment History
+            <span data-i18n-en="Payment History" data-i18n-ar="سجل الدفع">Payment History</span>
         </button>
     </div>
 
@@ -231,7 +231,7 @@
        role="status"
        aria-live="polite"
        class="text-sm text-gray-500 mb-4">
-        Loading your library...
+        <span data-i18n-en="Loading your library..." data-i18n-ar="جارٍ تحميل مكتبتك...">Loading your library...</span>
     </p>
 
     <div id="qzLibraryBooks"
@@ -251,35 +251,35 @@
 <!-- Overall Stats Section -->
 
             <div class="border-t pt-8">
-                <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Overall Statistics</h2>
+                <h2 class="text-2xl font-bold text-gray-800 text-center mb-6"><span data-i18n-en="Overall Statistics" data-i18n-ar="الإحصائيات العامة">Overall Statistics</span></h2>
                 <div id="statsContainer" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
                     <!-- Stats will be loaded here by JavaScript -->
                     <div class="bg-gray-50 p-4 rounded-lg">
-                        <p class="text-sm font-semibold text-gray-500 uppercase">Quizzes Completed</p>
+                        <p class="text-sm font-semibold text-gray-500 uppercase"><span data-i18n-en="Quizzes Completed" data-i18n-ar="الامتحانات المكتملة">Quizzes Completed</span></p>
                         <p id="quizzesCompleted" class="text-3xl font-bold text-purple-600">0</p>
                     </div>
                     <div class="bg-gray-50 p-4 rounded-lg">
-                        <p class="text-sm font-semibold text-gray-500 uppercase">Total Questions</p>
+                        <p class="text-sm font-semibold text-gray-500 uppercase"><span data-i18n-en="Total Questions" data-i18n-ar="إجمالي الأسئلة">Total Questions</span></p>
                         <p id="totalQuestionsAnswered" class="text-3xl font-bold text-purple-600">0</p>
                     </div>
                     <div class="bg-gray-50 p-4 rounded-lg">
-                        <p class="text-sm font-semibold text-gray-500 uppercase">Average Score</p>
+                        <p class="text-sm font-semibold text-gray-500 uppercase"><span data-i18n-en="Average Score" data-i18n-ar="متوسط الدرجة">Average Score</span></p>
                         <p id="averageScore" class="text-3xl font-bold text-purple-600">0%</p>
                     </div>
                 </div>
-             <div id="loadingStats" class="text-center text-gray-500 py-8">Loading stats...</div>
+             <div id="loadingStats" class="text-center text-gray-500 py-8"><span data-i18n-en="Loading stats..." data-i18n-ar="جارٍ تحميل الإحصائيات...">Loading stats...</span></div>
             </div>
         </div>
 
         <div id="changePasswordModal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
             <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full">
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Change Password</h3>
-                <p class="text-gray-600 mb-6">Enter your new password below.</p>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4"><span data-i18n-en="Change Password" data-i18n-ar="تغيير كلمة المرور">Change Password</span></h3>
+                <p class="text-gray-600 mb-6"><span data-i18n-en="Enter your new password below." data-i18n-ar="أدخل كلمة المرور الجديدة أدناه.">Enter your new password below.</span></p>
                 <form id="changePasswordForm">
-                    <input type="password" id="newProfilePassword" placeholder="New password" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500 mb-4">
+                    <input type="password" id="newProfilePassword" placeholder="New password" data-i18n-placeholder-en="New password" data-i18n-placeholder-ar="كلمة المرور الجديدة" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500 mb-4">
                     <div class="flex justify-end gap-3 mt-2">
-                        <button type="button" id="cancelChangePasswordBtn" class="py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg">Cancel</button>
-                        <button type="submit" id="submitChangePasswordBtn" class="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg">Update</button>
+                        <button type="button" id="cancelChangePasswordBtn" class="py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg"><span data-i18n-en="Cancel" data-i18n-ar="إلغاء">Cancel</span></button>
+                        <button type="submit" id="submitChangePasswordBtn" class="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg"><span data-i18n-en="Update" data-i18n-ar="تحديث">Update</span></button>
                     </div>
                 </form>
             </div>
@@ -290,6 +290,7 @@
     <script type="module">
    import { supabase } from './supabaseClient.js';
    import { initNotifications } from './notifications.js';
+import {setLabel} from './qz-payment-i18n.js';
 
    initNotifications();
 
@@ -384,7 +385,7 @@ function updateUserProfileIcon(user, userData) {
     
     // Replace the existing username element's container with the new HTML
     const usernameContainer = document.getElementById('dropdownUsername').parentNode;
-    usernameContainer.innerHTML = usernameHTML + '<p class="text-sm text-gray-500">View your profile</p>';
+    usernameContainer.innerHTML = usernameHTML + '<p class="text-sm text-gray-500"><span data-i18n-en="View your profile" data-i18n-ar="عرض ملفك الشخصي">View your profile</span></p>';
 }
 
         /**
@@ -531,7 +532,7 @@ function startActiveSessionHeartbeat() {
          */
       async function uploadProfilePhoto(file, user) {
     if (!file || !user) return;
-    dom.uploadStatus.textContent = 'Uploading...';
+    setLabel(dom.uploadStatus,"Uploading...","جارٍ رفع الصورة...");
     
     const fileExt = file.name.split('.').pop();
     const fileName = `${user.id}.${fileExt}`;
@@ -580,11 +581,11 @@ const { data: userData } = await supabase
 
 displayProfilePhoto(cacheBustedURL);
 updateUserProfileIcon(updatedUser, userData);
-dom.uploadStatus.textContent = 'Photo updated successfully!';
+setLabel(dom.uploadStatus,"Photo updated successfully!","تم تحديث الصورة بنجاح!");
 
     } catch (error) {
         console.error("Error uploading photo:", error);
-        dom.uploadStatus.textContent = 'Upload failed. Please try again.';
+        setLabel(dom.uploadStatus,"Upload failed. Please try again.","تعذّر رفع الصورة. حاول مجدداً.");
     }
 }
 
@@ -612,9 +613,9 @@ dom.uploadStatus.textContent = 'Photo updated successfully!';
         }
 
         dom.userEmail.textContent = user.email;
-        dom.userSpecialty.textContent = userData.speciality || 'Not specified';
+        setLabel(dom.userSpecialty,userData.speciality || 'Not specified',userData.speciality === 'Clinical Pharmacy'?'الصيدلة السريرية':userData.speciality || 'غير محدد');
         const creationTime = new Date(user.created_at);
-        dom.memberSince.textContent = creationTime.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        setLabel(dom.memberSince,creationTime.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),creationTime.toLocaleDateString('ar-IQ',{year:'numeric',month:'long',day:'numeric',numberingSystem:'latn'}));
 
      // Call the new RPC function to get the stats directly from the database
         const { data: stats, error: statsError } = await supabase.rpc('get_user_stats');
@@ -637,7 +638,7 @@ dom.uploadStatus.textContent = 'Photo updated successfully!';
 
     } catch (error) {
         console.error("Error loading user profile:", error);
-        dom.loadingStats.textContent = "Could not load profile data.";
+        setLabel(dom.loadingStats,"Could not load profile data.","تعذّر تحميل بيانات الملف الشخصي.");
     }
 }
 // --- In dashboard.html, replace your existing DOMContentLoaded listener ---
@@ -722,7 +723,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         changePasswordForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             submitChangePasswordBtn.disabled = true;
-            submitChangePasswordBtn.textContent = 'Updating...';
+            setLabel(submitChangePasswordBtn,"Updating...","جارٍ التحديث...");
             
             const newPassword = document.getElementById('newProfilePassword').value;
             
@@ -735,17 +736,17 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (error) throw error;
                 
                 changePasswordModal.classList.add('hidden');
-                passwordStatusMessage.textContent = 'Password updated successfully!';
+                setLabel(passwordStatusMessage,"Password updated successfully!","تم تحديث كلمة المرور بنجاح!");
                 passwordStatusMessage.className = 'text-sm mt-2 text-green-600 font-semibold block';
                 
             } catch (error) {
                 console.error("Update Password Error:", error);
-                passwordStatusMessage.textContent = 'Failed to update: ' + error.message;
+                setLabel(passwordStatusMessage,'Failed to update: '+error.message,'تعذّر تحديث كلمة المرور. حاول مجدداً.');
                 passwordStatusMessage.className = 'text-sm mt-2 text-red-600 font-semibold block';
                 changePasswordModal.classList.add('hidden'); 
             } finally {
                 submitChangePasswordBtn.disabled = false;
-                submitChangePasswordBtn.textContent = 'Update';
+                setLabel(submitChangePasswordBtn,"Update","تحديث");
             }
         });
 
@@ -758,7 +759,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 <script type="module" src="./subscription-modal.js"></script>
 
 <!-- My Library & Subscriptions -->
-<script type="module" src="./profile-library.js"></script>
+<script type="module" src="./profile-library.js?v=2"></script>
 
 
 </body>
