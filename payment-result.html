@@ -260,6 +260,7 @@ p {
 <script type="module">
 
 import { supabase } from './supabaseClient.js';
+import { trackPurchase } from './meta-tracking.js';
 
 const $ = id => document.getElementById(id);
 
@@ -355,6 +356,7 @@ function showPaymentStatus(row) {
     showReceipt(row);
 
     if (row.status === 'paid') {
+        if (row.provider === 'alqaseh' && row.alqaseh_environment === 'production') trackPurchase(row.request_id);
 
         state(
             'paid',
