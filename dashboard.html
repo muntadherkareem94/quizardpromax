@@ -72,7 +72,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Quizard">
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
-<link rel="stylesheet" href="/qz-language.css?v=3"><script defer src="/qz-i18n.js?v=3"></script><style>html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif}html[dir=rtl] .dropdown-item svg,html[dir=rtl] .dropdown-item img{margin-right:0;margin-inline-end:.75rem}html[dir=rtl] #profileDropdownMenu,html[dir=rtl] #notificationPanel{right:auto;left:0}html[dir=rtl] #searchInput{padding-left:.75rem;padding-right:2.5rem}html[dir=rtl] #searchInput~svg{right:0}html[dir=rtl] #searchInput::placeholder{text-align:right}html[dir=rtl] #searchInput{direction:auto}html[dir=rtl] .view-toggle-btn{line-height:1.55}html[dir=rtl] #customQuizForm label{gap:.4rem}html[dir=rtl] #customQuizForm .space-x-6{gap:1rem}html[dir=rtl] #customQuizForm .space-x-6>*{margin-left:0;margin-right:0}html[dir=rtl] #booksGrid h3,html[dir=rtl] #disciplinesGrid h3,html[dir=rtl] #flashcardsBooksGrid h3,html[dir=rtl] #flashcardsDisciplinesGrid h3,html[dir=rtl] #videosGrid h3{direction:ltr;unicode-bidi:isolate;text-align:start}html[dir=rtl] .qz-dashboard-lang{display:flex;justify-content:flex-start}@media(max-width:480px){header.container{padding-inline:10px}.qz-dashboard-lang .qz-language-control{padding:5px 7px}.qz-dashboard-lang .qz-language-control select{min-width:52px;font-size:12px}header.container .h-16{height:3rem}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
+<link rel="stylesheet" href="/qz-language.css?v=3"><script defer src="/qz-i18n.js?v=3"></script><style>html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif}html[dir=rtl] .dropdown-item svg,html[dir=rtl] .dropdown-item img{margin-right:0;margin-inline-end:.75rem}html[dir=rtl] #profileDropdownMenu,html[dir=rtl] #notificationPanel{right:auto;left:0}html[dir=rtl] #searchInput{padding-left:.75rem;padding-right:2.5rem}html[dir=rtl] .qz-search-icon{left:auto;right:0;padding-left:0;padding-right:.75rem}html[dir=rtl] #searchInput::placeholder{text-align:right}html[dir=rtl] .view-toggle-btn{line-height:1.55}html[dir=rtl] #customQuizForm label{gap:.4rem}html[dir=rtl] #customQuizForm .space-x-6{gap:1rem}html[dir=rtl] #customQuizForm .space-x-6>*{margin-left:0;margin-right:0}html[dir=rtl] #booksGrid h3,html[dir=rtl] #disciplinesGrid h3,html[dir=rtl] #flashcardsBooksGrid h3,html[dir=rtl] #flashcardsDisciplinesGrid h3,html[dir=rtl] #videosGrid h3{direction:ltr;unicode-bidi:isolate;text-align:start}html[dir=rtl] .qz-dashboard-lang{display:flex;justify-content:flex-start}@media(max-width:480px){header.container{padding-inline:10px}.qz-dashboard-lang .qz-language-control{padding:5px 7px}.qz-dashboard-lang .qz-language-control select{min-width:52px;font-size:12px}header.container .h-16{height:3rem}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
 </head>
 <body class="flex flex-col min-h-screen">
 <header class="container mx-auto max-w-4xl mt-8 bg-white shadow-md py-2 px-6 flex items-center justify-between z-20 rounded-xl">
@@ -81,21 +81,21 @@
         <a href="dashboard.html"><img src="images/logo.png" alt="Quizard Logo" class="h-16"></a>
     </div>
     <div class="flex-1 flex justify-end items-center space-x-3">
-       <a href="admin_dashboard.html" id="adminDashboardButton" class="header-icon-btn hidden" title="Admin Panel" style="display: none;">
+       <a href="admin_dashboard.html" id="adminDashboardButton" class="header-icon-btn hidden" title="Admin Panel" data-i18n-title-en="Admin Panel" data-i18n-title-ar="لوحة الإدارة" style="display: none;">
              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
        </a>
-      <a href="specialty_admin.html" id="specialtyAdminBtn" class="hidden w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition relative" title="Specialty Admin" style="display: none;">
+      <a href="specialty_admin.html" id="specialtyAdminBtn" class="hidden w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition relative" title="Specialty Admin" data-i18n-title-en="Specialty Admin" data-i18n-title-ar="إدارة الاختصاص" style="display: none;">
            <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
            <span id="specialtyAdminLabel" class="hidden"><span data-i18n-ar="إدارة الاختصاص" data-i18n-en="Specialty Admin">Specialty Admin</span></span>
        </a>
 
-       <button id="notificationButton" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition relative" title="Notifications">
+       <button id="notificationButton" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition relative" title="Notifications" data-i18n-title-en="Notifications" data-i18n-title-ar="الإشعارات">
     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
     <span id="notificationBadge" class="hidden absolute top-0 right-0 block h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white"></span>
 </button>
 
         <div class="relative">
-            <button id="profileDropdownButton" class="w-10 h-10 rounded-full bg-gray-200 flex justify-center items-center overflow-hidden" title="Account">
+            <button id="profileDropdownButton" class="w-10 h-10 rounded-full bg-gray-200 flex justify-center items-center overflow-hidden" title="Account" data-i18n-title-en="Account" data-i18n-title-ar="الحساب">
                 </button>
             
             <div class="absolute bottom-0 right-0 w-4 h-4 bg-gray-200 rounded-full flex items-center justify-center border-2 border-white pointer-events-none">
@@ -151,12 +151,12 @@
 </div>
             <div class="mb-8 max-w-2xl mx-auto">
                 <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <div class="qz-search-icon absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                         <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
                         </svg>
                     </div>
-                    <input type="text" id="searchInput" class="block w-full pl-10 pr-3 py-3 border border-transparent rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent sm:text-sm" placeholder="Search for books, disciplines, or chapters..." data-i18n-placeholder-en="Search for books, disciplines, or chapters..." data-i18n-placeholder-ar="ابحث عن الكتب أو المواضيع أو الفصول...">
+                    <input type="text" id="searchInput" dir="auto" class="block w-full pl-10 pr-3 py-3 border border-transparent rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent sm:text-sm" placeholder="Search for books, disciplines, or chapters..." data-i18n-placeholder-en="Search for books, disciplines, or chapters..." data-i18n-placeholder-ar="ابحث عن الكتب أو المواضيع أو الفصول...">
                 </div>
             </div>
 
@@ -2913,7 +2913,7 @@ async function loadAllData(user) {
             // NOW, initialize SlimSelect on the visible element
             sourcesSelector = new SlimSelect({
                 select: '#sourcesSelect',
-                settings: { placeholderText: 'Select sources...', searchPlaceholder: 'Search...' },
+                settings: { placeholderText: window.QzI18n.getLanguage()==='ar'?'اختر المصادر...':'Select sources...', searchPlaceholder: window.QzI18n.getLanguage()==='ar'?'ابحث...':'Search...' },
                 events: { afterChange: () => updateSourceSelectorLogic() }
             });
 
