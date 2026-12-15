@@ -3498,13 +3498,20 @@ async function loadChapterQuiz() {
         if (chapterError) throw new Error("Chapter not found.");
         dom.quizTitle.textContent = `Quiz for: Ch. ${chapterData.chapterNumber} - ${chapterData.name}`;
 
-        const { data: questionData, error: questionError } = await supabase
-            .from('questions')
-            .select('*')
-            .eq('chapter_id', chapterId)
-            .order('questionNumber', { ascending: true });
-            
-        if (questionError) throw questionError;
+        const questionData = [];
+        const pageSize = 1000;
+        for (let offset = 0; ; offset += pageSize) {
+            const { data, error } = await supabase
+                .from('questions')
+                .select('*')
+                .eq('chapter_id', chapterId)
+                .order('questionNumber', { ascending: true })
+                .order('id', { ascending: true })
+                .range(offset, offset + pageSize - 1);
+            if (error) throw error;
+            questionData.push(...(data || []));
+            if (!data || data.length < pageSize) break;
+        }
         quizData.questions = questionData.map(q => ({ ...q, bookId, chapterId, disciplineId: chapterData.discipline_id }));
     } catch (networkError) {
         console.warn("Network offline. Attempting to load chapter from local cache...", networkError);
@@ -3548,7 +3555,7 @@ async function loadBookQuiz() {
         let page = 0; const pageSize = 1000; let keepFetching = true;
 
         while (keepFetching) {
-            const { data, error } = await supabase.from('questions').select(selectFields).eq('book_id', bookId).range(page * pageSize, (page + 1) * pageSize - 1);
+            const { data, error } = await supabase.from('questions').select(selectFields).eq('book_id', bookId).order('id', { ascending: true }).range(page * pageSize, (page + 1) * pageSize - 1);
             if (error) throw error;
             if (data && data.length > 0) {
                 questionData = questionData.concat(data);
@@ -3598,7 +3605,7 @@ async function loadDisciplineQuiz() {
         let page = 0; const pageSize = 1000; let keepFetching = true;
 
         while (keepFetching) {
-            const { data, error } = await supabase.from('questions').select(selectFields).in('chapter_id', chapterIdsInOrder).range(page * pageSize, (page + 1) * pageSize - 1);
+            const { data, error } = await supabase.from('questions').select(selectFields).in('chapter_id', chapterIdsInOrder).order('id', { ascending: true }).range(page * pageSize, (page + 1) * pageSize - 1);
             if (error) throw error;
             if (data && data.length > 0) {
                 questionData = questionData.concat(data);
