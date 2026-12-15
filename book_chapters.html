@@ -802,10 +802,10 @@ async function loadBookAndChapters() {
     const paintChapters = (bookData, chaptersWithAccess, questions, allHistory) => {
         // Set Titles
         if (targetMode === 'flashcards') {
-            dom.bookTitle.textContent = `Flashcards: ${bookData.title}`;
+            setLabel(dom.bookTitle,`Flashcards: ${bookData.title}`,`البطاقات التعليمية: ${bookData.title}`);
             if (dom.bookQuizButton) dom.bookQuizButton.classList.add('hidden');
         } else {
-            dom.bookTitle.textContent = bookData.title;
+            setLabel(dom.bookTitle,bookData.title,bookData.title);
         }
 
         currentBookChapters = chaptersWithAccess || [];
