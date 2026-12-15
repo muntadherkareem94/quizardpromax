@@ -518,11 +518,11 @@ ${renewButton}
     }
 
     items.push(`
-        <a href="dashboard.html"
+        <button type="button" data-qz-explore-plans
            class="inline-block px-4 py-2 rounded-lg
                   bg-blue-600 text-white font-semibold text-sm">
             ${label("Explore Subscription Plans","تصفّح خطط الاشتراك")}
-        </a>
+        </button>
     `);
 
     container.innerHTML = items.join('');
@@ -868,6 +868,17 @@ $('qzLibraryPlans').addEventListener('click', async event => {
     } finally {
         button.disabled = false;
     }
+});
+
+// Open the existing plan-only subscription window without navigating away.
+$('qzLibraryPlans').addEventListener('click', event => {
+    const button = event.target.closest('[data-qz-explore-plans]');
+    if (!button || button.disabled) return;
+    if (typeof window.openSubscriptionModal !== 'function') {
+        window.alert(tr('The subscription window is unavailable. Please refresh the page.','نافذة الاشتراك غير متاحة. حدّث الصفحة.'));
+        return;
+    }
+    window.openSubscriptionModal(null, 'premium', 3);
 });
 
 setTab('books');

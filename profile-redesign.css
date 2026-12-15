@@ -67,29 +67,11 @@ main.qz-profile-main {
     margin-bottom: 20px !important;
 }
 
-#profileTitleContainer::before {
-    content: "QUIZARD ACCOUNT";
-    display: block;
-    color: #17354a;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.7px;
-    margin-bottom: 8px;
-}
-
 #profileTitleContainer h1 {
     font-size: clamp(26px, 3vw, 34px);
     font-weight: 800;
     color: #ffffff;
     line-height: 1.2;
-}
-
-#profileTitleContainer::after {
-    content: "Your account, subscriptions and learning activity";
-    display: block;
-    color: #17354a;
-    font-size: 14px;
-    margin-top: 8px;
 }
 
 /* Profile picture card */
@@ -605,8 +587,6 @@ main.qz-profile-main {
 }
 
 /* Match the original Quizard palette; profile-only RTL polish. */
-html[dir="rtl"] #profileTitleContainer::before{content:"حساب كويزارد";letter-spacing:normal;font-family:"Tajawal",Arial,sans-serif;font-size:13px}
-html[dir="rtl"] #profileTitleContainer::after{content:"حسابك، اشتراكاتك ونشاطك التعليمي";font-family:"Tajawal",Arial,sans-serif}
 .qz-profile-page > .space-y-4.mb-10 > .flex.items-center > span:first-child{font-size:14px;color:#496477}
 #userEmail,#userSpecialty,#memberSince{font-size:14px;text-align:start}
 html[dir="rtl"] #userEmail{text-align:right}
