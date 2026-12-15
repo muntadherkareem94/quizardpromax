@@ -577,6 +577,25 @@ serve(async (req) => {
       return jsonResponse({ error: "Only POST requests are allowed." }, 405);
     }
  
+    // Only the project administrator may spend shared AI-provider credits.
+    const token = req.headers.get("authorization")?.match(/^Bearer\s+([^\s]+)$/i)?.[1];
+    if (!token) return jsonResponse({ error: "Authentication required." }, 401);
+    const supabaseUrl = Deno.env.get("SUPABASE_URL");
+    const anon = Deno.env.get("SUPABASE_ANON_KEY");
+    const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!supabaseUrl || !anon || !service) return jsonResponse({error:"Service unavailable."},503);
+    const identity = await fetch(supabaseUrl + "/auth/v1/user", {headers:{apikey:anon,Authorization:"Bearer "+token},redirect:"error",signal:AbortSignal.timeout(10000)});
+    if (!identity.ok) { await identity.body?.cancel(); return jsonResponse({error:"Invalid session."},401); }
+    const user = await identity.json();
+    if (typeof user.id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(user.id)) return jsonResponse({error:"Invalid session."},401);
+    const profileUrl = new URL(supabaseUrl + "/rest/v1/users");
+    profileUrl.searchParams.set("id","eq."+user.id);
+    profileUrl.searchParams.set("select","role");
+    const profileRes = await fetch(profileUrl,{headers:{apikey:service,Authorization:"Bearer "+service},redirect:"error",signal:AbortSignal.timeout(10000)});
+    if (!profileRes.ok) { await profileRes.body?.cancel(); return jsonResponse({error:"Authorization unavailable."},503); }
+    const profiles = await profileRes.json();
+    if (!Array.isArray(profiles) || profiles.length !== 1 || profiles[0].role !== "admin") return jsonResponse({error:"Administrator required."},403);
+
     const body = await req.json();
  
     let pdfBase64 = body?.pdfBase64;
@@ -659,7 +678,7 @@ serve(async (req) => {
         attempts.push({
           provider,
           status,
-          error: message.slice(0, 2000),
+          error: "Provider request failed (HTTP " + status + ").",
         });
  
         // If user manually selected one provider, do not fallback.
@@ -667,7 +686,7 @@ serve(async (req) => {
           return jsonResponse({
             error: `${provider} failed.`,
             status,
-            details: message,
+            details: "Provider request failed; check the configured provider and quota.",
             attempts,
           }, status === 401 ? 500 : status);
         }
@@ -691,7 +710,7 @@ serve(async (req) => {
  
   } catch (error) {
     return jsonResponse({
-      error: error instanceof Error ? error.message : String(error),
+      error: "Unable to process PDF.",
     }, 500);
   }
 });
