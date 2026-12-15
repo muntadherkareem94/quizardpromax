@@ -27,7 +27,7 @@ function formatDate(value) {
     const date = new Date(value);
 
     return Number.isFinite(date.getTime())
-        ? label(date.toLocaleString('en-GB'),date.toLocaleString('ar-IQ',{numberingSystem:'latn'}))
+        ? label(date.toLocaleString(),date.toLocaleString('ar-IQ',{numberingSystem:'latn'}))
         : label('Unknown date','تاريخ غير معروف');
 }
 
