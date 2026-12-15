@@ -415,6 +415,7 @@
 
        // --- Supabase SDK Import ---
 import { supabase } from './supabaseClient.js';
+import { trackRegistration } from './meta-tracking.js';
 
 
 
@@ -2654,6 +2655,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (isSessionValid) {
             // If the session is valid, proceed to load the dashboard.
             currentUser = session.user;
+            void trackRegistration(currentUser.id);
 loadDisciplines();
 loadBooksAndVideos();
             // Fetch user data from the 'users' table (Now fetching role and speciality too!)
