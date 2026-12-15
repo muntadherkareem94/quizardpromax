@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="view-transition" content="same-origin">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Quizard - Store</title>
     
     <link rel="stylesheet" href="tailwind.css">
     <link rel="stylesheet" href="main-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     
     
@@ -685,7 +687,7 @@ function renderStoreItems(itemsToRender, userData) {
         card.innerHTML = `
             <div class="p-6 flex flex-col flex-grow">
                 <div class="relative h-48 overflow-hidden bg-gray-200 flex items-center justify-center mb-4 rounded-lg">
-                    <img src="${item.image || item.thumbnail_url}" alt="${item.title}" class="w-full h-full object-contain">
+                    <img loading="lazy" decoding="async" src="${item.image || item.thumbnail_url}" alt="${item.title}" class="w-full h-full object-contain">
                     ${badgeHTML}
                 </div>
                 <h3 class="text-xl font-bold text-gray-800 mb-2">${item.title}</h3>
