@@ -1,6 +1,7 @@
 
 
 import { supabase } from './supabaseClient.js';
+import { trackCheckout } from './meta-tracking.js';
 import './standalone-book-checkout.js';
 
 
@@ -2022,6 +2023,7 @@ async function startCardCheckout(planSlug, button) {
             throw Error('Invalid payment gateway URL.');
         }
 
+        await trackCheckout(data.request_id);
         window.location.assign(checkout.href);
         redirecting = true;
 
