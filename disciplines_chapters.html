@@ -879,7 +879,7 @@ async function loadAllData(user) {
 
     if (dom.disciplineTitle && disciplineName) {
         const targetMode = urlParams.get('target') || 'quiz';
-        dom.disciplineTitle.textContent = targetMode === 'flashcards' ? `Flashcards: ${disciplineName}` : disciplineName;
+        setLabel(dom.disciplineTitle,targetMode==='flashcards'?`Flashcards: ${disciplineName}`:disciplineName,targetMode==='flashcards'?`البطاقات التعليمية: ${disciplineName}`:disciplineName);
         dom.disciplineTitle.dataset.id = disciplineId;
         if (targetMode === 'flashcards' && dom.disciplineQuizButton) {
             dom.disciplineQuizButton.classList.add('hidden');
@@ -1413,7 +1413,7 @@ const currentDisciplineName = urlParams.get('name') || (dom.disciplineTitle?.tex
 
 // Make sure the title element carries the ID (so nothing becomes undefined)
 if (dom.disciplineTitle) {
-    dom.disciplineTitle.textContent = currentDisciplineName;
+    setLabel(dom.disciplineTitle,currentDisciplineName,currentDisciplineName);
     dom.disciplineTitle.dataset.id = currentDisciplineId || '';
 }
 
