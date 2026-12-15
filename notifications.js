@@ -1,4 +1,5 @@
 import { supabase } from './supabaseClient.js';
+import {tr,label} from './qz-payment-i18n.js';
 
 let notificationsInitialized = false;
 
@@ -53,7 +54,7 @@ function buildNotificationDropdown(notificationButton) {
 
     dropdown.innerHTML = `
         <div class="p-3 border-b border-gray-100">
-            <h3 class="text-sm font-bold text-sky-500">Notifications</h3>
+            <h3 class="text-sm font-bold text-sky-500">${label("Notifications","الإشعارات")}</h3>
         </div>
         <div id="notificationList" class="max-h-96 overflow-y-auto"></div>
     `;
@@ -100,7 +101,7 @@ async function fetchAndDisplayNotifications(elements) {
 
     if (notifications.length === 0) {
         notificationList.innerHTML = `
-            <p class="p-4 text-sm text-gray-500 text-center">You have no notifications.</p>
+            <p class="p-4 text-sm text-gray-500 text-center">${label("You have no notifications.","لا توجد إشعارات.")}</p>
         `;
         return;
     }
@@ -129,7 +130,7 @@ async function fetchAndDisplayNotifications(elements) {
         notifElement.innerHTML = `
             <div class="min-w-0">
                 <p class="${isUnread ? 'font-bold text-gray-900' : 'font-medium text-gray-700'}">${notification.content}</p>
-                <p class="text-xs text-gray-500 mt-1">${new Date(notification.created_at).toLocaleString()}</p>
+                <p class="text-xs text-gray-500 mt-1">${label(new Date(notification.created_at).toLocaleString(),new Date(notification.created_at).toLocaleString("ar-IQ",{numberingSystem:"latn"}))}</p>
             </div>
         `;
 
@@ -160,7 +161,7 @@ function setupNotificationClickHandler(elements) {
 
             if (error) {
                 console.error('Error marking notification as read:', error);
-                alert('Could not update notification status.');
+                alert(tr('Could not update notification status.','تعذّر تحديث حالة الإشعار.'));
                 return;
             }
 
