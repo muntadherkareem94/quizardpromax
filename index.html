@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-default-lang="en" data-title-ar="كويزارد | تسجيل الدخول" data-title-en="Quizard - Welcome">
 <head>
     <meta charset="UTF-8">
     <meta name="view-transition" content="same-origin">
@@ -93,6 +93,9 @@
     }
 </style>
 <meta name="referrer" content="strict-origin">
+<style id="qz-auth-language-css">
+.qz-auth-languages{display:flex;justify-content:center;gap:4px;direction:ltr;margin:0 auto 18px;width:max-content;max-width:100%;padding:4px;border:1px solid #d5e8ef;border-radius:12px;background:#eff7fa}.qz-auth-languages button{min-height:36px;padding:5px 16px;border:0;border-radius:8px;color:#245a72;font-weight:700;background:transparent;cursor:pointer}.qz-auth-languages button[aria-pressed=true]{color:white;background:#4338ca}.qz-auth-languages button:focus-visible{outline:2px solid #3da0be;outline-offset:3px}html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif}html[dir=rtl] label{text-align:right}html[dir=rtl] .text-right{text-align:left}html[dir=rtl] select{background-position:left .75rem center;padding-left:2.5rem;padding-right:1rem}input[type=email],input[type=password]{text-align:left}#messageBox{overflow-wrap:anywhere}
+</style><script defer src="/qz-i18n.js"></script><script defer src="/qz-auth-i18n.js"></script>
 </head>
 
 <body class="flex flex-col min-h-screen">
@@ -111,11 +114,11 @@
                  style="height:65px; margin:0 auto 20px;">
 
             <p style="font-weight:600; color:#1f2937;
-                      margin-bottom:10px;">
+                      margin-bottom:10px;" data-i18n-ar="جارٍ التحقق من جلستك..." data-i18n-en="Checking your session...">
                 Checking your session...
             </p>
 
-            <p style="color:#6b7280; font-size:14px;">
+            <p style="color:#6b7280; font-size:14px;" data-i18n-ar="جارٍ الاتصال الآمن. قد يستغرق ذلك وقتاً أطول إذا كان اتصال الإنترنت بطيئاً." data-i18n-en="Connecting securely. If your internet is slow, this may take longer than usual.">
                 Connecting securely. If your internet is slow,
                 this may take longer than usual.
             </p>
@@ -125,63 +128,63 @@
 
     <main class="flex-grow flex justify-center items-center p-4" style="background-color: #3da0be;">
         <div class="bg-white p-8 sm:p-12 rounded-2xl shadow-xl max-w-sm w-full">
-            <div class="text-center mb-8">
+            <div class="text-center mb-8"><div class="qz-auth-languages" role="group" aria-label="Language / اللغة"><button type="button" lang="en" data-qz-lang="en" aria-pressed="true">English</button><button type="button" lang="ar" data-qz-lang="ar" aria-pressed="false">عربي</button></div>
               <img src="images/logo.png" alt="Quizard Logo" class="h-20 mx-auto mb-4" onerror="this.onerror=null;this.src='https://placehold.co/150x80/FFFFFF/3da0be?text=Quizard';">
-                <p class="text-gray-600">Please log in to continue</p>
+                <p class="text-gray-600" data-i18n-ar="سجّل الدخول للمتابعة" data-i18n-en="Please log in to continue">Please log in to continue</p>
             </div>
 
             <form id="loginForm" class="space-y-6">
                 <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1" data-i18n-ar="البريد الإلكتروني" data-i18n-en="Email">Email</label>
                     <input type="email" id="email" name="email" required
-                           class="mt-1 block w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm transition duration-150 ease-in-out placeholder-gray-400 focus:outline-none">
+                           class="mt-1 block w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm transition duration-150 ease-in-out placeholder-gray-400 focus:outline-none" dir="ltr">
                 </div>
 
                 <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1" data-i18n-ar="كلمة المرور" data-i18n-en="Password">Password</label>
                     <input type="password" id="password" name="password" required
-                           class="mt-1 block w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm transition duration-150 ease-in-out placeholder-gray-400 focus:outline-none">
+                           class="mt-1 block w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500 sm:text-sm transition duration-150 ease-in-out placeholder-gray-400 focus:outline-none" dir="ltr">
                 </div>
                 
                 <div class="text-right">
-                    <a href="#" id="forgotPasswordLink" class="text-sm font-medium" style="color: #3da0be;">Forgot Password?</a>
+                    <a href="#" id="forgotPasswordLink" class="text-sm font-medium" style="color: #3da0be;" data-i18n-ar="نسيت كلمة المرور؟" data-i18n-en="Forgot Password?">Forgot Password?</a>
                 </div>
 
                 <button type="submit" id="submitButton"
-                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-lg font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-700 hover:from-purple-700 hover:to-indigo-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition duration-300 ease-in-out transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-wait">
+                        class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-lg font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-700 hover:from-purple-700 hover:to-indigo-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition duration-300 ease-in-out transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-wait" data-i18n-ar="تسجيل الدخول" data-i18n-en="Log In">
                     Log In
                 </button>
             </form>
 
                         <div class="text-center mt-6">
                 <p class="text-sm text-gray-600">
-                    Don't have an account?
-                    <a href="signup.html" class="font-medium" style="color: #3da0be;">
+                    <span data-i18n-ar="ليس لديك حساب؟" data-i18n-en="Don&#39;t have an account?">Don&#39;t have an account?</span>
+                    <a href="signup.html" class="font-medium" style="color: #3da0be;" data-i18n-ar="إنشاء حساب" data-i18n-en="Sign Up">
                         Sign Up
                     </a>
                 </p>
             </div>
 
             <div id="verificationMessage" class="hidden mt-6 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg relative" role="alert">
-                <strong class="font-bold">Success!</strong>
-                <span class="block sm:inline">Email verified successfully. You can now log in.</span>
+                <strong class="font-bold" data-i18n-ar="تم بنجاح!" data-i18n-en="Success!">Success!</strong>
+                <span class="block sm:inline" data-i18n-ar="تم تأكيد بريدك الإلكتروني بنجاح. يمكنك تسجيل الدخول الآن." data-i18n-en="Email verified successfully. You can now log in.">Email verified successfully. You can now log in.</span>
             </div>
 
             <div id="messageBox" class="hidden mt-6 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative" role="alert">
-                <strong class="font-bold">Error!</strong>
+                <strong class="font-bold" data-i18n-ar="خطأ!" data-i18n-en="Error!">Error!</strong>
                 <span class="block sm:inline" id="messageText"></span>
             </div>
         </div>
 
         <div id="forgotPasswordModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
             <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full">
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Reset Password</h3>
-                <p class="text-gray-600 mb-6">Enter your email address and we'll send you a link to reset your password.</p>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4" data-i18n-ar="إعادة تعيين كلمة المرور" data-i18n-en="Reset Password">Reset Password</h3>
+                <p class="text-gray-600 mb-6" data-i18n-ar="أدخل بريدك الإلكتروني وسنرسل إليك رابطاً لإعادة تعيين كلمة المرور." data-i18n-en="Enter your email address and we&#39;ll send you a link to reset your password.">Enter your email address and we'll send you a link to reset your password.</p>
                 <form id="resetPasswordForm">
-                    <input type="email" id="resetEmail" placeholder="Your email address" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500">
+                    <input type="email" id="resetEmail" placeholder="Your email address" data-i18n-placeholder-ar="بريدك الإلكتروني" data-i18n-placeholder-en="Your email address" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500" dir="ltr">
                     <div class="flex justify-end gap-3 mt-6">
-                        <button type="button" id="cancelResetBtn" class="py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg">Cancel</button>
-                        <button type="submit" class="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg">Send Link</button>
+                        <button type="button" id="cancelResetBtn" class="py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg" data-i18n-ar="إلغاء" data-i18n-en="Cancel">Cancel</button>
+                        <button type="submit" class="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg" data-i18n-ar="إرسال الرابط" data-i18n-en="Send Link">Send Link</button>
                     </div>
                 </form>
 </div>
@@ -189,12 +192,12 @@
 
         <div id="newPasswordModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
             <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full">
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Set New Password</h3>
-                <p class="text-gray-600 mb-6">Please enter your new password below.</p>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4" data-i18n-ar="تعيين كلمة مرور جديدة" data-i18n-en="Set New Password">Set New Password</h3>
+                <p class="text-gray-600 mb-6" data-i18n-ar="أدخل كلمة المرور الجديدة أدناه." data-i18n-en="Please enter your new password below.">Please enter your new password below.</p>
                 <form id="newPasswordForm">
-                    <input type="password" id="newPasswordInput" placeholder="New password" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500">
+                    <input type="password" id="newPasswordInput" placeholder="New password" data-i18n-placeholder-ar="كلمة المرور الجديدة" data-i18n-placeholder-en="New password" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-purple-500 focus:border-purple-500" dir="ltr">
                     <div class="flex justify-end mt-6">
-                        <button type="submit" class="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg">Update Password</button>
+                        <button type="submit" class="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg" data-i18n-ar="تحديث كلمة المرور" data-i18n-en="Update Password">Update Password</button>
                     </div>
                 </form>
             </div>
@@ -206,24 +209,24 @@
         <div class="container mx-auto px-4">
         
 <nav class="flex flex-wrap justify-center items-center gap-x-5 gap-y-3 mb-5 text-sm font-medium" aria-label="Quizard information">
-    <a href="quizard-info.html#about" class="text-white hover:underline">
+    <a href="quizard-info.html#about" class="text-white hover:underline" data-i18n-ar="من نحن" data-i18n-en="About Us">
         About Us
     </a>
-    <a href="quizard-info.html#contact" class="text-white hover:underline">
+    <a href="quizard-info.html#contact" class="text-white hover:underline" data-i18n-ar="اتصل بنا" data-i18n-en="Contact Us">
         Contact Us
     </a>
-    <a href="quizard-info.html#terms" class="text-white hover:underline">
+    <a href="quizard-info.html#terms" class="text-white hover:underline" data-i18n-ar="الشروط والأحكام" data-i18n-en="Terms &amp; Conditions">
         Terms &amp; Conditions
     </a>
-    <a href="quizard-info.html#privacy" class="text-white hover:underline">
+    <a href="quizard-info.html#privacy" class="text-white hover:underline" data-i18n-ar="سياسة الخصوصية" data-i18n-en="Privacy Policy">
         Privacy Policy
     </a>
-    <a href="quizard-info.html#refunds" class="text-white hover:underline">
+    <a href="quizard-info.html#refunds" class="text-white hover:underline" data-i18n-ar="الاسترداد والإلغاء" data-i18n-en="Refund &amp; Cancellation">
         Refund &amp; Cancellation
     </a>
 </nav>
 <p class="text-white text-sm mb-4">
-    Support:
+    <span data-i18n-ar="الدعم:" data-i18n-en="Support:">Support:</span>
     <a href="mailto:quizardpro@gmail.com" class="underline">
         quizardpro@gmail.com
     </a>
@@ -293,9 +296,9 @@ if ('serviceWorker' in navigator) {
 
     // --- UI Functions ---
     function showMessage(message, isError = true) {
-        messageText.textContent = message;
+        window.QzAuthUI.set(messageText, message);
         messageBox.className = `mt-6 px-4 py-3 rounded-lg relative ${isError ? 'bg-red-100 border-red-400 text-red-700' : 'bg-green-100 border-green-400 text-green-700'}`;
-        messageBox.querySelector('strong').textContent = isError ? 'Error!' : 'Success!';
+        window.QzAuthUI.set(messageBox.querySelector('strong'), isError ? 'Error!' : 'Success!');
         messageBox.classList.remove('hidden');
     }
 
@@ -462,7 +465,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     loginForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         submitButton.disabled = true;
-        submitButton.textContent = 'Logging In...';
+        window.QzAuthUI.set(submitButton, 'Logging In...');
         messageBox.classList.add('hidden');
 
         const email = loginForm.email.value.trim();
@@ -583,7 +586,7 @@ await manageActiveSession(data.user);
     showMessage(friendlyMessage);
 
     submitButton.disabled = false;
-    submitButton.textContent = 'Log In';
+    window.QzAuthUI.set(submitButton, 'Log In');
 }
     });
 
@@ -632,7 +635,7 @@ showMessage("Could not send reset link. Please check the email address.");
             
         } catch (error) {
             console.error("Update Password Error:", error);
-            showMessage("Failed to update password: " + error.message);
+            showMessage("Failed to update password. Please try again.");
         }
     });
 </script>
