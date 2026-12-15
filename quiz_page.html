@@ -4521,7 +4521,7 @@ function updateQuizGoalMiniLegend() {
         return;
     }
 
-    miniText.textContent = `${todayAnswered}/${todayTarget} (${todayPercent}%)`;
+    setLabel(miniText,`${todayAnswered}/${todayTarget} (${todayPercent}%)`,`${todayAnswered}/${todayTarget} (${todayPercent}%)`);
 }
 
 function getQuizGoalTodayRangeIso() {
