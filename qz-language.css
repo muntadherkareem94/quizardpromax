@@ -20,3 +20,15 @@
 .qz-language-toggle:focus-visible{outline:2px solid #4338ca;outline-offset:3px}
 @media(max-width:480px){.qz-language-toggle{width:80px;height:34px;font-size:11px}.qz-language-toggle [lang="ar"]{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.qz-language-toggle,.qz-language-toggle:before{transition:none}}
+
+/* Navigation stays in its original English physical order in both languages. */
+html[dir] header.qz-fixed-header{direction:ltr}
+html[dir] header.qz-fixed-header .space-x-3{gap:.75rem}
+html[dir] header.qz-fixed-header .space-x-3>*{margin-left:0!important;margin-right:0!important}
+html[dir] header.qz-fixed-header #profileDropdownMenu{right:0!important;left:auto!important}
+html[dir=rtl] header.qz-fixed-header #profileDropdownMenu,
+html[dir=rtl] header.qz-fixed-header #notificationDropdown{direction:rtl;text-align:right}
+html[dir] header.qz-fixed-header #headerBackBtn svg,
+html[dir] header.qz-fixed-header #backToChaptersButton svg,
+html[dir] header.qz-fixed-header a[title] svg{transform:none!important}
+@media(max-width:480px){html[dir] header.qz-fixed-header .space-x-3{gap:.4rem}}
