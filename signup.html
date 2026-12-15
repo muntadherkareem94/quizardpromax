@@ -32,6 +32,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Quizard">
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
+<meta name="referrer" content="strict-origin">
 </head>
 <body class="flex justify-center items-center min-h-screen p-4" style="background-color: #3da0be;">
 
@@ -271,6 +272,7 @@ if (isExistingUser) {
     return;
 }
 
+void import('./meta-tracking.js').then(m=>m.noteRegistration(authData.user.id)).catch(()=>{});
 console.log('User created in Supabase Auth:', authData.user.id);
 console.log('User profile will be created automatically by SQL trigger.');
 
@@ -294,5 +296,6 @@ submitButton.textContent = 'Sign Up';
         }
     });
 </script>
+<script type="module" src="./meta-tracking.js"></script>
 </body>
 </html>
