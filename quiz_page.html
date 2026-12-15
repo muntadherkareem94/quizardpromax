@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-default-lang="en" data-title-en="Quizard - Quiz" data-title-ar="كويزارد | الامتحان">
 <head>
     <meta charset="UTF-8">
     <meta name="view-transition" content="same-origin">
@@ -1253,15 +1253,16 @@ body.hl-mode-on .hl-target {
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Quizard">
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/qz-language.css?v=5"><script defer src="/qz-i18n.js?v=4"></script><style>html[dir=rtl] body{font-family:Inter,"Tajawal",Arial,sans-serif}html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select{font-family:inherit}html[dir=rtl] #profileDropdownMenu{right:auto;left:0}html[dir=rtl] .dropdown-item svg,html[dir=rtl] .dropdown-item img{margin-right:0;margin-inline-end:.75rem}html[dir=rtl] #headerBackBtn svg,html[dir=rtl] #backToChaptersButton svg{transform:scaleX(-1)}html[dir=rtl] #questionDisplay,html[dir=rtl] #optionsContainer,html[dir=rtl] #explanationText,html[dir=rtl] .question-content,html[dir=rtl] .explanation-content{direction:ltr;text-align:left;font-family:Inter,Arial,sans-serif;unicode-bidi:isolate}html[dir=rtl] .question-content *,html[dir=rtl] .explanation-content *{font-family:inherit}html[dir=rtl] #optionsContainer .option-text{direction:ltr;text-align:left} @media(max-width:480px){header .qz-language-toggle{width:72px}header .h-16{height:3rem}header{padding-inline:10px!important}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
 </head>
 <body>
     <!-- Header -->
 <div class="container mx-auto max-w-4xl px-4 mt-8">
     <header class="bg-white shadow-md py-2 px-6 flex items-center justify-between z-20 rounded-xl">
-        <div class="flex-1">
+        <div class="flex-1 flex items-center gap-2">
              <button id="backToChaptersButton" class="text-gray-600 hover:text-purple-600">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-            </button>
+            </button><button type="button" class="qz-language-toggle" data-qz-language-toggle data-current-lang="en" aria-label="Arabic language / اللغة العربية" aria-pressed="false"><span lang="en">EN</span><span lang="ar">عربي</span></button>
         </div>
 
         <div class="flex-shrink-0">
@@ -1271,12 +1272,12 @@ body.hl-mode-on .hl-target {
         <div class="flex-1 flex justify-end items-center space-x-3">
             <div id="timerDisplay" class="hidden text-lg font-bold text-purple-700 bg-purple-100 px-3 py-1 rounded-lg"></div>
 
-            <button id="notificationButton" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition" title="Notifications">
+            <button id="notificationButton" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition" title="Notifications" data-i18n-title-en="Notifications" data-i18n-title-ar="الإشعارات">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
             </button>
 
             <div class="relative">
-                <button id="profileDropdownButton" class="w-10 h-10 rounded-full bg-gray-200 flex justify-center items-center overflow-hidden" title="Account"></button>
+                <button id="profileDropdownButton" class="w-10 h-10 rounded-full bg-gray-200 flex justify-center items-center overflow-hidden" title="Account" data-i18n-title-en="Account" data-i18n-title-ar="الحساب"></button>
                 <div class="absolute bottom-0 right-0 w-4 h-4 bg-gray-200 rounded-full flex items-center justify-center border-2 border-white pointer-events-none">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -1286,31 +1287,31 @@ body.hl-mode-on .hl-target {
                      <a href="user_profile.html" class="flex items-center p-3 hover:bg-gray-100 rounded-lg">
                         <div id="dropdownProfileImage" class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden mr-4 flex-shrink-0"></div>
                         <div>
-                            <p id="dropdownUsername" class="font-semibold text-gray-800 break-all">Loading...</p>
-                            <p class="text-sm text-gray-500">View your profile</p>
+                            <p id="dropdownUsername" class="font-semibold text-gray-800 break-all"><span data-i18n-en="Loading..." data-i18n-ar="جارٍ التحميل...">Loading...</span></p>
+                            <p class="text-sm text-gray-500"><span data-i18n-en="View your profile" data-i18n-ar="عرض ملفك الشخصي">View your profile</span></p>
                         </div>
                     </a>
                     <hr class="my-2">
                     <a href="dashboard.html" class="dropdown-item">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
-                        <span>Dashboard</span>
+                        <span><span data-i18n-en="Dashboard" data-i18n-ar="لوحة التحكم">Dashboard</span></span>
                     </a>
                     <a href="performance_analytics.html" class="dropdown-item">
                         <img src="images/performance-analysis.png" alt="Performance Analytics" class="h-6 w-6 mr-3">
-                        <span>Performance Analytics</span>
+                        <span><span data-i18n-en="Performance Analytics" data-i18n-ar="تحليل الأداء">Performance Analytics</span></span>
                     </a>
                     <a href="#" class="dropdown-item">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                        <span>Settings</span>
+                        <span><span data-i18n-en="Settings" data-i18n-ar="الإعدادات">Settings</span></span>
                     </a>
                     <a href="store.html" class="dropdown-item">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                        <span>Store</span>
+                        <span><span data-i18n-en="Store" data-i18n-ar="المتجر">Store</span></span>
                     </a>
                     <hr class="my-2">
                     <button id="logoutButton" class="dropdown-item w-full text-left">
                          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
-                        <span>Log Out</span>
+                        <span><span data-i18n-en="Log Out" data-i18n-ar="تسجيل الخروج">Log Out</span></span>
                     </button>
                 </div>
             </div>
@@ -1324,12 +1325,12 @@ body.hl-mode-on .hl-target {
         <!-- Main card for quiz content -->
        <div id="main-quiz-card" class="bg-white rounded-2xl shadow-xl p-4 md:p-8 min-h-[70vh] flex flex-col">
 
-            <h2 id="quizTitle" class="text-2xl md:text-3xl font-extrabold text-gray-800 mb-6 text-center">Loading Quiz...</h2>
+            <h2 id="quizTitle" class="text-2xl md:text-3xl font-extrabold text-gray-800 mb-6 text-center"><span data-i18n-en="Loading Quiz..." data-i18n-ar="جارٍ تحميل الامتحان...">Loading Quiz...</span></h2>
             
             <!-- Progress Stats Section -->
 <div id="progressStatsContainer" class="flex flex-col sm:flex-row justify-between items-center mb-6 w-full gap-4">
     <div class="w-full sm:w-auto flex-grow mr-0 sm:mr-8 mb-4 sm:mb-0">
-        <div class="text-sm font-semibold text-gray-700 mb-2">Progress: <span id="currentQuestionNumber">0</span> / <span id="totalQuestions">0</span></div>
+        <div class="text-sm font-semibold text-gray-700 mb-2"><span data-i18n-en="Progress:" data-i18n-ar="التقدم:">Progress:</span> <span id="currentQuestionNumber">0</span> / <span id="totalQuestions">0</span></div>
         <div class="w-full bg-gray-200 rounded-full h-3">
             <div id="progressBar" class="bg-purple-600 h-3 rounded-full transition-all" style="width: 0%;"></div>
         </div>
@@ -1366,7 +1367,7 @@ body.hl-mode-on .hl-target {
 
  
     <!-- Note (TOP) -->
-    <button id="noteIcon" class="functional-icon text-gray-400" title="Add/Edit Note">
+    <button id="noteIcon" class="functional-icon text-gray-400" title="Add/Edit Note" data-i18n-title-en="Add/Edit Note" data-i18n-title-ar="إضافة أو تعديل ملاحظة">
         <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536
@@ -1380,7 +1381,7 @@ body.hl-mode-on .hl-target {
         type="button"
         class="functional-icon text-gray-400"
         style="order: 99;"
-        title="Voice Quiz Assistant - Coming Soon"
+        title="Voice Quiz Assistant - Coming Soon" data-i18n-title-en="Voice Quiz Assistant - Coming Soon" data-i18n-title-ar="المساعد الصوتي للامتحان — قريباً"
         aria-label="Voice Quiz Assistant - Coming Soon"
         disabled
     >
@@ -1403,7 +1404,7 @@ body.hl-mode-on .hl-target {
 
     <!-- Flag -->
 
-    <button id="flagIcon" class="functional-icon text-gray-400" title="Flag for Review">
+    <button id="flagIcon" class="functional-icon text-gray-400" title="Flag for Review" data-i18n-title-en="Flag for Review" data-i18n-title-ar="تحديد للمراجعة">
         <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21
@@ -1412,7 +1413,7 @@ body.hl-mode-on .hl-target {
     </button>
 
        <!-- Difficulty -->
-    <button id="difficultyIcon" class="functional-icon text-gray-400" title="Set Difficulty">
+    <button id="difficultyIcon" class="functional-icon text-gray-400" title="Set Difficulty" data-i18n-title-en="Set Difficulty" data-i18n-title-ar="تحديد الصعوبة">
         <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0
@@ -1422,20 +1423,20 @@ body.hl-mode-on .hl-target {
     </button>
 
     <!-- Highlight (NEW) -->
-  <button id="highlightIcon" class="functional-icon text-gray-400" title="Highlight">
+  <button id="highlightIcon" class="functional-icon text-gray-400" title="Highlight" data-i18n-title-en="Highlight" data-i18n-title-ar="تمييز النص">
         <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M9 11l8-8 3 3-8 8H9v-3zM4 20h16"></path>
         </svg>
     </button>
 
- <button id="createFlashcardBtn" class="functional-icon text-gray-400" title="Create Flashcard for this Chapter">
+ <button id="createFlashcardBtn" class="functional-icon text-gray-400" title="Create Flashcard for this Chapter" data-i18n-title-en="Create Flashcard for this Chapter" data-i18n-title-ar="إنشاء بطاقة لهذا الفصل">
     <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
     </svg>
 </button>
 
-<button id="dailyGoalIcon" class="functional-icon text-gray-400" title="Daily Question Target">
+<button id="dailyGoalIcon" class="functional-icon text-gray-400" title="Daily Question Target" data-i18n-title-en="Daily Question Target" data-i18n-title-ar="الهدف اليومي للأسئلة">
     <svg class="w-5 h-5 md:w-6 md:h-6"
          viewBox="0 0 512 512"
          fill="none"
@@ -1511,7 +1512,7 @@ body.hl-mode-on .hl-target {
           
            <div id="explanationDisplay" class="hidden mt-4 p-5 w-full rounded-2xl border text-base leading-relaxed break-words explanation-card">
     <div class="explanation-header">
-        <span class="explanation-badge">Explanation</span>
+        <span class="explanation-badge"><span data-i18n-en="Explanation" data-i18n-ar="الشرح">Explanation</span></span>
     </div>
 
     <div id="explanationText" class="mt-3 explanation-content"></div>
@@ -1521,11 +1522,11 @@ body.hl-mode-on .hl-target {
 
             <!-- On DESKTOP, these buttons appear here inside the card. Hidden on mobile. -->
             <div class="hidden md:block">
-                <button id="submitAnswerButton" class="w-full mt-8 py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md">Submit Answer</button>
+                <button id="submitAnswerButton" class="w-full mt-8 py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md"><span data-i18n-en="Submit Answer" data-i18n-ar="إرسال الإجابة">Submit Answer</span></button>
                 <div id="navigationButtons" class="flex items-center mt-8 py-4">
-                    <button id="backButton" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-6 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed">Back</button>
+                    <button id="backButton" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-6 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed"><span data-i18n-en="Back" data-i18n-ar="السابق">Back</span></button>
                     <div id="dotNavigation"></div>
-                    <button id="nextButton" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed">Next</button>
+                    <button id="nextButton" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed"><span data-i18n-en="Next" data-i18n-ar="التالي">Next</span></button>
                 </div>
             </div>
         </div>
@@ -1533,11 +1534,11 @@ body.hl-mode-on .hl-target {
         <!-- On MOBILE, this entire container becomes the fixed bottom bar. Hidden on desktop. -->
         <div id="quiz-actions-container-mobile" class="md:hidden">
             <div id="quiz-actions-mobile">
-                <button id="submitAnswerButtonMobile" class="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md">Submit Answer</button>
+                <button id="submitAnswerButtonMobile" class="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md"><span data-i18n-en="Submit Answer" data-i18n-ar="إرسال الإجابة">Submit Answer</span></button>
                 <div id="navigationButtonsMobile" class="flex items-center mt-4 pt-2">
-                    <button id="backButtonMobile" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-6 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed">Back</button>
+                    <button id="backButtonMobile" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-6 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed"><span data-i18n-en="Back" data-i18n-ar="السابق">Back</span></button>
                     <div id="dotNavigationMobile"></div>
-                    <button id="nextButtonMobile" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed">Next</button>
+                    <button id="nextButtonMobile" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg shadow disabled:opacity-50 disabled:cursor-not-allowed"><span data-i18n-en="Next" data-i18n-ar="التالي">Next</span></button>
                 </div>
             </div>
         </div>
@@ -1549,26 +1550,26 @@ body.hl-mode-on .hl-target {
     <!-- Modals -->
     <div id="resumeModal" class="hidden fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
-            <h3 class="text-2xl font-bold text-gray-800 mb-4">Welcome Back!</h3>
-            <p class="text-gray-600 mb-6">You have an unfinished quiz attempt, starting a new quiz attempt will lead to losing your progress, would you like to start a new quiz attempt? </p>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4"><span data-i18n-en="Welcome Back!" data-i18n-ar="أهلاً بعودتك!">Welcome Back!</span></h3>
+            <p class="text-gray-600 mb-6"><span data-i18n-en="You have an unfinished quiz attempt, starting a new quiz attempt will lead to losing your progress, would you like to start a new quiz attempt?" data-i18n-ar="لديك محاولة امتحان غير مكتملة. بدء محاولة جديدة سيؤدي إلى فقدان تقدمك. هل تريد بدء محاولة جديدة؟">You have an unfinished quiz attempt, starting a new quiz attempt will lead to losing your progress, would you like to start a new quiz attempt?</span> </p>
             <div class="flex flex-col sm:flex-row gap-3">
-                <button id="resumeButton" class="w-full py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg">Resume Attempt</button>
-                <button id="startNewButton" class="w-full py-3 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg">Start New Attempt</button>
+                <button id="resumeButton" class="w-full py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg"><span data-i18n-en="Resume Attempt" data-i18n-ar="استئناف المحاولة">Resume Attempt</span></button>
+                <button id="startNewButton" class="w-full py-3 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg"><span data-i18n-en="Start New Attempt" data-i18n-ar="بدء محاولة جديدة">Start New Attempt</span></button>
             </div>
         </div>
     </div>
     
     <div id="resultModal" class="hidden fixed inset-0 bg-gray-800 bg-opacity-75 flex items-start justify-center p-4 z-50 overflow-y-auto">
         <div id="resultModalContent" class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-3xl w-full text-center transform transition-all my-8">
-            <h3 id="resultModalTitle" class="text-3xl font-extrabold text-gray-800 mb-2">Quiz Completed!</h3>
-            <p id="savingMessage" class="text-sm text-gray-500 mb-4 hidden">Saving your progress...</p>
+            <h3 id="resultModalTitle" class="text-3xl font-extrabold text-gray-800 mb-2"><span data-i18n-en="Quiz Completed!" data-i18n-ar="اكتمل الامتحان!">Quiz Completed!</span></h3>
+            <p id="savingMessage" class="text-sm text-gray-500 mb-4 hidden"><span data-i18n-en="Saving your progress..." data-i18n-ar="جارٍ حفظ تقدمك...">Saving your progress...</span></p>
             <div class="w-full h-56 mx-auto mt-4 mb-2"><canvas id="resultPieChart"></canvas></div>
             <div id="resultChartLegend" class="flex justify-center items-center space-x-4 sm:space-x-6 text-sm text-gray-600"></div>
            <div id="performanceTabsContainer" class="hidden mt-6 pt-6 border-t">
                 <div class="mb-4 border-b border-gray-200">
                    <nav class="results-tabs -mb-px flex space-x-4" aria-label="Tabs">
-                        <button id="disciplineTabBtn" class="tab-btn whitespace-nowrap py-3 px-4 border-b-2 border-transparent text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">Performance by Discipline</button>
-                        <button id="bookTabBtn" class="tab-btn whitespace-nowrap py-3 px-4 border-b-2 border-transparent text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300">Performance by Book</button>
+                        <button id="disciplineTabBtn" class="tab-btn whitespace-nowrap py-3 px-4 border-b-2 border-transparent text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300"><span data-i18n-en="Performance by Discipline" data-i18n-ar="الأداء حسب الموضوع">Performance by Discipline</span></button>
+                        <button id="bookTabBtn" class="tab-btn whitespace-nowrap py-3 px-4 border-b-2 border-transparent text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300"><span data-i18n-en="Performance by Book" data-i18n-ar="الأداء حسب الكتاب">Performance by Book</span></button>
                     </nav>
                 </div>
                 <div id="resultBarChartContainer" class="hidden relative max-h-72 overflow-y-auto pr-2">
@@ -1585,8 +1586,8 @@ body.hl-mode-on .hl-target {
                 </div>
             </div>
             <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                <button id="restartQuizButton" class="w-full py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg">Retake Quiz</button>
-                <button id="backToChaptersFromModal" class="w-full py-3 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg">Back to Content</button>
+                <button id="restartQuizButton" class="w-full py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg"><span data-i18n-en="Retake Quiz" data-i18n-ar="إعادة الامتحان">Retake Quiz</span></button>
+                <button id="backToChaptersFromModal" class="w-full py-3 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg"><span data-i18n-en="Back to Content" data-i18n-ar="العودة إلى المحتوى">Back to Content</span></button>
             </div>
         </div>
     </div>
@@ -1599,17 +1600,17 @@ body.hl-mode-on .hl-target {
 <div id="quizFlashcardModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-80 flex items-start justify-center p-4 z-[100] overflow-y-auto">
         <div class="quiz-flashcard-modal-panel bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-lg w-full text-gray-800 my-6">
             <div class="flex justify-between items-center mb-6">
-    <h3 class="text-2xl font-bold text-gray-800">Create Flashcard</h3>
+    <h3 class="text-2xl font-bold text-gray-800"><span data-i18n-en="Create Flashcard" data-i18n-ar="إنشاء بطاقة تعليمية">Create Flashcard</span></h3>
 
     <div class="flashcard-header-actions">
-        <button id="maximizeQuizFlashcardBtn" class="flashcard-header-icon" title="Maximize / Restore" type="button">
+        <button id="maximizeQuizFlashcardBtn" class="flashcard-header-icon" title="Maximize / Restore" data-i18n-title-en="Maximize / Restore" data-i18n-title-ar="تكبير / استعادة" type="button">
             <svg id="maximizeQuizFlashcardIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
             </svg>
         </button>
 
-        <button id="closeQuizFlashcardBtn" class="flashcard-header-icon" title="Close" type="button">
+        <button id="closeQuizFlashcardBtn" class="flashcard-header-icon" title="Close" data-i18n-title-en="Close" data-i18n-title-ar="إغلاق" type="button">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M6 18L18 6M6 6l12 12"></path>
@@ -1622,24 +1623,24 @@ body.hl-mode-on .hl-target {
     <div class="flashcard-editor-layout space-y-4">
   <div class="flashcard-save-note bg-indigo-50 rounded-lg border border-indigo-100">
     <p class="text-xs text-indigo-800 font-semibold">
-        This card will be saved to the flashcard deck for the current question's chapter.
+        <span data-i18n-en="This card will be saved to the flashcard deck for the current question&#39;s chapter." data-i18n-ar="ستُحفظ هذه البطاقة في مجموعة بطاقات الفصل الخاص بالسؤال الحالي.">This card will be saved to the flashcard deck for the current question&#39;s chapter.</span>
     </p>
 </div>
                 
                 <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
-                    <label class="block text-sm font-semibold text-gray-700 mb-1">Front (Question / Prompt)</label>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1"><span data-i18n-en="Front (Question / Prompt)" data-i18n-ar="الوجه الأمامي (السؤال)">Front (Question / Prompt)</span></label>
                     <div class="flashcard-rich-shell mb-2">
     <div class="flashcard-rich-toolbar" data-flashcard-toolbar="quizFlashcardFrontEditor">
         <button type="button" data-command="bold"><b>B</b></button>
         <button type="button" data-command="italic"><i>I</i></button>
         <button type="button" data-command="insertUnorderedList">• List</button>
-        <button type="button" data-command="insertOrderedList">1. List</button>
-        <button type="button" data-action="insertTable">Add Table</button>
+        <button type="button" data-command="insertOrderedList"><span data-i18n-en="1. List" data-i18n-ar="قائمة مرقمة">1. List</span></button>
+        <button type="button" data-action="insertTable"><span data-i18n-en="Add Table" data-i18n-ar="إضافة جدول">Add Table</span></button>
         <button type="button" data-action="addRow">+ Row</button>
         <button type="button" data-action="deleteRow">− Row</button>
         <button type="button" data-action="addColumn">+ Column</button>
         <button type="button" data-action="deleteColumn">− Column</button>
-        <button type="button" data-action="deleteTable">Delete Table</button>
+        <button type="button" data-action="deleteTable"><span data-i18n-en="Delete Table" data-i18n-ar="حذف الجدول">Delete Table</span></button>
     </div>
 
     <div
@@ -1655,7 +1656,7 @@ body.hl-mode-on .hl-target {
                     
                     <label class="flex items-center gap-2 cursor-pointer text-sm text-indigo-600 hover:text-indigo-800 font-semibold w-fit">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        Attach Image to Front
+                        <span data-i18n-en="Attach Image to Front" data-i18n-ar="إرفاق صورة بالوجه الأمامي">Attach Image to Front</span>
                         <input type="file" id="quizFrontImageInput" accept="image/*" class="hidden">
                     </label>
                     <div id="quizFrontImagePreview" class="hidden mt-2 relative w-fit">
@@ -1665,19 +1666,19 @@ body.hl-mode-on .hl-target {
                 </div>
 
                 <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
-                    <label class="block text-sm font-semibold text-gray-700 mb-1">Back (Answer)</label>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1"><span data-i18n-en="Back (Answer)" data-i18n-ar="الوجه الخلفي (الإجابة)">Back (Answer)</span></label>
                    <div class="flashcard-rich-shell mb-2">
     <div class="flashcard-rich-toolbar" data-flashcard-toolbar="quizFlashcardBackEditor">
         <button type="button" data-command="bold"><b>B</b></button>
         <button type="button" data-command="italic"><i>I</i></button>
         <button type="button" data-command="insertUnorderedList">• List</button>
-        <button type="button" data-command="insertOrderedList">1. List</button>
-        <button type="button" data-action="insertTable">Add Table</button>
+        <button type="button" data-command="insertOrderedList"><span data-i18n-en="1. List" data-i18n-ar="قائمة مرقمة">1. List</span></button>
+        <button type="button" data-action="insertTable"><span data-i18n-en="Add Table" data-i18n-ar="إضافة جدول">Add Table</span></button>
         <button type="button" data-action="addRow">+ Row</button>
         <button type="button" data-action="deleteRow">− Row</button>
         <button type="button" data-action="addColumn">+ Column</button>
         <button type="button" data-action="deleteColumn">− Column</button>
-        <button type="button" data-action="deleteTable">Delete Table</button>
+        <button type="button" data-action="deleteTable"><span data-i18n-en="Delete Table" data-i18n-ar="حذف الجدول">Delete Table</span></button>
     </div>
 
     <div
@@ -1693,7 +1694,7 @@ body.hl-mode-on .hl-target {
                     
                     <label class="flex items-center gap-2 cursor-pointer text-sm text-indigo-600 hover:text-indigo-800 font-semibold w-fit">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        Attach Image to Back
+                        <span data-i18n-en="Attach Image to Back" data-i18n-ar="إرفاق صورة بالوجه الخلفي">Attach Image to Back</span>
                         <input type="file" id="quizBackImageInput" accept="image/*" class="hidden">
                     </label>
                     <div id="quizBackImagePreview" class="hidden mt-2 relative w-fit">
@@ -1704,30 +1705,30 @@ body.hl-mode-on .hl-target {
             </div>
 </div>
             <div class="quiz-flashcard-modal-actions mt-8 flex justify-end gap-3">
-                <button id="cancelQuizFlashcardBtn" class="py-2 px-6 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold rounded-lg transition-colors">Cancel</button>
+                <button id="cancelQuizFlashcardBtn" class="py-2 px-6 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold rounded-lg transition-colors"><span data-i18n-en="Cancel" data-i18n-ar="إلغاء">Cancel</span></button>
                 <button id="saveQuizFlashcardBtn" class="py-2 px-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow transition-colors flex items-center">
-                    Save Card
+                    <span data-i18n-en="Save Card" data-i18n-ar="حفظ البطاقة">Save Card</span>
                 </button>
             </div>
         </div>
     </div>
     <div id="noteModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-lg w-full">
-            <h3 class="text-2xl font-bold text-gray-800 mb-6">My Note</h3>
-            <textarea id="noteTextarea" rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-purple-500 focus:border-purple-500" placeholder="Type your personal note for this question here..."></textarea>
+            <h3 class="text-2xl font-bold text-gray-800 mb-6"><span data-i18n-en="My Note" data-i18n-ar="ملاحظتي">My Note</span></h3>
+            <textarea id="noteTextarea" rows="6" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-purple-500 focus:border-purple-500" placeholder="Type your personal note for this question here..." data-i18n-placeholder-en="Type your personal note for this question here..." data-i18n-placeholder-ar="اكتب ملاحظتك الشخصية لهذا السؤال هنا..."></textarea>
             <div class="flex justify-end gap-3 mt-4">
-                <button id="cancelNote" class="py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg">Cancel</button>
-                <button id="saveNote" class="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg">Save Note</button>
+                <button id="cancelNote" class="py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg"><span data-i18n-en="Cancel" data-i18n-ar="إلغاء">Cancel</span></button>
+                <button id="saveNote" class="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg"><span data-i18n-en="Save Note" data-i18n-ar="حفظ الملاحظة">Save Note</span></button>
             </div>
         </div>
     </div>
     <div id="difficultyModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
-            <h3 class="text-2xl font-bold text-gray-800 mb-6">Rate Question Difficulty</h3>
+            <h3 class="text-2xl font-bold text-gray-800 mb-6"><span data-i18n-en="Rate Question Difficulty" data-i18n-ar="تقييم صعوبة السؤال">Rate Question Difficulty</span></h3>
             <div id="difficultyOptions" class="space-y-3"></div>
             <div class="flex justify-end gap-3 mt-6">
-                <button id="cancelDifficulty" class="py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg">Cancel</button>
-                <button id="saveDifficulty" class="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg">Save</button>
+                <button id="cancelDifficulty" class="py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg"><span data-i18n-en="Cancel" data-i18n-ar="إلغاء">Cancel</span></button>
+                <button id="saveDifficulty" class="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg"><span data-i18n-en="Save" data-i18n-ar="حفظ">Save</span></button>
             </div>
         </div>
     </div>
@@ -1737,35 +1738,35 @@ body.hl-mode-on .hl-target {
      class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
   <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl p-4">
     <div class="flex items-center justify-between mb-3">
-      <h3 class="text-lg font-semibold text-gray-800">Highlight</h3>
+      <h3 class="text-lg font-semibold text-gray-800"><span data-i18n-en="Highlight" data-i18n-ar="تمييز النص">Highlight</span></h3>
       <button id="closeHighlightModal"
               class="text-gray-500 hover:text-gray-700 text-xl leading-none">&times;</button>
     </div>
 
     <p class="text-sm text-gray-600 mb-3">
-      Turn highlight mode on, then tap/click the <b>question</b>, any <b>option</b>, or the <b>explanation</b>.
+      <span data-i18n-en="Turn highlight mode on, then tap/click the question, any option, or the explanation." data-i18n-ar="فعّل وضع التمييز، ثم اضغط على السؤال أو أي خيار أو الشرح.">Turn highlight mode on, then tap/click the question, any option, or the explanation.</span>
     </p>
 
     <div class="grid grid-cols-4 gap-2 mb-3" id="highlightColorGrid">
-      <button class="hl-color hl-yellow" data-hl="hl-yellow" title="Yellow"></button>
-      <button class="hl-color hl-green" data-hl="hl-green" title="Green"></button>
-      <button class="hl-color hl-blue" data-hl="hl-blue" title="Blue"></button>
-      <button class="hl-color hl-pink" data-hl="hl-pink" title="Pink"></button>
-      <button class="hl-color hl-purple" data-hl="hl-purple" title="Purple"></button>
-      <button class="hl-color hl-orange" data-hl="hl-orange" title="Orange"></button>
-      <button class="hl-color hl-gray" data-hl="hl-gray" title="Gray"></button>
-      <button class="hl-color hl-teal" data-hl="hl-teal" title="Teal"></button>
+      <button class="hl-color hl-yellow" data-hl="hl-yellow" title="Yellow" data-i18n-title-en="Yellow" data-i18n-title-ar="أصفر"></button>
+      <button class="hl-color hl-green" data-hl="hl-green" title="Green" data-i18n-title-en="Green" data-i18n-title-ar="أخضر"></button>
+      <button class="hl-color hl-blue" data-hl="hl-blue" title="Blue" data-i18n-title-en="Blue" data-i18n-title-ar="أزرق"></button>
+      <button class="hl-color hl-pink" data-hl="hl-pink" title="Pink" data-i18n-title-en="Pink" data-i18n-title-ar="وردي"></button>
+      <button class="hl-color hl-purple" data-hl="hl-purple" title="Purple" data-i18n-title-en="Purple" data-i18n-title-ar="بنفسجي"></button>
+      <button class="hl-color hl-orange" data-hl="hl-orange" title="Orange" data-i18n-title-en="Orange" data-i18n-title-ar="برتقالي"></button>
+      <button class="hl-color hl-gray" data-hl="hl-gray" title="Gray" data-i18n-title-en="Gray" data-i18n-title-ar="رمادي"></button>
+      <button class="hl-color hl-teal" data-hl="hl-teal" title="Teal" data-i18n-title-en="Teal" data-i18n-title-ar="تركوازي"></button>
     </div>
 
     <div class="flex gap-2">
       <button id="unhighlightBtn"
               class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 rounded-xl">
-        Unhighlight
+        <span data-i18n-en="Unhighlight" data-i18n-ar="إزالة التمييز">Unhighlight</span>
       </button>
 
       <button id="toggleHighlightModeBtn"
               class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-xl">
-        Turn ON
+        <span data-i18n-en="Turn ON" data-i18n-ar="تشغيل">Turn ON</span>
       </button>
     </div>
   </div>
@@ -1780,10 +1781,10 @@ body.hl-mode-on .hl-target {
     <div class="quiz-goal-modal-panel">
         <div class="quiz-goal-modal-header">
             <div>
-                <div class="quiz-goal-modal-title">Daily Question Target</div>
-                <div class="quiz-goal-modal-subtitle">View your progress and update your daily targets without leaving the quiz.</div>
+                <div class="quiz-goal-modal-title"><span data-i18n-en="Daily Question Target" data-i18n-ar="الهدف اليومي للأسئلة">Daily Question Target</span></div>
+                <div class="quiz-goal-modal-subtitle"><span data-i18n-en="View your progress and update your daily targets without leaving the quiz." data-i18n-ar="تابع تقدمك وحدّث أهدافك اليومية دون مغادرة الامتحان.">View your progress and update your daily targets without leaving the quiz.</span></div>
             </div>
-            <button id="closeQuizGoalModalBtn" class="quiz-goal-close-btn" type="button" title="Close">×</button>
+            <button id="closeQuizGoalModalBtn" class="quiz-goal-close-btn" type="button" title="Close" data-i18n-title-en="Close" data-i18n-title-ar="إغلاق">×</button>
         </div>
 
         <div id="dailyGoalSection" class="goal-section">
@@ -1791,55 +1792,55 @@ body.hl-mode-on .hl-target {
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
-                Daily Question Target
+                <span data-i18n-en="Daily Question Target" data-i18n-ar="الهدف اليومي للأسئلة">Daily Question Target</span>
             </h2>
 
             <div id="goalDonutsGrid" class="goal-donuts-grid hidden">
                 <div class="donut-card">
-                    <div class="donut-label">Today's Progress</div>
+                    <div class="donut-label"><span data-i18n-en="Today&#39;s Progress" data-i18n-ar="تقدم اليوم">Today&#39;s Progress</span></div>
                     <canvas id="donutToday"></canvas>
                     <div class="donut-value" id="donutTodayVal">0 / 0</div>
-                    <div class="donut-sub" id="donutTodaySub">questions answered today</div>
+                    <div class="donut-sub" id="donutTodaySub"><span data-i18n-en="questions answered today" data-i18n-ar="أسئلة أُجيب عنها اليوم">questions answered today</span></div>
                 </div>
 
                 <div class="donut-card">
-                    <div class="donut-label">Running Balance</div>
+                    <div class="donut-label"><span data-i18n-en="Running Balance" data-i18n-ar="الرصيد التراكمي">Running Balance</span></div>
                     <canvas id="donutBalance"></canvas>
                     <div class="donut-value" id="donutBalanceVal">0</div>
-                    <div class="donut-sub" id="donutBalanceSub">net since goal started</div>
+                    <div class="donut-sub" id="donutBalanceSub"><span data-i18n-en="net since goal started" data-i18n-ar="الصافي منذ بدء الهدف">net since goal started</span></div>
                 </div>
 
                 <div class="donut-card">
-                    <div class="donut-label">This Week</div>
+                    <div class="donut-label"><span data-i18n-en="This Week" data-i18n-ar="هذا الأسبوع">This Week</span></div>
                     <canvas id="donutWeek"></canvas>
                     <div class="donut-value" id="donutWeekVal">0 / 0</div>
-                    <div class="donut-sub" id="donutWeekSub">questions this week</div>
+                    <div class="donut-sub" id="donutWeekSub"><span data-i18n-en="questions this week" data-i18n-ar="أسئلة هذا الأسبوع">questions this week</span></div>
                 </div>
             </div>
 
             <div id="noGoalMsg" class="no-goal-msg mb-4">
-                Set your daily question target below to start tracking your progress.
+                <span data-i18n-en="Set your daily question target below to start tracking your progress." data-i18n-ar="حدد هدفك اليومي للأسئلة أدناه لبدء متابعة تقدمك.">Set your daily question target below to start tracking your progress.</span>
             </div>
 
             <div class="goal-setup-row" style="flex-direction:column;align-items:stretch;">
                 <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap;">
-                    <span style="color:#4b5563;font-size:0.9rem;font-weight:700;">Set questions target per day:</span>
+                    <span style="color:#4b5563;font-size:0.9rem;font-weight:700;"><span data-i18n-en="Set questions target per day:" data-i18n-ar="حدد عدد الأسئلة لكل يوم:">Set questions target per day:</span></span>
                     <span style="color:#9ca3af;font-size:0.75rem;">(set 0 for rest days)</span>
                     <span id="goalStatusBadge" class="goal-status-badge hidden" style="margin-left:auto;"></span>
                 </div>
 
                 <div class="day-targets-grid" id="dayTargetsGrid">
-                    <div class="day-target-cell"><label id="lbl-mon">Mon</label><input id="dt-mon" type="number" min="0" max="9999" placeholder="0" value="100"></div>
-                    <div class="day-target-cell"><label id="lbl-tue">Tue</label><input id="dt-tue" type="number" min="0" max="9999" placeholder="0" value="100"></div>
-                    <div class="day-target-cell"><label id="lbl-wed">Wed</label><input id="dt-wed" type="number" min="0" max="9999" placeholder="0" value="100"></div>
-                    <div class="day-target-cell"><label id="lbl-thu">Thu</label><input id="dt-thu" type="number" min="0" max="9999" placeholder="0" value="100"></div>
-                    <div class="day-target-cell"><label id="lbl-fri">Fri</label><input id="dt-fri" type="number" min="0" max="9999" placeholder="0" value="100"></div>
-                    <div class="day-target-cell"><label id="lbl-sat">Sat</label><input id="dt-sat" type="number" min="0" max="9999" placeholder="0" value="0"></div>
-                    <div class="day-target-cell"><label id="lbl-sun">Sun</label><input id="dt-sun" type="number" min="0" max="9999" placeholder="0" value="0"></div>
+                    <div class="day-target-cell"><label id="lbl-mon"><span data-i18n-en="Mon" data-i18n-ar="الإثنين">Mon</span></label><input id="dt-mon" type="number" min="0" max="9999" placeholder="0" value="100"></div>
+                    <div class="day-target-cell"><label id="lbl-tue"><span data-i18n-en="Tue" data-i18n-ar="الثلاثاء">Tue</span></label><input id="dt-tue" type="number" min="0" max="9999" placeholder="0" value="100"></div>
+                    <div class="day-target-cell"><label id="lbl-wed"><span data-i18n-en="Wed" data-i18n-ar="الأربعاء">Wed</span></label><input id="dt-wed" type="number" min="0" max="9999" placeholder="0" value="100"></div>
+                    <div class="day-target-cell"><label id="lbl-thu"><span data-i18n-en="Thu" data-i18n-ar="الخميس">Thu</span></label><input id="dt-thu" type="number" min="0" max="9999" placeholder="0" value="100"></div>
+                    <div class="day-target-cell"><label id="lbl-fri"><span data-i18n-en="Fri" data-i18n-ar="الجمعة">Fri</span></label><input id="dt-fri" type="number" min="0" max="9999" placeholder="0" value="100"></div>
+                    <div class="day-target-cell"><label id="lbl-sat"><span data-i18n-en="Sat" data-i18n-ar="السبت">Sat</span></label><input id="dt-sat" type="number" min="0" max="9999" placeholder="0" value="0"></div>
+                    <div class="day-target-cell"><label id="lbl-sun"><span data-i18n-en="Sun" data-i18n-ar="الأحد">Sun</span></label><input id="dt-sun" type="number" min="0" max="9999" placeholder="0" value="0"></div>
                 </div>
 
                 <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-                    <button id="goalSaveBtn" class="goal-save-btn" type="button">Save Goal</button>
+                    <button id="goalSaveBtn" class="goal-save-btn" type="button"><span data-i18n-en="Save Goal" data-i18n-ar="حفظ الهدف">Save Goal</span></button>
                     <span id="goalWeeklySummary" style="color:#6d28d9;font-size:0.85rem;font-weight:700;"></span>
                     <span id="goalRefreshNote" class="goal-refresh-note hidden" style="margin-left:auto;"></span>
                 </div>
@@ -1852,6 +1853,7 @@ body.hl-mode-on .hl-target {
 // --- Supabase SDK Import ---
 import { supabase } from './supabaseClient.js';
 import { initNotifications } from './notifications.js';
+import {tr,label,setLabel} from './qz-payment-i18n.js';
 
 initNotifications();
 
@@ -2284,11 +2286,11 @@ function setHighlightMode(on) {
 
   if (highlightModeOn) {
     document.body.classList.add('hl-mode-on');
-    dom.toggleHighlightModeBtn.textContent = 'Turn OFF';
+    setLabel(dom.toggleHighlightModeBtn,"Turn OFF","إيقاف");
     dom.highlightIcon?.classList.add('active');
   } else {
     document.body.classList.remove('hl-mode-on');
-    dom.toggleHighlightModeBtn.textContent = 'Turn ON';
+    setLabel(dom.toggleHighlightModeBtn,"Turn ON","تشغيل");
     dom.highlightIcon?.classList.remove('active');
 
     // stop any active painting immediately
@@ -2958,7 +2960,7 @@ function updateUserProfileIcon(user, userData) {
     }
     
     const usernameContainer = document.getElementById('dropdownUsername').parentNode;
-    usernameContainer.innerHTML = usernameHTML + '<p class="text-sm text-gray-500">View your profile</p>';
+    usernameContainer.innerHTML = usernameHTML + '<p class="text-sm text-gray-500"><span data-i18n-en="View your profile" data-i18n-ar="عرض ملفك الشخصي">View your profile</span></p>';
 }
 
      // --- In quiz_page.html ---
@@ -3126,7 +3128,7 @@ async function loadCoreData() {
                 updateTimerDisplay();
                 if (timeRemaining < 0) {
                     clearInterval(quizTimerInterval);
-                    alert("Time's up!");
+                    alert(tr("Time's up!","انتهى الوقت!"));
                     showResults();
                 }
             }, 1000);
@@ -3329,7 +3331,7 @@ async function initializeQuiz(resume = false, savedProgressData = null) {
                 bookId = savedProgressData.bookId;
             }
 
-            dom.quizTitle.textContent = "Resumed Custom Quiz"; // Set a correct title.
+            setLabel(dom.quizTitle,"Resumed Custom Quiz","امتحان مخصص مستأنف"); // Set a correct title.
         
         } else {
             // If starting a NEW quiz, load questions based on quizType.
@@ -3346,7 +3348,7 @@ async function initializeQuiz(resume = false, savedProgressData = null) {
                     }
                     localStorage.removeItem('customQuizQuestions');
                 }
-                dom.quizTitle.textContent = "Custom Quiz";
+                setLabel(dom.quizTitle,"Custom Quiz","امتحان مخصص");
             }else if (quizType === 'chapter') {
                 await loadChapterQuiz();
             } else if (quizType === 'book') {
@@ -3409,7 +3411,7 @@ userHistoryCache.clear();
 
     } catch (error) {
         showMessage(error.message);
-        dom.quizTitle.textContent = 'Error Loading Quiz';
+        setLabel(dom.quizTitle,"Error Loading Quiz","خطأ في تحميل الامتحان");
     }
 }
 
@@ -3498,7 +3500,7 @@ async function loadChapterQuiz() {
     try {
         const { data: chapterData, error: chapterError } = await supabase.from('chapters').select('*').eq('id', chapterId).single();
         if (chapterError) throw new Error("Chapter not found.");
-        dom.quizTitle.textContent = `Quiz for: Ch. ${chapterData.chapterNumber} - ${chapterData.name}`;
+        setLabel(dom.quizTitle,`Quiz for: Ch. ${chapterData.chapterNumber} - ${chapterData.name}`,`امتحان الفصل ${chapterData.chapterNumber} - ${chapterData.name}`);
 
         const questionData = [];
         const pageSize = 1000;
@@ -3523,7 +3525,7 @@ async function loadChapterQuiz() {
         const chapterQuestions = cachedQuestions.filter(q => q.chapter_id === chapterId || q.chapterId === chapterId);
         
         if (chapterQuestions.length > 0) {
-            dom.quizTitle.textContent = `Offline Quiz (Chapter)`;
+            setLabel(dom.quizTitle,`Offline Quiz (Chapter)`,`امتحان دون اتصال (الفصل)`);
             // Sort by question number to ensure correct order
             chapterQuestions.sort((a, b) => (parseInt(a.questionNumber) || 0) - (parseInt(b.questionNumber) || 0));
             quizData.questions = chapterQuestions;
@@ -3538,7 +3540,7 @@ async function loadBookQuiz() {
     try {
         const { data: bookData, error: bookError } = await supabase.from('books').select('title').eq('id', bookId).single();
         if (bookError) throw new Error("Book not found.");
-        dom.quizTitle.textContent = `Book Quiz: ${bookData.title}`;
+        setLabel(dom.quizTitle,`Book Quiz: ${bookData.title}`,`امتحان الكتاب: ${bookData.title}`);
 
         const { data: chaptersData, error: chaptersError } = await supabase.from('chapters').select('id, chapterNumber, name').eq('book_id', bookId);
         if (chaptersError) throw chaptersError;
@@ -3580,7 +3582,7 @@ async function loadBookQuiz() {
     } catch (networkError) {
         console.warn("Network offline. Attempting to load book from local cache...", networkError);
         const cachedBook = JSON.parse(localStorage.getItem(`offline_book_${bookId}_data`)) || { title: 'Offline Book' };
-        dom.quizTitle.textContent = `Offline Book Quiz: ${cachedBook.title}`;
+        setLabel(dom.quizTitle,`Offline Book Quiz: ${cachedBook.title}`,`امتحان الكتاب دون اتصال: ${cachedBook.title}`);
         
         const cachedQuestions = JSON.parse(localStorage.getItem(`offline_book_${bookId}_questions`)) || [];
         if (cachedQuestions.length > 0) {
@@ -3592,7 +3594,7 @@ async function loadBookQuiz() {
 }
 async function loadDisciplineQuiz() {
     const disciplineName = urlParams.get('disciplineName');
-    dom.quizTitle.textContent = `Discipline Quiz: ${disciplineName}`;
+    setLabel(dom.quizTitle,`Discipline Quiz: ${disciplineName}`,`امتحان الموضوع: ${disciplineName}`);
 
     const priorityOrderJSON = urlParams.get('priority');
     const chapterIdsInOrder = priorityOrderJSON ? JSON.parse(decodeURIComponent(priorityOrderJSON)) : [];
@@ -3632,7 +3634,7 @@ async function loadDisciplineQuiz() {
         const disciplineQuestions = allCachedQuestions.filter(q => chapterIdsInOrder.includes(q.chapter_id));
 
         if (disciplineQuestions.length > 0) {
-            dom.quizTitle.textContent = `Offline Discipline: ${disciplineName}`;
+            setLabel(dom.quizTitle,`Offline Discipline: ${disciplineName}`,`امتحان الموضوع دون اتصال: ${disciplineName}`);
             
             // Sort by priority order
             disciplineQuestions.sort((a, b) => {
@@ -3986,8 +3988,8 @@ function updateFinishNavigationState() {
     dom.backButton.disabled = isFirst;
     dom.backButtonMobile.disabled = isFirst;
 
-    dom.nextButton.textContent = isLast ? 'Finish Quiz' : 'Next';
-    dom.nextButtonMobile.textContent = isLast ? 'Finish Quiz' : 'Next';
+    setLabel(dom.nextButton,isLast?'Finish Quiz':'Next',isLast?'إنهاء الامتحان':'التالي');
+    setLabel(dom.nextButtonMobile,isLast?'Finish Quiz':'Next',isLast?'إنهاء الامتحان':'التالي');
 
     // On the last question, allow finishing only after all questions are answered.
     // For normal questions, keep the existing Next behavior.
@@ -4148,7 +4150,7 @@ async function jumpToQuestion(index) {
         // If it's a massive quiz and the question isn't loaded yet, show a loader
 
         if (!quizData.questions[index].question) {
-            dom.questionDisplay.innerHTML = '<div class="animate-pulse text-purple-600 font-bold p-4 text-center">Loading question data.</div>';
+            dom.questionDisplay.innerHTML = '<div class="animate-pulse text-purple-600 font-bold p-4 text-center"><span data-i18n-en="Loading question data." data-i18n-ar="جارٍ تحميل السؤال.">Loading question data.</span></div>';
             await ensureSlidingWindow(index);
         }
 
@@ -4258,7 +4260,7 @@ function updateQuizGoalWeeklySummary(perDayTargets) {
     const total = QUIZ_GOAL_DAY_KEYS.reduce((sum, k) => sum + (Number(perDayTargets?.[k]) || 0), 0);
     const el = document.getElementById('goalWeeklySummary');
 
-    if (el) el.textContent = `Weekly total: ${total} questions`;
+    if (el) setLabel(el,`Weekly total: ${total} questions`,`المجموع الأسبوعي: ${total} سؤال`);
 }
 
 async function fetchQuizGoalActiveGoal(userId) {
@@ -4302,7 +4304,7 @@ async function saveQuizGoal(userId, perDayTargets) {
 
     if (existingError) {
         console.error('saveQuizGoal existing check error:', existingError);
-        alert('Could not save goal. Check console for details.');
+        alert(tr("Could not save goal. Check console for details.","تعذّر حفظ الهدف. حاول مجدداً."));
         return null;
     }
 
@@ -4334,7 +4336,7 @@ async function saveQuizGoal(userId, perDayTargets) {
 
     if (error) {
         console.error('saveQuizGoal error:', error);
-        alert('Could not save goal. Check console for details.');
+        alert(tr("Could not save goal. Check console for details.","تعذّر حفظ الهدف. حاول مجدداً."));
         return null;
     }
 
@@ -4508,18 +4510,18 @@ function updateQuizGoalMiniLegend() {
     if (!miniText) return;
 
     if (!quizGoalMiniStats) {
-        miniText.textContent = quizGoalMiniLoading ? 'Loading…' : 'No goal';
+        setLabel(miniText,quizGoalMiniLoading?'Loading…':'No goal',quizGoalMiniLoading?'جارٍ التحميل…':'لا يوجد هدف');
         return;
     }
 
     const { todayAnswered, todayTarget, todayPercent } = quizGoalMiniStats;
 
     if (todayTarget === 0) {
-        miniText.textContent = 'Rest day (100%)';
+        setLabel(miniText,"Rest day (100%)","يوم راحة (100%)");
         return;
     }
 
-    miniText.textContent = `${todayAnswered}/${todayTarget} (${todayPercent}%)`;
+    setLabel(miniText,`${todayAnswered}/${todayTarget} (${todayPercent}%)`,`${todayAnswered}/${todayTarget} (${todayPercent}%)`);
 }
 
 function getQuizGoalTodayRangeIso() {
@@ -4567,7 +4569,7 @@ async function ensureQuizGoalMiniLegendLoaded({ force = false } = {}) {
     const { data: { session } } = await supabase.auth.getSession();
 
     if (!session) {
-        miniText.textContent = 'No login';
+        setLabel(miniText,"No login","غير مسجل الدخول");
         return;
     }
 
@@ -4617,7 +4619,7 @@ async function ensureQuizGoalMiniLegendLoaded({ force = false } = {}) {
 
     } catch (error) {
         console.warn('Daily goal mini legend load failed:', error);
-        miniText.textContent = 'Unavailable';
+        setLabel(miniText,"Unavailable","غير متاح");
     } finally {
         quizGoalMiniLoading = false;
     }
@@ -4711,13 +4713,13 @@ function renderQuizGoalDonuts(stats) {
     const todayTrack = todayTarget === 0 ? '#f3e8ff' : 'rgba(139,92,246,0.15)';
     quizGoalTodayChart = makeQuizGoalDonutChart('donutToday', todayPercent, '#8b5cf6', todayTrack);
 
-    document.getElementById('donutTodayVal').textContent = todayTarget === 0
+    setLabel(document.getElementById('donutTodayVal'),todayTarget === 0
         ? 'Rest day'
-        : `${todayAnswered} / ${todayTarget}`;
+        : `${todayAnswered} / ${todayTarget}`,todayTarget === 0 ? 'يوم راحة' : `${todayAnswered} / ${todayTarget}`);
 
-    document.getElementById('donutTodaySub').textContent = todayTarget === 0
+    setLabel(document.getElementById('donutTodaySub'),todayTarget === 0
         ? 'No target set today'
-        : `${todayPercent}% of today's target`;
+        : `${todayPercent}% of today's target`,todayTarget === 0 ? 'لا يوجد هدف اليوم' : `${todayPercent}% من هدف اليوم`);
 
     const absBalance = Math.abs(runningBalance);
     const weekTotalTarget = weekTarget || todayTarget || 1;
@@ -4758,7 +4760,7 @@ function renderQuizGoalDonuts(stats) {
             ? '#dc2626'
             : '#1f2937';
 
-    document.getElementById('donutBalanceSub').textContent = balanceLabel;
+    setLabel(document.getElementById('donutBalanceSub'),balanceLabel,runningBalance>0?`${runningBalance} سؤال فوق الهدف`:runningBalance<0?`متبقي ${absBalance} سؤال`:'على المسار الصحيح!');
     document.getElementById('donutBalanceSub').style.color = runningBalance > 0
         ? '#059669'
         : runningBalance < 0
@@ -4768,26 +4770,26 @@ function renderQuizGoalDonuts(stats) {
     const weekTrack = weekTarget === 0 ? '#fef9c3' : 'rgba(245,158,11,0.15)';
     quizGoalWeekChart = makeQuizGoalDonutChart('donutWeek', weekPercent, '#f59e0b', weekTrack);
 
-    document.getElementById('donutWeekVal').textContent = weekTarget === 0
+    setLabel(document.getElementById('donutWeekVal'),weekTarget === 0
         ? 'Rest week'
-        : `${weekAnswered} / ${weekTarget}`;
+        : `${weekAnswered} / ${weekTarget}`,weekTarget === 0 ? 'أسبوع راحة' : `${weekAnswered} / ${weekTarget}`);
 
-    document.getElementById('donutWeekSub').textContent = weekTarget === 0
+    setLabel(document.getElementById('donutWeekSub'),weekTarget === 0
         ? 'No targets set this week'
-        : `${weekPercent}% of weekly target`;
+        : `${weekPercent}% of weekly target`,weekTarget === 0 ? 'لا توجد أهداف هذا الأسبوع' : `${weekPercent}% من هدف الأسبوع`);
 
     const badge = document.getElementById('goalStatusBadge');
     badge.className = 'goal-status-badge';
 
     if (runningBalance > 0) {
         badge.classList.add('badge-surplus');
-        badge.textContent = `▲ +${runningBalance} ahead`;
+        setLabel(badge,`▲ +${runningBalance} ahead`,`▲ +${runningBalance} فوق الهدف`);
     } else if (runningBalance < 0) {
         badge.classList.add('badge-deficit');
-        badge.textContent = `▼ ${Math.abs(runningBalance)} still needed`;
+        setLabel(badge,`▼ ${Math.abs(runningBalance)} still needed`,`▼ متبقي ${Math.abs(runningBalance)} سؤال`);
     } else {
         badge.classList.add('badge-perfect');
-        badge.textContent = '✓ On track';
+        setLabel(badge,"✓ On track","✓ على المسار الصحيح");
     }
 
     badge.classList.remove('hidden');
@@ -4811,7 +4813,7 @@ async function refreshQuizGoalData({ silent = true } = {}) {
 
     const note = document.getElementById('goalRefreshNote');
     if (note && !silent) {
-        note.textContent = 'Calculating goal progress…';
+        setLabel(note,"Calculating goal progress…","جارٍ حساب تقدم الهدف…");
         note.classList.remove('hidden');
     }
 
@@ -4829,7 +4831,7 @@ async function refreshQuizGoalData({ silent = true } = {}) {
     }
 
     if (note) {
-        note.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+        setLabel(note,`Last updated: ${new Date().toLocaleTimeString()}`,`آخر تحديث: ${new Date().toLocaleTimeString()}`);
         note.classList.remove('hidden');
     }
 }
@@ -4904,11 +4906,11 @@ async function initQuizGoalSection(userId) {
             const total = Object.values(perDay).reduce((sum, value) => sum + value, 0);
 
             if (total < 1) {
-                alert('Please set at least 1 question target on any day.');
+                alert(tr("Please set at least 1 question target on any day.","حدد هدفاً لا يقل عن سؤال واحد في أحد الأيام."));
                 return;
             }
 
-            goalSaveBtn.textContent = 'Saving…';
+            setLabel(goalSaveBtn,"Saving…","جارٍ الحفظ…");
             goalSaveBtn.disabled = true;
 
             quizGoalDataReady = false;
@@ -4916,7 +4918,7 @@ async function initQuizGoalSection(userId) {
 
             quizGoalActiveGoal = await saveQuizGoal(quizGoalCurrentUserId, perDay);
 
-            goalSaveBtn.textContent = 'Save Goal';
+            setLabel(goalSaveBtn,"Save Goal","حفظ الهدف");
             goalSaveBtn.disabled = false;
 
             if (quizGoalActiveGoal) {
@@ -4943,7 +4945,7 @@ async function openQuizGoalModal() {
     const { data: { session } } = await supabase.auth.getSession();
 
     if (!session) {
-        alert('Please log in again.');
+        alert(tr("Please log in again.","سجّل الدخول مجدداً."));
         window.location.href = 'index.html';
         return;
     }
@@ -5006,23 +5008,23 @@ const legendContainer = document.getElementById('inQuizLegend');
 legendContainer.innerHTML = `
     <div class="flex items-center text-green-600 text-[10px] sm:text-xs font-bold">
         <span class="w-2.5 h-2.5 rounded-full bg-green-500 mr-2 shrink-0"></span>
-        Correct: ${correct} (${getPct(correct)}%)
+        ${label("Correct:","صحيح:")} ${correct} (${getPct(correct)}%)
     </div>
 
     <div class="flex items-center text-red-600 text-[10px] sm:text-xs font-bold">
         <span class="w-2.5 h-2.5 rounded-full bg-red-500 mr-2 shrink-0"></span>
-        Wrong: ${wrong} (${getPct(wrong)}%)
+        ${label("Wrong:","خطأ:")} ${wrong} (${getPct(wrong)}%)
     </div>
 
     <div class="flex items-center text-gray-500 text-[10px] sm:text-xs font-bold">
         <span class="w-2.5 h-2.5 rounded-full bg-gray-300 mr-2 shrink-0"></span>
-        Left: ${unanswered} (${getPct(unanswered)}%)
+        ${label("Left:","متبقي:")} ${unanswered} (${getPct(unanswered)}%)
     </div>
 
     <div class="quiz-goal-mini-row" title="Daily question target">
         <span class="quiz-goal-mini-dot"></span>
         <span class="quiz-goal-mini-text">
-            Goal: <span id="quizGoalLegendMiniText">Loading…</span>
+            <span data-i18n-en="Goal:" data-i18n-ar="الهدف:">Goal:</span> <span id="quizGoalLegendMiniText"><span data-i18n-en="Loading…" data-i18n-ar="جارٍ التحميل…">Loading…</span></span>
         </span>
     </div>
 `;
@@ -5111,7 +5113,7 @@ if (openDailyGoalLegendBtn) {
         function showMessage(message) {
             const msgBox = document.getElementById('messageBox');
             if(msgBox) {
-                msgBox.textContent = message;
+                setLabel(msgBox,message,({"Could not load necessary data. Please try again.":"تعذّر تحميل البيانات اللازمة. حاول مجدداً.","Could not save your changes. Please try again.":"تعذّر حفظ التغييرات. حاول مجدداً.","Please select an answer.":"اختر إجابة أولاً.","Note saved!":"تم حفظ الملاحظة!","Flag removed.":"تمت إزالة علامة المراجعة.","Flagged for review.":"تم تحديد السؤال للمراجعة.","Difficulty saved!":"تم حفظ مستوى الصعوبة!","Please select a difficulty level.":"اختر مستوى الصعوبة.","Highlights removed from this question.":"تمت إزالة التمييز من هذا السؤال."})[message]||message);
                 msgBox.classList.remove('hidden');
                 setTimeout(() => msgBox.classList.add('hidden'), 3000);
             }
@@ -5185,15 +5187,15 @@ async function showResults(resultsData = null) {
     const score = answeredCount > 0 ? (correct / answeredCount) * 100 : 0;
     
     if (isComplete) {
-        dom.resultModalTitle.textContent = 'Quiz Completed!';
-        dom.restartQuizButton.textContent = 'Retake Quiz';
+        setLabel(dom.resultModalTitle,"Quiz Completed!","اكتمل الامتحان!");
+        setLabel(dom.restartQuizButton,"Retake Quiz","إعادة الامتحان");
         dom.restartQuizButton.onclick = resetQuiz;
         // FIX: Remove the conflicting navigation push. 
         // handleSmartBack will safely trigger automatically via its event listener.
         dom.backToChaptersFromModal.onclick = null; 
     } else {
-        dom.resultModalTitle.textContent = 'Incomplete Quiz Results';
-        dom.restartQuizButton.textContent = 'Start New Quiz';
+        setLabel(dom.resultModalTitle,"Incomplete Quiz Results","نتائج امتحان غير مكتمل");
+        setLabel(dom.restartQuizButton,"Start New Quiz","بدء امتحان جديد");
         dom.restartQuizButton.onclick = () => { window.location.reload(); };
         dom.backToChaptersFromModal.onclick = () => {
             // Clear progress, but do NOT navigate here.
@@ -5211,7 +5213,7 @@ async function showResults(resultsData = null) {
                 userId: currentUserId,
                 quizType: quizType,
                 score: score,
-                quizTitle: dom.quizTitle.textContent,
+                quizTitle: dom.quizTitle.dataset.i18nEn || dom.quizTitle.textContent,
                 correctAnswers: correct,
                 wrongAnswers: wrong,
                 totalQuestions: data.questions.length,
@@ -5222,7 +5224,7 @@ async function showResults(resultsData = null) {
             dom.savingMessage.classList.add('hidden');
         } catch (error) {
             console.error("Error saving quiz results:", error);
-            dom.savingMessage.textContent = "Could not save results.";
+            setLabel(dom.savingMessage,"Could not save results.","تعذّر حفظ النتائج.");
         }
     }
     
@@ -5267,9 +5269,9 @@ async function showResults(resultsData = null) {
     const unansweredPercent = totalForLegend > 0 ? ((unanswered / totalForLegend) * 100).toFixed(0) : 0;
 
     document.getElementById('resultChartLegend').innerHTML = `
-        <div class="flex items-center"><span class="h-3 w-3 rounded-full bg-green-500 mr-2"></span>Correct (${correct} / ${correctPercent}%)</div>
-        <div class="flex items-center"><span class="h-3 w-3 rounded-full bg-red-500 mr-2"></span>Wrong (${wrong} / ${wrongPercent}%)</div>
-        <div class="flex items-center"><span class="h-3 w-3 rounded-full bg-zinc-400 mr-2"></span>Unanswered (${unanswered} / ${unansweredPercent}%)</div>
+        <div class="flex items-center"><span class="h-3 w-3 rounded-full bg-green-500 mr-2"></span>${label("Correct","صحيح")} (${correct} / ${correctPercent}%)</div>
+        <div class="flex items-center"><span class="h-3 w-3 rounded-full bg-red-500 mr-2"></span>${label("Wrong","خطأ")} (${wrong} / ${wrongPercent}%)</div>
+        <div class="flex items-center"><span class="h-3 w-3 rounded-full bg-zinc-400 mr-2"></span>${label("Unanswered","غير مجاب")} (${unanswered} / ${unansweredPercent}%)</div>
     `;
 
     const performanceTabsContainer = document.getElementById('performanceTabsContainer');
@@ -5668,10 +5670,10 @@ document.addEventListener('keydown', (event) => {
 
         if (dom.infoModalContent) {
             dom.infoModalContent.innerHTML = `
-                <p><strong>Book:</strong> ${book ? book.title : 'N/A'}</p>
-                <p><strong>Discipline:</strong> ${discipline ? discipline.name : 'N/A'}</p>
-                <p><strong>Chapter:</strong> Ch. ${chapterNumber} - ${chapterName}</p>
-                <p><strong>Question #:</strong> ${question.questionNumber || 'N/A'}</p>
+                <p><strong><span data-i18n-en="Book:" data-i18n-ar="الكتاب:">Book:</span></strong> ${book ? book.title : 'N/A'}</p>
+                <p><strong><span data-i18n-en="Discipline:" data-i18n-ar="الموضوع:">Discipline:</span></strong> ${discipline ? discipline.name : 'N/A'}</p>
+                <p><strong><span data-i18n-en="Chapter:" data-i18n-ar="الفصل:">Chapter:</span></strong> Ch. ${chapterNumber} - ${chapterName}</p>
+                <p><strong><span data-i18n-en="Question #:" data-i18n-ar="رقم السؤال:">Question #:</span></strong> ${question.questionNumber || 'N/A'}</p>
             `;
         }
         if (dom.infoModal) dom.infoModal.classList.remove('hidden');
@@ -5721,7 +5723,7 @@ document.addEventListener('keydown', (event) => {
                 <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
                     <input type="radio" name="difficulty" value="${level}" class="h-4 w-4 text-purple-600"
                         ${currentDifficulty === level ? 'checked' : ''}>
-                    <span class="ml-3 text-gray-700">${level}</span>
+                    <span class="ml-3 text-gray-700">${label(level,({"Very Easy":"سهل جداً","Easy":"سهل","Moderate":"متوسط","Difficult":"صعب","Very Difficult":"صعب جداً"})[level]||level)}</span>
                 </label>
             `).join('');
         }
@@ -5765,7 +5767,7 @@ document.addEventListener('keydown', (event) => {
         if (typeof setHighlightMode === 'function') setHighlightMode(!highlightModeOn);
         else {
             highlightModeOn = !highlightModeOn;
-            dom.toggleHighlightModeBtn.textContent = highlightModeOn ? 'Turn OFF' : 'Turn ON';
+            setLabel(dom.toggleHighlightModeBtn,highlightModeOn?'Turn OFF':'Turn ON',highlightModeOn?'إيقاف':'تشغيل');
         }
     });
 
@@ -5960,7 +5962,7 @@ function addFlashcardRow(editor) {
     const cell = getFlashcardSelectedCell(editor);
 
     if (!cell) {
-        alert('Click inside a table cell first.');
+        alert(tr("Click inside a table cell first.","اضغط داخل خلية من الجدول أولاً."));
         return;
     }
 
@@ -5979,7 +5981,7 @@ function deleteFlashcardRow(editor) {
     const cell = getFlashcardSelectedCell(editor);
 
     if (!cell) {
-        alert('Click inside a table cell first.');
+        alert(tr("Click inside a table cell first.","اضغط داخل خلية من الجدول أولاً."));
         return;
     }
 
@@ -6000,7 +6002,7 @@ function addFlashcardColumn(editor) {
     const cell = getFlashcardSelectedCell(editor);
 
     if (!cell) {
-        alert('Click inside a table cell first.');
+        alert(tr("Click inside a table cell first.","اضغط داخل خلية من الجدول أولاً."));
         return;
     }
 
@@ -6027,7 +6029,7 @@ function deleteFlashcardColumn(editor) {
     const cell = getFlashcardSelectedCell(editor);
 
     if (!cell) {
-        alert('Click inside a table cell first.');
+        alert(tr("Click inside a table cell first.","اضغط داخل خلية من الجدول أولاً."));
         return;
     }
 
@@ -6053,13 +6055,13 @@ function deleteFlashcardTable(editor) {
     const cell = getFlashcardSelectedCell(editor);
 
     if (!cell) {
-        alert('Click inside a table cell first.');
+        alert(tr("Click inside a table cell first.","اضغط داخل خلية من الجدول أولاً."));
         return;
     }
 
     const table = cell.closest('table');
 
-    if (confirm('Delete this table?')) {
+    if (confirm(tr("Delete this table?","حذف هذا الجدول؟"))) {
         table.remove();
         syncFlashcardEditorToTextarea(editor);
     }
@@ -6188,7 +6190,7 @@ dom.quizFlashcardModal.classList.remove('flashcard-maximized');
         const hasBackContent = back !== '' || isBackImagePresent;
 
         if (!hasFrontContent || !hasBackContent) {
-            alert("Almost there! You must provide either text OR an image for BOTH the Front AND the Back of the card.");
+            alert(tr("Almost there! You must provide either text OR an image for BOTH the Front AND the Back of the card.","أضف نصاً أو صورة لكل من الوجه الأمامي والخلفي للبطاقة."));
             return;
         }
 
@@ -6196,12 +6198,12 @@ dom.quizFlashcardModal.classList.remove('flashcard-maximized');
         const currentChapterId = currentQ.chapterId || currentQ.chapter_id;
 
         if (!currentChapterId) {
-            alert("Error: Could not identify the chapter for this question.");
+            alert(tr("Error: Could not identify the chapter for this question.","تعذّر تحديد فصل هذا السؤال."));
             return;
         }
 
         dom.saveQuizFlashcardBtn.disabled = true;
-        dom.saveQuizFlashcardBtn.textContent = 'Uploading & Saving...';
+        setLabel(dom.saveQuizFlashcardBtn,"Uploading & Saving...","جارٍ الرفع والحفظ...");
 
         try {
             let finalFrontUrl = null;
@@ -6227,21 +6229,21 @@ dom.quizFlashcardModal.classList.remove('flashcard-maximized');
 
             if (error) throw error;
             
-            dom.saveQuizFlashcardBtn.textContent = 'Saved!';
+            setLabel(dom.saveQuizFlashcardBtn,"Saved!","تم الحفظ!");
             dom.saveQuizFlashcardBtn.classList.replace('bg-indigo-600', 'bg-green-600');
             
             setTimeout(() => {
                 closeFlashcardModal();
                 dom.saveQuizFlashcardBtn.disabled = false;
-                dom.saveQuizFlashcardBtn.textContent = 'Save Card';
+                setLabel(dom.saveQuizFlashcardBtn,"Save Card","حفظ البطاقة");
                 dom.saveQuizFlashcardBtn.classList.replace('bg-green-600', 'bg-indigo-600');
             }, 1000);
 
         } catch (err) {
             console.error("Error saving flashcard:", err);
-            alert("Failed to save flashcard.");
+            alert(tr("Failed to save flashcard.","تعذّر حفظ البطاقة التعليمية."));
             dom.saveQuizFlashcardBtn.disabled = false;
-            dom.saveQuizFlashcardBtn.textContent = 'Save Card';
+            setLabel(dom.saveQuizFlashcardBtn,"Save Card","حفظ البطاقة");
         }
     });
 
