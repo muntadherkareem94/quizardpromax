@@ -4,3 +4,9 @@
   to = "https://quizardiq.com/:splat"
   status = 301
   force = true
+
+# Public clinical pharmacy campaign landing page.
+[[redirects]]
+  from = "/clinical-pharmacy"
+  to = "/clinical-pharmacy.html"
+  status = 200
