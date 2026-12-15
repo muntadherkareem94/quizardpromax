@@ -1,5 +1,6 @@
 
 import { supabase } from './supabaseClient.js';
+import { trackCheckout } from './meta-tracking.js';
 
 // Shared standalone purchase launcher.
 // Used by Store and the subscription popup.
@@ -116,6 +117,7 @@ body: {
             throw Error('Invalid payment destination.');
         }
 
+        await trackCheckout(data.request_id);
         window.location.assign(checkout.href);
 
     } catch (error) {
