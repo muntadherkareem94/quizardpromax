@@ -1,6 +1,6 @@
 /* Quizard student workspace — visual layer only. */
-html.qz-workspace{background:#edf5f9}
-.qz-workspace body{background:radial-gradient(ellipse at 50% 0,#e0f2f8 0,#f4f8fc 420px,#f6f8fc 100%);color:#182d43;font-family:Inter,"IBM Plex Sans Arabic",Arial,sans-serif}
+html.qz-workspace{background:#3da0be}
+.qz-workspace body{background:#3da0be;color:#182d43;font-family:Inter,"IBM Plex Sans Arabic",Arial,sans-serif}
 html.qz-workspace[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
 .qz-workspace button,.qz-workspace input,.qz-workspace select{font-family:inherit}
 .qz-workspace .qz-workspace-header{width:calc(100% - 48px);max-width:1180px;margin:22px auto 0;padding:10px 24px;min-height:74px;border:1px solid #e0e9f1;border-radius:20px;box-shadow:0 6px 24px #204a6a09;background:#fff}
@@ -11,8 +11,8 @@ html.qz-workspace[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,
 .qz-workspace #notificationButton:hover,.qz-workspace #profileDropdownButton:hover{background:#e2eef5}
 .qz-workspace #profileDropdownMenu,.qz-workspace #notificationPanel{max-width:calc(100vw - 32px);border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 16px 48px #16365320}
 .qz-workspace .qz-workspace-main{max-width:1228px;width:100%;margin-inline:auto;padding:28px 24px 48px}
-.qz-workspace .qz-view-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;max-width:760px;background:#e4edf4;border:1px solid #dae6ee;padding:5px;border-radius:16px;margin:0 auto 18px}
-.qz-workspace .qz-view-tabs .view-toggle-btn{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:#51677d;font-size:13px;font-weight:600;line-height:1.4;padding:10px 8px;border-radius:11px;transition:background .18s,color .18s,box-shadow .18s}
+.qz-workspace .qz-view-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;max-width:760px;background:#ffffff30;border:1px solid #ffffff36;padding:5px;border-radius:16px;margin:0 auto 18px}
+.qz-workspace .qz-view-tabs .view-toggle-btn{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:#15394a;font-size:13px;font-weight:600;line-height:1.4;padding:10px 8px;border-radius:11px;transition:background .18s,color .18s,box-shadow .18s}
 .qz-workspace .qz-view-tabs .view-toggle-btn svg{width:18px;height:18px;flex-shrink:0;stroke-width:1.7}
 .qz-workspace .qz-view-tabs .view-toggle-btn:hover{color:#226a87;background:#ffffff88}
 .qz-workspace .qz-view-tabs .view-toggle-btn.active{background:#fff;color:#245a82;box-shadow:0 2px 8px #183f5e13}
@@ -22,7 +22,7 @@ html.qz-workspace[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,
 .qz-workspace #searchInput::placeholder{color:#6e8295}
 .qz-workspace #searchInput:focus{border-color:#3da0be;box-shadow:0 0 0 3px #3da0be25}
 .qz-workspace .qz-search-icon svg{color:#6f8ba0;width:19px;height:19px}
-.qz-workspace #dashboardTitle{font-size:clamp(23px,3vw,30px);line-height:1.4;color:#19354e;font-weight:600;text-align:start;margin:0 0 20px;letter-spacing:-.02em}
+.qz-workspace #dashboardTitle{font-size:clamp(23px,3vw,30px);line-height:1.4;color:#17384b;font-weight:600;text-align:start;margin:0 0 20px;letter-spacing:-.02em}
 html.qz-workspace[dir=rtl] #dashboardTitle{letter-spacing:normal}
 .qz-workspace :is(#booksGrid,#videosGrid,#disciplinesGrid,#flashcardsBooksGrid,#flashcardsDisciplinesGrid){gap:18px;padding-inline:0}
 .qz-workspace :is(#booksGrid,#videosGrid,#disciplinesGrid,#flashcardsBooksGrid,#flashcardsDisciplinesGrid)>div{border:1px solid #e0e8ef;border-radius:18px;background:#fff;box-shadow:0 3px 16px #173a580a;transition:box-shadow .2s,border-color .2s}
@@ -34,16 +34,16 @@ html.qz-workspace[dir=rtl] #dashboardTitle{letter-spacing:normal}
 .qz-workspace :is(#booksGrid,#flashcardsBooksGrid) p.text-green-600{color:#247a91;font-size:12px;font-weight:500}
 .qz-workspace :is(#booksGrid,#flashcardsBooksGrid) .line-clamp-3{font-size:13px;color:#66798c}
 .qz-workspace :is(#booksGrid,#flashcardsBooksGrid)>div.opacity-80{opacity:.88}
-.qz-workspace #flashcardsSection>.flex{background:#e4edf4;padding:5px;border-radius:12px}
-.qz-workspace #flashcardsSection>.flex button{color:#51677d}
+.qz-workspace #flashcardsSection>.flex{background:#ffffff30;padding:5px;border-radius:12px}
+.qz-workspace #flashcardsSection>.flex button{color:#15394a}
 .qz-workspace #flashcardsSection>.flex button.active{background:white;color:#245a82}
-.qz-workspace :is(#booksGrid,#videosGrid,#disciplinesGrid,#flashcardsDisciplinesGrid,#flashcardsBooksGrid)>p.text-white,.qz-workspace #searchResultsContainer>.text-white{color:#425e76}
+.qz-workspace :is(#booksGrid,#videosGrid,#disciplinesGrid,#flashcardsDisciplinesGrid,#flashcardsBooksGrid)>p.text-white,.qz-workspace #searchResultsContainer>.text-white{color:#17384b}
 .qz-workspace #searchResultsContainer>.bg-white\/10{background:#fff}
-.qz-workspace #customQuizBtnContainer{border-color:#dbe5ed;padding-top:22px;margin-top:24px}
+.qz-workspace #customQuizBtnContainer{border-color:#ffffff60;padding-top:22px;margin-top:24px}
 .qz-workspace #openCustomQuizMenuBtn{background:linear-gradient(115deg,#6750c8,#4338ca);border-radius:12px;font-weight:600;box-shadow:0 5px 16px #4338ca24}
-.qz-workspace footer{color:#4b6a82;padding:20px 16px 70px}
-.qz-workspace footer .text-white{color:#4b6a82}
-.qz-workspace footer svg{color:#3989a7}
+.qz-workspace footer{color:#17384b;padding:20px 16px 70px}
+.qz-workspace footer .text-white{color:#17384b}
+.qz-workspace footer svg{color:#fff}
 .qz-workspace .modal h3{font-weight:600;line-height:1.5}
 .qz-workspace .modal input,.qz-workspace .modal select{font-size:14px}
 @media(min-width:768px){.qz-workspace :is(#booksGrid,#flashcardsBooksGrid)>div>.h-64{height:216px}}
