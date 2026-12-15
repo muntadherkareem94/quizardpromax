@@ -1,6 +1,6 @@
 
 // Version 6: Forces a clean slate and uses relative paths
-const CACHE_NAME = 'quizard-app-shell-v19';
+const CACHE_NAME = 'quizard-app-shell-v20';
 
 const APP_SHELL = [
   './',
@@ -51,6 +51,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   if (!url.protocol.startsWith('http') || url.hostname.includes('supabase.co') || request.method !== 'GET') {
+    return;
+  }
+
+  // Protected playback must use current authorization code, not cached HTML.
+  if (url.origin === self.location.origin && /^\/view_course(?:\.html)?\/?$/.test(url.pathname)) {
+    event.respondWith(fetch(request, {cache:'no-store'}));
     return;
   }
 
