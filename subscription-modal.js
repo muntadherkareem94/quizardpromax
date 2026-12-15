@@ -3,6 +3,7 @@
 import { supabase } from './supabaseClient.js';
 import { trackCheckout } from './meta-tracking.js';
 import './standalone-book-checkout.js';
+import {tr,label,setLabel,readLabel} from './qz-payment-i18n.js';
 
 
 // QUIZARD SUBSCRIPTION MODAL
@@ -102,7 +103,9 @@ function calculatePlanSavings(prices, planSlug, months) {
 
 
 function setMessage(message) {
-    document.getElementById('qz-sub-message').textContent = message;
+    const translations={"This book is free. No card payment will be initiated.":"هذا الكتاب مجاني. لن يتم إجراء أي عملية دفع بالبطاقة.","Payments are processed through Al-Qaseh secure checkout. Purchased access activates after verified payment.":"يتم الدفع عبر بوابة القاصة الآمنة. يُفعّل الوصول بعد التحقق من الدفع.","Book added to your dashboard.":"تمت إضافة الكتاب إلى لوحة التحكم.","This subscription option is not available. Refresh the purchase window and try again.":"خيار الاشتراك غير متاح. حدّث نافذة الشراء وحاول مجدداً.","Request submitted successfully. Your access will activate after payment verification and administrator approval.":"تم إرسال الطلب بنجاح. يُفعّل الوصول بعد التحقق من الدفع وموافقة الإدارة.","Loading subscriptions and current prices...":"جارٍ تحميل الاشتراكات والأسعار الحالية..."};
+    const ar=translations[message] || (message.startsWith('Could not open secure checkout:')?'تعذّر فتح بوابة الدفع الآمنة. إذا كانت هناك عملية سابقة معلّقة، تحقق من حالتها قبل المحاولة مجدداً.':message.startsWith('Could not add this book:')?'تعذّرت إضافة الكتاب. حاول مجدداً.':message.startsWith('Unable to load subscription plans:')?'تعذّر تحميل الاشتراكات. حاول مجدداً.':message.startsWith('Request failed:')?'تعذّر إرسال الطلب. حاول مجدداً.':message);
+    setLabel(document.getElementById('qz-sub-message'),message,ar);
 }
 
 function createSubscriptionModal() {
@@ -626,6 +629,7 @@ function createSubscriptionModal() {
         }
     `;
 
+    style.textContent += '\nhtml[dir=rtl] #qz-sub-overlay{font-family:Inter,Tajawal,Arial,sans-serif}html[dir=rtl] #qz-sub-overlay button{font-family:inherit}';
     document.head.appendChild(style);
 
     overlay = document.createElement('div');
@@ -646,31 +650,30 @@ function createSubscriptionModal() {
             </button>
 
             <h2 id="qz-sub-heading" class="qz-heading">
-                Unlock Medical Question Bank
+                <span data-i18n-en="Unlock Medical Question Bank" data-i18n-ar="فتح بنك الأسئلة الطبية">Unlock Medical Question Bank</span>
             </h2>
 
             <p class="qz-description">
-                Choose a subscription or purchase this book individually
-                if available.
+                <span data-i18n-en="Choose a subscription or purchase this book individually if available." data-i18n-ar="اختر اشتراكاً أو اشترِ هذا الكتاب منفرداً إذا كان متاحاً.">Choose a subscription or purchase this book individually if available.</span>
             </p>
 
             <div class="qz-durations">
                 <button class="qz-duration"
                         data-qz-action="duration"
                         data-months="3">
-                    3 Months
+                    <span data-i18n-en="3 Months" data-i18n-ar="3 أشهر">3 Months</span>
                 </button>
 
                 <button class="qz-duration"
                         data-qz-action="duration"
                         data-months="6">
-                    6 Months
+                    <span data-i18n-en="6 Months" data-i18n-ar="6 أشهر">6 Months</span>
                 </button>
 
                 <button class="qz-duration"
                         data-qz-action="duration"
                         data-months="12">
-                    12 Months
+                    <span data-i18n-en="12 Months" data-i18n-ar="12 شهراً">12 Months</span>
                 </button>
             </div>
 
@@ -695,15 +698,14 @@ function createSubscriptionModal() {
     </span>
 
     <span class="qz-store-info">
-        <strong>Looking for more medical books?</strong>
+        <strong><span data-i18n-en="Looking for more medical books?" data-i18n-ar="تبحث عن المزيد من الكتب الطبية؟">Looking for more medical books?</span></strong>
         <span>
-            Explore standalone books available
-            for individual purchase.
+            <span data-i18n-en="Explore standalone books available for individual purchase." data-i18n-ar="تصفّح الكتب المتاحة للشراء المنفرد.">Explore standalone books available for individual purchase.</span>
         </span>
     </span>
 
     <span class="qz-store-action">
-        Explore Store &#8599;
+        <span data-i18n-en="Explore Store ↗" data-i18n-ar="تصفّح المتجر ↗">Explore Store ↗</span>
     </span>
 </a>
 
@@ -1091,7 +1093,7 @@ function renderPlanBookCovers(books) {
     if (!items.length) {
         return `
             <div class="qz-small" style="margin:12px 0">
-                No books assigned to this plan yet.
+                <span data-i18n-en="No books assigned to this plan yet." data-i18n-ar="لم تُضف كتب إلى هذه الخطة بعد.">No books assigned to this plan yet.</span>
             </div>
         `;
     }
@@ -1139,13 +1141,12 @@ function renderPlanBookCovers(books) {
         </div>
 
         <div class="qz-small" style="margin-top:8px">
-            All ${count} book cover${count === 1 ? '' : 's'} displayed
+            ${label("All "+count+" book covers displayed","تم عرض أغلفة جميع الكتب ("+count+")")}
         </div>
 
         <details class="qz-included-details">
             <summary>
-                View all ${count} included
-                book${count === 1 ? '' : 's'}
+                ${label("View all "+count+" included books","عرض جميع الكتب المشمولة ("+count+")")}
             </summary>
 
             <ol>
@@ -1228,7 +1229,7 @@ function renderSubscriptionModal() {
             ? ''
             : `<div class="qz-notice"
                     style="grid-column:1 / -1">
-                   Currently, no plans are available for your specialty.
+                   <span data-i18n-en="Currently, no plans are available for your specialty." data-i18n-ar="لا توجد خطط متاحة لاختصاصك حالياً.">Currently, no plans are available for your specialty.</span>
                </div>`;
 
         document.getElementById('qz-sub-standalone').innerHTML = `
@@ -1240,7 +1241,7 @@ function renderSubscriptionModal() {
 
                     <div class="qz-standalone-info">
                         <strong>
-                            Purchase this book individually
+                            <span data-i18n-en="Purchase this book individually" data-i18n-ar="شراء هذا الكتاب منفرداً">Purchase this book individually</span>
                         </strong>
 
                         <div class="qz-standalone-title">
@@ -1248,24 +1249,23 @@ function renderSubscriptionModal() {
                         </div>
 
                         <div class="qz-standalone-label">
-                            Permanent Free Access
+                            <span data-i18n-en="Permanent Free Access" data-i18n-ar="وصول مجاني دائم">Permanent Free Access</span>
                         </div>
 
                         <p class="qz-small" style="margin-top:12px">
-                            No payment required. This book will be
-                            permanently added to your personal dashboard.
+                            <span data-i18n-en="No payment required. This book will be permanently added to your personal dashboard." data-i18n-ar="لا يتطلب الدفع. سيُضاف هذا الكتاب بشكل دائم إلى لوحة التحكم.">No payment required. This book will be permanently added to your personal dashboard.</span>
                         </p>
                     </div>
                 </div>
 
                 <div class="qz-price">
-                    0 IQD
+                    <span data-i18n-en="0 IQD" data-i18n-ar="0 د.ع">0 IQD</span>
                 </div>
 
                 <button type="button"
                         class="qz-purchase"
                         data-qz-action="claim-free-book">
-                    Buy This Book — 0 IQD
+                    <span data-i18n-en="Buy This Book — 0 IQD" data-i18n-ar="شراء الكتاب — 0 د.ع">Buy This Book — 0 IQD</span>
                 </button>
             </div>
         `;
@@ -1335,24 +1335,24 @@ function renderSubscriptionModal() {
     // Do not create an empty Free plan for a specialty.
     if (freeCount > 0) cards.push(`
         <div class="qz-plan free ${freeIncludesBook ? 'recommended' : ''}">
-            <h3>● Free</h3>
+            <h3><span data-i18n-en="● Free" data-i18n-ar="● مجاني">● Free</span></h3>
 
             <div class="qz-small">
-                Free books for your specialty
+                <span data-i18n-en="Free books for your specialty" data-i18n-ar="كتب مجانية لاختصاصك">Free books for your specialty</span>
             </div>
 
             <div class="qz-price">
-                Free
+                <span data-i18n-en="Free" data-i18n-ar="مجاني">Free</span>
             </div>
 
             <div class="qz-small">
-                Always available
+                <span data-i18n-en="Always available" data-i18n-ar="متاح دائماً">Always available</span>
                 <br>
-                Specialty: ${escapeHtml(speciality)}
+                ${label("Specialty:","الاختصاص:")} ${escapeHtml(speciality)}
             </div>
 
             <div class="qz-small" style="margin-top:10px">
-                ${freeCount} included books
+                ${label(freeCount+" included books",freeCount+" كتاب مشمول")}
             </div>
 
             ${renderPlanBookCovers(freeBooks)}
@@ -1365,10 +1365,10 @@ function renderSubscriptionModal() {
         : 'qz-not-included'}">
 
     ${planOnlyMode
-        ? 'Free books are always available on Dashboard.'
+        ? label("Free books are always available on Dashboard.","الكتب المجانية متاحة دائماً في لوحة التحكم.")
         : freeIncludesBook
-            ? '✓ Includes this book'
-            : 'This book is not included'}
+            ? label("✓ Includes this book","✓ يشمل هذا الكتاب")
+            : label("This book is not included","هذا الكتاب غير مشمول")}
 </div>
 
 
@@ -1376,7 +1376,7 @@ function renderSubscriptionModal() {
 <button type="button"
         class="qz-purchase"
         data-qz-action="free-plan">
-    Free Plan
+    <span data-i18n-en="Free Plan" data-i18n-ar="الخطة المجانية">Free Plan</span>
 </button>
 
         </div>
@@ -1415,7 +1415,7 @@ const purchasable =
 const priceText =
     price?.enabled && Number(price.amount_iqd) > 0
         ? formatPrice(price.amount_iqd)
-        : 'Not available yet';
+        : label('Not available yet','غير متاح بعد');
 
 const savings = calculatePlanSavings(
     prices,
@@ -1426,9 +1426,7 @@ const savings = calculatePlanSavings(
 const savingsHtml = savings && plan.enabled === true
     ? `
         <div class="qz-savings">
-            &#10003; Save ${formatPrice(savings.amount)}
-            (${savings.percentage}%)
-            compared with quarterly payments
+            ${label("✓ Save "+formatPrice(savings.amount)+" ("+savings.percentage+"%) compared with quarterly payments","✓ وفّر "+formatPrice(savings.amount)+" ("+savings.percentage+"%) مقارنة بالدفع كل 3 أشهر")}
         </div>
     `
     : '';
@@ -1533,9 +1531,9 @@ const savingsHtml = savings && plan.enabled === true
 ${savingsHtml}
 
 <div class="qz-small">
-    ${selectedMonths} months of access
+    ${label(selectedMonths+" months of access","وصول لمدة "+selectedMonths+" أشهر")}
     <br>
-    Specialty: ${escapeHtml(speciality)}
+    ${label("Specialty:","الاختصاص:")} ${escapeHtml(speciality)}
 </div>
 
 
@@ -1549,10 +1547,10 @@ ${savingsHtml}
         : 'qz-not-included'}">
 
     ${planOnlyMode
-        ? 'Select this plan to renew your membership.'
+        ? label("Select this plan to renew your membership.","اختر هذه الخطة لتجديد اشتراكك.")
         : includesBook
-            ? '✓ Includes this book'
-            : 'This book is not included'}
+            ? label("✓ Includes this book","✓ يشمل هذا الكتاب")
+            : label("This book is not included","هذا الكتاب غير مشمول")}
 </div>
 
 
@@ -1565,7 +1563,7 @@ ${savingsHtml}
                             ? 'upgrade'
                             : 'purchase'}"
                         ${buttonEnabled ? '' : 'disabled'}>
-                    ${planButtonText}
+                    ${label(planButtonText,({"Plan currently unavailable":"الخطة غير متاحة حالياً","Purchase":"شراء الاشتراك","Manage in Personal Profile":"الإدارة من الملف الشخصي","Maximum Plan":"أعلى خطة","Downgrade Unavailable":"التخفيض غير متاح","Current Plan":"الخطة الحالية","Checking Upgrades...":"جارٍ التحقق من الترقيات...","Upgrade Not Available":"الترقية غير متاحة"})[planButtonText] || (planButtonText.startsWith('Upgrade — ')?planButtonText.replace('Upgrade — ','ترقية — '):planButtonText))}
                 </button>
 
             </div>
@@ -1584,10 +1582,9 @@ ${savingsHtml}
             ? cards.join('')
             : `<div class="qz-notice" role="status"
                     style="grid-column:1 / -1;padding:24px;">
-                   <strong>Currently, no plans are available for your specialty.</strong>
+                   <strong><span data-i18n-en="Currently, no plans are available for your specialty." data-i18n-ar="لا توجد خطط متاحة لاختصاصك حالياً.">Currently, no plans are available for your specialty.</span></strong>
                    <div style="margin-top:8px;">
-                       You can still purchase individual books from any
-                       specialty using the option below or the Quizard Store.
+                       <span data-i18n-en="You can still purchase individual books from any specialty using the option below or the Quizard Store." data-i18n-ar="يمكنك شراء كتب منفردة من أي اختصاص باستخدام الخيار أدناه أو متجر كويزارد.">You can still purchase individual books from any specialty using the option below or the Quizard Store.</span>
                    </div>
                </div>`;
 
@@ -1642,9 +1639,7 @@ if (standaloneAvailable) {
     const savingsHtml = amountSaved > 0
         ? `
             <div class="qz-book-discount">
-                ✓ Save ${formatPrice(amountSaved)}
-                (${percentSaved}%)
-                compared with renewing every 3 months
+                ${label("✓ Save "+formatPrice(amountSaved)+" ("+percentSaved+"%) compared with renewing every 3 months","✓ وفّر "+formatPrice(amountSaved)+" ("+percentSaved+"%) مقارنة بالتجديد كل 3 أشهر")}
             </div>
         `
         : '';
@@ -1663,7 +1658,7 @@ const durationButtons = [3, 6, 12].map(months => {
                 data-months="${months}"
                 aria-pressed="${selectedBookMonths === months}"
                 ${enabled ? '' : 'disabled'}>
-                ${months} Months
+                ${label(months+" Months",months+" أشهر")}
             </button>
         `;
     }).join('');
@@ -1709,7 +1704,7 @@ const durationButtons = [3, 6, 12].map(months => {
                 <div class="qz-standalone-info">
 
                     <strong>
-                        Purchase this book individually
+                        <span data-i18n-en="Purchase this book individually" data-i18n-ar="شراء هذا الكتاب منفرداً">Purchase this book individually</span>
                     </strong>
 
                     <div class="qz-standalone-title">
@@ -1717,13 +1712,11 @@ const durationButtons = [3, 6, 12].map(months => {
                     </div>
 
                     <div class="qz-standalone-label">
-                        Individual Book Access
+                        <span data-i18n-en="Individual Book Access" data-i18n-ar="وصول إلى كتاب منفرد">Individual Book Access</span>
                     </div>
 
                     <p class="qz-small" style="margin-top:12px">
-                        Buy access to this book without purchasing
-                        a Premium or Platinum subscription.
-                        Select your preferred access duration.
+                        <span data-i18n-en="Buy access to this book without purchasing a Premium or Platinum subscription. Select your preferred access duration." data-i18n-ar="اشترِ حق الوصول إلى هذا الكتاب دون الاشتراك في Premium أو Platinum. اختر مدة الوصول المناسبة.">Buy access to this book without purchasing a Premium or Platinum subscription. Select your preferred access duration.</span>
                     </p>
 
                 </div>
@@ -1742,9 +1735,7 @@ const durationButtons = [3, 6, 12].map(months => {
             ${savingsHtml}
 
             <p class="qz-small">
-                ${selectedBookMonths} months of access.
-                Access expires automatically at the
-                end of the purchased period.
+                ${label(selectedBookMonths+" months of access. Access expires automatically at the end of the purchased period.","وصول لمدة "+selectedBookMonths+" أشهر. ينتهي الوصول تلقائياً بنهاية المدة المشتراة.")}
             </p>
 
             <button
@@ -1752,8 +1743,7 @@ const durationButtons = [3, 6, 12].map(months => {
                 class="qz-purchase"
                 data-qz-buy-book="${escapeHtml(currentBookId)}"
                 data-qz-book-months="${selectedBookMonths}">
-                Buy This Book —
-                ${formatPrice(selectedPrice)}
+                ${label("Buy This Book — "+formatPrice(selectedPrice),"شراء الكتاب — "+formatPrice(selectedPrice))}
             </button>
 
         </div>
@@ -1779,8 +1769,8 @@ async function claimFreeBook(button) {
 
     button.disabled = true;
 
-    const previousText = button.textContent;
-    button.textContent = 'Adding book...';
+    const previousText = readLabel(button);
+    setLabel(button,"Adding book...","جارٍ إضافة الكتاب...");
 
     try {
         const { data, error } = await supabase.rpc(
@@ -1816,7 +1806,7 @@ async function claimFreeBook(button) {
         );
 
         button.disabled = false;
-        button.textContent = previousText;
+        setLabel(button,...previousText);
     }
 }
 
@@ -1866,7 +1856,7 @@ async function startCardCheckout(planSlug, button) {
               'included in this plan. This purchase or ' +
               'upgrade will not unlock that book.';
 
-    const originalText = button.textContent;
+    const originalText = readLabel(button);
     let redirecting = false;
     let quote = null;
 
@@ -1880,7 +1870,7 @@ async function startCardCheckout(planSlug, button) {
         if (isUpgrade) {
             // Get a fresh authoritative quote.
             // Never calculate monetary credit in JavaScript.
-            button.textContent = 'Calculating upgrade...';
+            setLabel(button,"Calculating upgrade...","جارٍ حساب الترقية...");
 
             const {
                 data: freshQuote,
@@ -1913,7 +1903,7 @@ async function startCardCheckout(planSlug, button) {
 
             quote = freshQuote;
 
-            const proceed = window.confirm(
+            const proceed = window.confirm(tr(
                 'Confirm Subscription Upgrade\n\n' +
                 'Current: ' +
                     String(quote.current_plan).toUpperCase() +
@@ -1928,7 +1918,8 @@ async function startCardCheckout(planSlug, button) {
                     formatPrice(quote.net_iqd) +
                 '\n\nThe new full subscription period starts ' +
                 'after successful Al-Qaseh payment verification.' +
-                warning
+                warning,
+                'تأكيد ترقية الاشتراك\n\nالخطة الحالية: '+String(quote.current_plan).toUpperCase()+' — '+quote.current_months+' أشهر\nالخطة الجديدة: '+planSlug.toUpperCase()+' — '+months+' أشهر\n\nالسعر الكامل الجديد: '+formatPrice(quote.gross_iqd)+'\nرصيد الاشتراك غير المستخدم: -'+formatPrice(quote.credit_iqd)+'\nالمبلغ المطلوب دفعه: '+formatPrice(quote.net_iqd)+'\n\nتبدأ مدة الاشتراك الجديدة بعد التحقق من الدفع عبر القاصة.'+(warning?'\n\nتنبيه: الكتاب المحدد غير مشمول بهذه الخطة. لن يؤدي الشراء أو الترقية إلى فتحه.':''))
             );
 
             if (!proceed) return;
@@ -1942,11 +1933,12 @@ async function startCardCheckout(planSlug, button) {
             };
 
         } else {
-            const proceed = window.confirm(
+            const proceed = window.confirm(tr(
                 `Purchase ${planSlug.toUpperCase()} ` +
                 `for ${months} months?` +
                 warning +
-                '\n\nContinue to secure payment?'
+                '\n\nContinue to secure payment?',
+                'شراء '+planSlug.toUpperCase()+' لمدة '+months+' أشهر؟'+(warning?'\n\nتنبيه: الكتاب المحدد غير مشمول بهذه الخطة. لن يؤدي الشراء أو الترقية إلى فتحه.':'')+'\n\nالمتابعة إلى الدفع الآمن؟')
             );
 
             if (!proceed) return;
@@ -1959,7 +1951,7 @@ async function startCardCheckout(planSlug, button) {
             };
         }
 
-        button.textContent = 'Opening secure checkout...';
+        setLabel(button,"Opening secure checkout...","جارٍ فتح بوابة الدفع الآمنة...");
 
         const { data, error } =
             await supabase.functions.invoke(
@@ -2042,7 +2034,7 @@ async function startCardCheckout(planSlug, button) {
 
         if (!redirecting && button.isConnected) {
             button.disabled = false;
-            button.textContent = originalText;
+            setLabel(button,...originalText);
         }
     }
 }
@@ -2054,13 +2046,13 @@ async function submitSubscriptionRequest(kind, slug, button) {
         ? `${slug.toUpperCase()} for ${selectedMonths} months`
         : 'this individual book';
 
-    if (!confirm(`Submit a purchase request for ${description}?`)) {
+    if (!confirm(tr(`Submit a purchase request for ${description}?`,kind==='plan'?`إرسال طلب شراء ${slug.toUpperCase()} لمدة ${selectedMonths} أشهر؟`:'إرسال طلب شراء هذا الكتاب منفرداً؟'))) {
         return;
     }
 
-    const oldText = button.textContent.trim();
+    const oldText = readLabel(button);
     button.disabled = true;
-    button.textContent = 'Submitting...';
+    setLabel(button,"Submitting...","جارٍ الإرسال...");
 
     try {
         
@@ -2083,12 +2075,12 @@ const { error } = await supabase.rpc(
             'and administrator approval.'
         );
 
-        button.textContent = 'Request Pending';
+        setLabel(button,"Request Pending","الطلب قيد الانتظار");
 
     } catch (error) {
         setMessage('Request failed: ' + error.message);
         button.disabled = false;
-        button.textContent = oldText;
+        setLabel(button,...oldText);
     }
 }
 
@@ -2145,8 +2137,7 @@ async function openSubscriptionModal(
 
     overlay.querySelector('.qz-close').focus();
 
-    document.getElementById('qz-sub-heading').textContent =
-        'Unlock Medical Question Bank';
+    setLabel(document.getElementById('qz-sub-heading'),'Unlock Medical Question Bank','فتح بنك الأسئلة الطبية');
 
     document.getElementById('qz-sub-cards').innerHTML = '';
     document.getElementById('qz-sub-standalone').innerHTML = '';
@@ -2269,14 +2260,14 @@ const bookTitle =
 
 
 
-document.getElementById('qz-sub-heading').textContent =
+const headingText =
     planOnlyMode
         ? subscriptionState.mode === 'active'
             ? 'Manage My Subscription'
             : 'Choose Your Subscription'
         : 'Unlock ' + bookTitle;
 
-overlay.querySelector('.qz-description').textContent =
+const descriptionText =
     planOnlyMode
         ? subscriptionState.mode === 'active'
             ? 'Current plan: ' +
@@ -2302,6 +2293,8 @@ overlay.querySelector('.qz-description').textContent =
               'Specialty: ' + speciality + '.'
         : 'Choose a subscription or purchase this book ' +
           'individually if available.';
+setLabel(document.getElementById('qz-sub-heading'),headingText,planOnlyMode?(subscriptionState.mode==='active'?'إدارة اشتراكي':'اختر اشتراكك'):'فتح '+bookTitle);
+setLabel(overlay.querySelector('.qz-description'),descriptionText,planOnlyMode?(subscriptionState.mode==='active'?'الخطة الحالية: '+String(subscriptionState.plan_slug||'Paid').toUpperCase()+([3,6,12].includes(Number(subscriptionState.months))?' — '+subscriptionState.months+' أشهر':'')+'. اختر ترقية متاحة أدناه. يُخصم الرصيد المتبقي من الاشتراك المدفوع تلقائياً عند الدفع. الاختصاص: '+speciality+'.':'اختر Premium أو Platinum ومدة الوصول. الأسعار والكتب المشمولة موضحة أدناه. الاختصاص: '+speciality+'.'):'اختر اشتراكاً أو اشترِ هذا الكتاب منفرداً إذا كان متاحاً.');
 
 
 

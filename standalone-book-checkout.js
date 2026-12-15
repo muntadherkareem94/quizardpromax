@@ -1,6 +1,7 @@
 
 import { supabase } from './supabaseClient.js';
 import { trackCheckout } from './meta-tracking.js';
+import {tr,setLabel,readLabel} from './qz-payment-i18n.js';
 
 // Shared standalone purchase launcher.
 // Used by Store and the subscription popup.
@@ -16,10 +17,11 @@ function showCheckoutError(message) {
         document.getElementById('qz-sub-overlay') &&
         !document.getElementById('qz-sub-overlay').hidden;
 
+    const ar=({'Book ID is missing.':'معرّف الكتاب غير موجود.','Choose a valid book duration.':'اختر مدة وصول صالحة.','Please sign in before purchasing.':'سجّل الدخول قبل الشراء.'})[message] || 'تعذّر بدء شراء الكتاب. إذا كانت هناك عملية دفع سابقة، تحقق من حالتها قبل المحاولة مجدداً.';
     if (popupVisible && popupNotice) {
-        popupNotice.textContent = message;
+        setLabel(popupNotice,message,ar);
     } else {
-        window.alert(message);
+        window.alert(tr(message,ar));
     }
 }
 
@@ -48,11 +50,12 @@ export async function startStandaloneCheckout(bookId, button) {
         return;
     }
 
-const proceed = window.confirm(
+const proceed = window.confirm(tr(
     `Purchase this book for ${months} months?\n\n` +
     'Only this book will be unlocked. ' +
     'Premium and Platinum are not included.\n\n' +
-    'You will be redirected to Al-Qaseh secure checkout.'
+    'You will be redirected to Al-Qaseh secure checkout.',
+    'شراء هذا الكتاب لمدة '+months+' أشهر؟\n\nسيتم فتح هذا الكتاب فقط. لا يشمل الاشتراك في Premium أو Platinum.\n\nسيتم تحويلك إلى بوابة القاصة الآمنة للدفع.')
 );
 
 
@@ -60,11 +63,11 @@ const proceed = window.confirm(
 
     checkoutBusy = true;
 
-    const originalText = button?.textContent || '';
+    const originalText = readLabel(button);
 
     if (button) {
         button.disabled = true;
-        button.textContent = 'Opening secure checkout...';
+        setLabel(button,'Opening secure checkout...','جارٍ فتح بوابة الدفع الآمنة...');
     }
 
     try {
@@ -132,7 +135,7 @@ body: {
 
         if (button) {
             button.disabled = false;
-            button.textContent = originalText;
+            setLabel(button,...originalText);
         }
     }
 }
