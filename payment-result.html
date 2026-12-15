@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" data-default-lang="en" data-title-ar="كويزارد | حالة الدفع" data-title-en="Quizard | Payment Status">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -173,6 +173,7 @@ p {
     .actions { flex-direction: column; }
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/qz-language.css?v=5"><script defer src="/qz-i18n.js?v=4"></script><style>html[dir=rtl] body{font-family:Inter,"Tajawal",Arial,sans-serif}html[dir=rtl] button{font-family:inherit}.brand .qz-language-toggle{margin-inline-start:auto}#rReference,#rAmount,#rPlan,#rSpecialty{unicode-bidi:isolate}#rReference{direction:ltr}</style>
 </head>
 
 <body>
@@ -184,16 +185,16 @@ p {
         Quizard Pro Max
     </div>
 
-    <span id="paymentGateway" class="pill">
+    <span id="paymentGateway" class="pill" data-i18n-en="Checking payment provider" data-i18n-ar="جارٍ التحقق من بوابة الدفع">
         Checking payment provider
     </span>
 
     <div id="indicator" class="indicator"
          aria-hidden="true">…</div>
 
-    <h1 id="heading">Verifying your payment</h1>
+    <h1 id="heading" data-i18n-en="Verifying your payment" data-i18n-ar="جارٍ التحقق من الدفع">Verifying your payment</h1>
 
-    <p id="description" role="status" aria-live="polite">
+    <p id="description" role="status" aria-live="polite" data-i18n-en="Checking the payment record in Quizard. This may take a few moments." data-i18n-ar="جارٍ التحقق من سجل الدفع في كويزارد. قد يستغرق ذلك بعض الوقت.">
         Checking the payment record in Quizard.
         This may take a few moments.
     </p>
@@ -202,53 +203,53 @@ p {
 
 
 <div class="detail">
-    <span id="rProductLabel">Plan</span>
+    <span id="rProductLabel" data-i18n-en="Plan" data-i18n-ar="الخطة">Plan</span>
     <span id="rPlan">—</span>
 </div>
 
 
         <div class="detail">
-            <span>Specialty</span>
+            <span data-i18n-en="Specialty" data-i18n-ar="الاختصاص">Specialty</span>
             <span id="rSpecialty">—</span>
         </div>
 
   
 <div class="detail">
-    <span id="rDurationLabel">Duration</span>
+    <span id="rDurationLabel" data-i18n-en="Duration" data-i18n-ar="المدة">Duration</span>
     <span id="rMonths">—</span>
 </div>
 
 
         <div class="detail">
-            <span>Amount</span>
+            <span data-i18n-en="Amount" data-i18n-ar="المبلغ">Amount</span>
             <span id="rAmount">—</span>
         </div>
 
         <div class="detail">
-            <span>Payment status</span>
+            <span data-i18n-en="Payment status" data-i18n-ar="حالة الدفع">Payment status</span>
             <span id="rStatus">—</span>
         </div>
 
         <div class="detail">
-            <span>Reference</span>
+            <span data-i18n-en="Reference" data-i18n-ar="الرقم المرجعي">Reference</span>
             <span id="rReference">—</span>
         </div>
 
-    </div>
+    <button type="button" class="qz-language-toggle" data-qz-language-toggle data-current-lang="en" aria-label="Arabic language / اللغة العربية" aria-pressed="false"><span lang="en">EN</span><span lang="ar">عربي</span></button></div>
 
     <div class="actions">
-        <a class="btn" href="dashboard.html">
+        <a class="btn" href="dashboard.html" data-i18n-en="Go to Dashboard" data-i18n-ar="الانتقال إلى لوحة التحكم">
             Go to Dashboard
         </a>
 
         <button class="btn secondary"
                 id="checkAgain"
-                type="button">
+                type="button" data-i18n-en="Check payment again" data-i18n-ar="إعادة التحقق من الدفع">
             Check payment again
         </button>
     </div>
 
-    <p class="footnote">
+    <p class="footnote" data-i18n-en="Only a verified server-side payment can activate a subscription. The browser redirect alone is not confirmation. Keep your transaction reference if you need payment support." data-i18n-ar="يُفعّل الاشتراك فقط بعد التحقق من الدفع على السيرفر. العودة من بوابة الدفع وحدها ليست تأكيداً. احتفظ بالرقم المرجعي إذا احتجت إلى دعم الدفع.">
         Only a verified server-side payment can activate
         a subscription. The browser redirect alone is not
         confirmation. Keep your transaction reference
@@ -261,6 +262,7 @@ p {
 
 import { supabase } from './supabaseClient.js';
 import { trackPurchase } from './meta-tracking.js';
+import {setLabel} from './qz-payment-i18n.js';
 
 const $ = id => document.getElementById(id);
 
@@ -302,25 +304,23 @@ function state(kind, title, description) {
         kind === 'paid' ? '✓' :
         (kind === 'failed' || kind === 'error') ? '×' : '…';
 
-    $('heading').textContent = title;
-    $('description').textContent = description;
+    const translations={"Payment confirmed":"تم تأكيد الدفع","Payment not confirmed":"لم يتم تأكيد الدفع","Payment verification in progress":"جارٍ التحقق من الدفع","Still waiting for confirmation":"بانتظار تأكيد الدفع","Unable to verify payment":"تعذّر التحقق من الدفع","Your payment was verified by Quizard. Your purchase has been recorded. Open the Dashboard to see your current access.":"تم التحقق من دفعتك في كويزارد وتسجيل عملية الشراء. افتح لوحة التحكم للاطلاع على صلاحيات الوصول الحالية.","This transaction did not activate the purchased product. If your card appears charged, contact support with your transaction reference.":"لم تُفعّل هذه العملية المنتج. إذا تم خصم المبلغ من بطاقتك، تواصل مع الدعم وأرسل الرقم المرجعي للعملية.","We are waiting for confirmation from the payment backend. Please do not submit a second purchase yet.":"بانتظار التأكيد من نظام الدفع. يرجى عدم إجراء عملية شراء ثانية حالياً.","No final status has been recorded yet. You can check again later. Do not buy the same plan twice until this payment is resolved.":"لم تُسجّل الحالة النهائية بعد. يمكنك التحقق مجدداً لاحقاً. لا تشترِ الخطة نفسها مرتين قبل حسم العملية.","The payment reference is missing or invalid. Return to Dashboard to check your account.":"الرقم المرجعي للدفع مفقود أو غير صالح. ارجع إلى لوحة التحكم للتحقق من حسابك.","Please sign in to Quizard on this website with the account used for your purchase, then reopen this payment-result link.":"سجّل الدخول إلى كويزارد بالحساب المستخدم للشراء، ثم افتح رابط نتيجة الدفع مجدداً.","Payment record not found for this account. Sign in with the account that initiated checkout.":"لم يتم العثور على سجل دفع لهذا الحساب. سجّل الدخول بالحساب الذي بدأ عملية الشراء.","Payment reference mismatch. Do not make another payment; contact support.":"الرقم المرجعي غير مطابق. لا تدفع مرة أخرى؛ تواصل مع الدعم.","Could not check the payment right now.":"تعذّر التحقق من الدفع حالياً."};
+    setLabel($('heading'),title,translations[title]||title);
+    setLabel($('description'),description,translations[description]||(kind==='error'?'تعذّر التحقق من الدفع. لا تكرر الدفع قبل التأكد من حالة العملية. تواصل مع الدعم عند الحاجة.':description));
 }
 
 
 function showReceipt(row) {
     $('receipt').hidden = false;
-    $('paymentGateway').textContent =
-        row.provider === 'alqaseh'
+    setLabel($('paymentGateway'),row.provider === 'alqaseh'
             ? (row.alqaseh_environment === 'production' ? 'Al-Qaseh · Card payment' : 'Al-Qaseh Sandbox · Test transaction')
-            : 'Qi · Historical payment';
+            : 'Qi · Historical payment',row.provider==='alqaseh'?(row.alqaseh_environment==='production'?'القاصة · دفع بالبطاقة':'القاصة · عملية اختبار'):'Qi · عملية سابقة');
 
     const isBook = row.kind === 'book';
 
-    $('rProductLabel').textContent =
-        isBook ? 'Book' : 'Plan';
+    setLabel($('rProductLabel'),isBook?'Book':'Plan',isBook?'الكتاب':'الخطة');
 
-    $('rDurationLabel').textContent =
-        isBook ? 'Access' : 'Duration';
+    setLabel($('rDurationLabel'),isBook?'Access':'Duration',isBook?'مدة الوصول':'المدة');
 
     $('rPlan').textContent = isBook
         ? (row.book_title || 'Individual Book')
@@ -333,19 +333,17 @@ function showReceipt(row) {
     $('rSpecialty').textContent = row.speciality;
 
    
-$('rMonths').textContent = isBook
+setLabel($('rMonths'),isBook
     ? (
         Number(row.book_duration_months || 3) +
         ' months of individual book access'
     )
-    : row.months + ' months';
+    : row.months + ' months',isBook?'وصول إلى الكتاب لمدة '+Number(row.book_duration_months||3)+' أشهر':row.months+' أشهر');
 
 
-    $('rAmount').textContent =
-        Number(row.amount_iqd).toLocaleString('en-IQ') +
-        ' ' + row.currency;
+    setLabel($('rAmount'),Number(row.amount_iqd).toLocaleString('en-IQ')+' '+row.currency,Number(row.amount_iqd).toLocaleString('en-IQ')+' '+(row.currency==='IQD'?'د.ع':row.currency));
 
-    $('rStatus').textContent = row.status.toUpperCase();
+    setLabel($('rStatus'),row.status.toUpperCase(),({paid:'مدفوع',failed:'فشل الدفع',pending:'قيد الانتظار',created:'تم إنشاء الطلب',cancelled:'ملغى',expired:'منتهي'})[row.status]||row.status.toUpperCase());
 
     $('rReference').textContent = row.request_id;
 }
