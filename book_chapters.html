@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-default-lang="en" data-title-en="Quizard - Chapters" data-title-ar="كويزارد | فصول الكتاب">
 <head>
     <meta charset="UTF-8">
     <meta name="view-transition" content="same-origin">
@@ -58,13 +58,14 @@ canvas[id^="ch-chart-"]{
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Quizard">
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/qz-language.css?v=5"><script defer src="/qz-i18n.js?v=4"></script><style>html[dir=rtl] body{font-family:Inter,"Tajawal",Arial,sans-serif}html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select{font-family:inherit}html[dir=rtl] #profileDropdownMenu{right:auto;left:0}html[dir=rtl] .dropdown-item svg,html[dir=rtl] .dropdown-item img{margin-right:0;margin-inline-end:.75rem}html[dir=rtl] #headerBackBtn svg,html[dir=rtl] #backToChaptersButton svg{transform:scaleX(-1)}html[dir=rtl] #questionDisplay,html[dir=rtl] #optionsContainer,html[dir=rtl] #explanationText,html[dir=rtl] .question-content,html[dir=rtl] .explanation-content{direction:ltr;text-align:left;font-family:Inter,Arial,sans-serif;unicode-bidi:isolate}html[dir=rtl] .question-content *,html[dir=rtl] .explanation-content *{font-family:inherit}html[dir=rtl] #optionsContainer .option-text{direction:ltr;text-align:left} @media(max-width:480px){header .qz-language-toggle{width:72px}header .h-16{height:3rem}header{padding-inline:10px!important}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
 </head>
 <body class="flex flex-col min-h-screen" style="background-color: #3da0be;">
 <header class="container mx-auto max-w-4xl mt-8 bg-white shadow-md py-2 px-6 flex items-center justify-between z-20 rounded-xl">
-    <div class="flex-1">
-        <button id="headerBackBtn" class="text-gray-600 hover:text-purple-600" title="Back to Dashboard">
+    <div class="flex-1 flex items-center gap-2">
+        <button id="headerBackBtn" class="text-gray-600 hover:text-purple-600" title="Back to Dashboard" data-i18n-title-en="Back to Dashboard" data-i18n-title-ar="العودة إلى لوحة التحكم">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-        </button>
+        </button><button type="button" class="qz-language-toggle" data-qz-language-toggle data-current-lang="en" aria-label="Arabic language / اللغة العربية" aria-pressed="false"><span lang="en">EN</span><span lang="ar">عربي</span></button>
     </div>
 
     <div class="flex-shrink-0">
@@ -72,12 +73,12 @@ canvas[id^="ch-chart-"]{
     </div>
     
     <div class="flex-1 flex justify-end items-center space-x-3">
-        <button id="notificationButton" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition" title="Notifications">
+        <button id="notificationButton" class="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition" title="Notifications" data-i18n-title-en="Notifications" data-i18n-title-ar="الإشعارات">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
         </button>
 
         <div class="relative">
-            <button id="profileDropdownButton" class="w-10 h-10 rounded-full bg-gray-200 flex justify-center items-center overflow-hidden" title="Account"></button>
+            <button id="profileDropdownButton" class="w-10 h-10 rounded-full bg-gray-200 flex justify-center items-center overflow-hidden" title="Account" data-i18n-title-en="Account" data-i18n-title-ar="الحساب"></button>
             <div class="absolute bottom-0 right-0 w-4 h-4 bg-gray-200 rounded-full flex items-center justify-center border-2 border-white pointer-events-none">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -87,31 +88,31 @@ canvas[id^="ch-chart-"]{
                  <a href="user_profile.html" class="flex items-center p-3 hover:bg-gray-100 rounded-lg">
                     <div id="dropdownProfileImage" class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden mr-4 flex-shrink-0"></div>
                     <div>
-                        <p id="dropdownUsername" class="font-semibold text-gray-800 break-all">Loading...</p>
-                        <p class="text-sm text-gray-500">View your profile</p>
+                        <p id="dropdownUsername" class="font-semibold text-gray-800 break-all"><span data-i18n-en="Loading..." data-i18n-ar="جارٍ التحميل...">Loading...</span></p>
+                        <p class="text-sm text-gray-500"><span data-i18n-en="View your profile" data-i18n-ar="عرض ملفك الشخصي">View your profile</span></p>
                     </div>
                 </a>
                 <hr class="my-2">
                 <a href="dashboard.html" class="dropdown-item">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
-                    <span>Dashboard</span>
+                    <span><span data-i18n-en="Dashboard" data-i18n-ar="لوحة التحكم">Dashboard</span></span>
                 </a>
                 <a href="performance_analytics.html" class="dropdown-item">
                     <img src="images/performance-analysis.png" alt="Performance Analytics" class="h-6 w-6 mr-3">
-                    <span>Performance Analytics</span>
+                    <span><span data-i18n-en="Performance Analytics" data-i18n-ar="تحليل الأداء">Performance Analytics</span></span>
                 </a>
                 <a href="#" class="dropdown-item">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                    <span>Settings</span>
+                    <span><span data-i18n-en="Settings" data-i18n-ar="الإعدادات">Settings</span></span>
                 </a>
                 <a href="store.html" class="dropdown-item">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                    <span>Store</span>
+                    <span><span data-i18n-en="Store" data-i18n-ar="المتجر">Store</span></span>
                 </a>
                 <hr class="my-2">
                 <button id="logoutButton" class="dropdown-item w-full text-left">
                      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
-                    <span>Log Out</span>
+                    <span><span data-i18n-en="Log Out" data-i18n-ar="تسجيل الخروج">Log Out</span></span>
                 </button>
             </div>
         </div>
@@ -119,13 +120,13 @@ canvas[id^="ch-chart-"]{
 </header>
 
     <main class="flex-grow container mx-auto px-4 py-8 md:py-12">
-      <h2 id="bookTitle" class="font-extrabold text-white mb-6 md:mb-8 px-2 text-center drop-shadow-lg leading-tight tracking-tight" style="font-size: clamp(1.1rem, 5vw, 2.25rem); text-wrap: balance; word-break: break-word;">Loading Chapters...</h2>
+      <h2 id="bookTitle" class="font-extrabold text-white mb-6 md:mb-8 px-2 text-center drop-shadow-lg leading-tight tracking-tight" style="font-size: clamp(1.1rem, 5vw, 2.25rem); text-wrap: balance; word-break: break-word;"><span data-i18n-en="Loading Chapters..." data-i18n-ar="جارٍ تحميل الفصول...">Loading Chapters...</span></h2>
   <div id="quizBtnWrapper" class="text-center mb-8">
             <button id="bookQuizButton" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition transform hover:scale-105">
-                Start Book Quiz
+                <span data-i18n-en="Start Book Quiz" data-i18n-ar="ابدأ امتحان الكتاب">Start Book Quiz</span>
             </button>
             <button id="bookFlashcardsButton" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition transform hover:scale-105 hidden">
-                Study All Book Flashcards
+                <span data-i18n-en="Study All Book Flashcards" data-i18n-ar="دراسة جميع بطاقات الكتاب">Study All Book Flashcards</span>
             </button>
         </div>
         <div id="chaptersList" class="space-y-4 max-w-3xl mx-auto"></div>
@@ -135,32 +136,32 @@ canvas[id^="ch-chart-"]{
     </main>
     <div id="customQuizChoiceModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-[60]">
     <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center">
-        <h3 class="text-2xl font-bold text-gray-800 mb-6">Custom Quiz</h3>
+        <h3 class="text-2xl font-bold text-gray-800 mb-6"><span data-i18n-en="Custom Quiz" data-i18n-ar="امتحان مخصص">Custom Quiz</span></h3>
         <div class="flex flex-col gap-4">
-            <button id="resumeCustomQuizBtn" class="hidden w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">Resume Previous Quiz</button>
-            <button id="createNewCustomQuizBtn" class="w-full py-3 px-6 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg">Create New Quiz</button>
-            <button id="cancelChoiceBtn" class="mt-4 w-full py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg">Cancel</button>
+            <button id="resumeCustomQuizBtn" class="hidden w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg"><span data-i18n-en="Resume Previous Quiz" data-i18n-ar="استئناف الامتحان السابق">Resume Previous Quiz</span></button>
+            <button id="createNewCustomQuizBtn" class="w-full py-3 px-6 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg"><span data-i18n-en="Create New Quiz" data-i18n-ar="إنشاء امتحان جديد">Create New Quiz</span></button>
+            <button id="cancelChoiceBtn" class="mt-4 w-full py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg"><span data-i18n-en="Cancel" data-i18n-ar="إلغاء">Cancel</span></button>
         </div>
     </div>
 </div>
     <div id="quizModeModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center">
-            <h3 class="text-2xl font-bold text-gray-800 mb-6">How would you like to take the quiz?</h3>
+            <h3 class="text-2xl font-bold text-gray-800 mb-6"><span data-i18n-en="How would you like to take the quiz?" data-i18n-ar="كيف تريد إجراء الامتحان؟">How would you like to take the quiz?</span></h3>
             <div class="flex flex-col gap-4">
-                <button id="sequentialModeButton" class="w-full py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg">Sequential</button>
-                <button id="randomModeButton" class="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">Random</button>
-                <button id="customModeButton" class="w-full py-3 px-6 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg">Custom</button>
-                <button id="cancelModeButton" class="mt-4 w-full py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg">Cancel</button>
+                <button id="sequentialModeButton" class="w-full py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg"><span data-i18n-en="Sequential" data-i18n-ar="تسلسلي">Sequential</span></button>
+                <button id="randomModeButton" class="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg"><span data-i18n-en="Random" data-i18n-ar="عشوائي">Random</span></button>
+                <button id="customModeButton" class="w-full py-3 px-6 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg"><span data-i18n-en="Custom" data-i18n-ar="مخصص">Custom</span></button>
+                <button id="cancelModeButton" class="mt-4 w-full py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg"><span data-i18n-en="Cancel" data-i18n-ar="إلغاء">Cancel</span></button>
             </div>
         </div>
     </div>
     <div id="flashcardModeModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center">
-        <h3 class="text-2xl font-bold text-gray-800 mb-6">Flashcard Order</h3>
+        <h3 class="text-2xl font-bold text-gray-800 mb-6"><span data-i18n-en="Flashcard Order" data-i18n-ar="ترتيب البطاقات">Flashcard Order</span></h3>
         <div class="flex flex-col gap-4">
-            <button id="fcSequentialBtn" class="w-full py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow-md transition-all active:scale-95">Sequential</button>
-            <button id="fcRandomBtn" class="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md transition-all active:scale-95">Random</button>
-            <button id="fcCancelBtn" class="mt-4 w-full py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg">Cancel</button>
+            <button id="fcSequentialBtn" class="w-full py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow-md transition-all active:scale-95"><span data-i18n-en="Sequential" data-i18n-ar="تسلسلي">Sequential</span></button>
+            <button id="fcRandomBtn" class="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow-md transition-all active:scale-95"><span data-i18n-en="Random" data-i18n-ar="عشوائي">Random</span></button>
+            <button id="fcCancelBtn" class="mt-4 w-full py-2 px-6 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg"><span data-i18n-en="Cancel" data-i18n-ar="إلغاء">Cancel</span></button>
         </div>
     </div>
 </div>
@@ -171,6 +172,7 @@ canvas[id^="ch-chart-"]{
 <script type="module">
 import { supabase } from './supabaseClient.js';
 import { initNotifications } from './notifications.js';
+import {tr,label,setLabel} from './qz-payment-i18n.js';
 
 // Build the notification dropdown/badge and load unread status
 initNotifications();
@@ -202,9 +204,9 @@ const externalTooltipHandler = (context) => {
     const pct = (val) => total > 0 ? Math.round((val / total) * 100) + '%' : '0%';
 
     tooltipEl.innerHTML = `
-        <div class="flex justify-between mb-1"><div class="flex items-center"><span class="w-2 h-2 rounded-full bg-green-500 mr-2"></span>Correct</div><span class="font-bold ml-2">${correct} <span class="text-slate-400 text-[10px]">(${pct(correct)})</span></span></div>
-        <div class="flex justify-between mb-1"><div class="flex items-center"><span class="w-2 h-2 rounded-full bg-red-500 mr-2"></span>Wrong</div><span class="font-bold ml-2">${wrong} <span class="text-slate-400 text-[10px]">(${pct(wrong)})</span></span></div>
-        <div class="flex justify-between"><div class="flex items-center"><span class="w-2 h-2 rounded-full bg-gray-300 mr-2"></span>Left</div><span class="font-bold ml-2">${unanswered} <span class="text-slate-400 text-[10px]">(${pct(unanswered)})</span></span></div>
+        <div class="flex justify-between mb-1"><div class="flex items-center"><span class="w-2 h-2 rounded-full bg-green-500 mr-2"></span><span data-i18n-en="Correct" data-i18n-ar="صحيح">Correct</span></div><span class="font-bold ml-2">${correct} <span class="text-slate-400 text-[10px]">(${pct(correct)})</span></span></div>
+        <div class="flex justify-between mb-1"><div class="flex items-center"><span class="w-2 h-2 rounded-full bg-red-500 mr-2"></span><span data-i18n-en="Wrong" data-i18n-ar="خطأ">Wrong</span></div><span class="font-bold ml-2">${wrong} <span class="text-slate-400 text-[10px]">(${pct(wrong)})</span></span></div>
+        <div class="flex justify-between"><div class="flex items-center"><span class="w-2 h-2 rounded-full bg-gray-300 mr-2"></span><span data-i18n-en="Left" data-i18n-ar="متبقي">Left</span></div><span class="font-bold ml-2">${unanswered} <span class="text-slate-400 text-[10px]">(${pct(unanswered)})</span></span></div>
     `;
 
     const rect = chart.canvas.getBoundingClientRect();
@@ -626,7 +628,7 @@ function updateUserProfileIcon(user, userData) {
     }
     
     const usernameContainer = document.getElementById('dropdownUsername').parentNode;
-    usernameContainer.innerHTML = usernameHTML + '<p class="text-sm text-gray-500">View your profile</p>';
+    usernameContainer.innerHTML = usernameHTML + '<p class="text-sm text-gray-500"><span data-i18n-en="View your profile" data-i18n-ar="عرض ملفك الشخصي">View your profile</span></p>';
 }
 
     // --- START: ADD THIS ENTIRE BLOCK ---
@@ -706,7 +708,7 @@ function updateUserProfileIcon(user, userData) {
         }
 
         if (sourcesToSequence.length === 0) {
-            listEl.innerHTML = `<p class="text-sm text-gray-500">Select chapters to build a sequence.</p>`;
+            listEl.innerHTML = `<p class="text-sm text-gray-500"><span data-i18n-en="Select chapters to build a sequence." data-i18n-ar="حدد الفصول لإنشاء التسلسل.">Select chapters to build a sequence.</span></p>`;
             return;
         }
 
@@ -767,8 +769,7 @@ dom.customQuizForm.addEventListener('change', (e) => {
 async function loadBookAndChapters() {
 
     if (!bookId || !currentUser) {
-        dom.bookTitle.textContent =
-            "Book Not Found or User Not Logged In";
+        setLabel(dom.bookTitle,"Book Not Found or User Not Logged In","الكتاب غير موجود أو لم يتم تسجيل الدخول");
         return;
     }
 
@@ -780,8 +781,7 @@ async function loadBookAndChapters() {
 
     if (permissionError) {
         console.error('Book permission check failed:', permissionError);
-        dom.bookTitle.textContent =
-            'Unable to verify book access.';
+        setLabel(dom.bookTitle,"Unable to verify book access.","تعذّر التحقق من صلاحية الوصول للكتاب.");
         return;
     }
 
@@ -812,7 +812,7 @@ async function loadBookAndChapters() {
         window.allQuestionsInBook = questions || [];
 
         if (currentBookChapters.length === 0) {
-            listEl.innerHTML = '<p class="text-white text-center bg-white/10 p-4 rounded-lg">No chapters found.</p>';
+            listEl.innerHTML = '<p class="text-white text-center bg-white/10 p-4 rounded-lg"><span data-i18n-en="No chapters found." data-i18n-ar="لم يتم العثور على فصول.">No chapters found.</span></p>';
             if (dom.bookQuizButton) dom.bookQuizButton.style.display = 'none';
             return;
         }
@@ -874,7 +874,7 @@ async function loadBookAndChapters() {
                             <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-gray-900 tracking-tight group-hover:text-indigo-700 transition-all duration-200 leading-tight break-words">
                                 ${chapter.name}
                             </h3>
-                            <p class="text-[10px] sm:text-xs text-gray-500 font-medium mt-0.5 sm:mt-1">${total} Questions</p>
+                            <p class="text-[10px] sm:text-xs text-gray-500 font-medium mt-0.5 sm:mt-1">${total} ${label("Questions","سؤال")}</p>
                         </div>
                     </div>
                     <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 flex-shrink-0 ml-1 sm:ml-0">
@@ -882,7 +882,7 @@ async function loadBookAndChapters() {
                             <canvas id="ch-chart-${chapter.id}"></canvas>
                         </div>
                         <button class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold py-2 sm:py-2.5 px-4 sm:px-6 rounded-lg shadow-sm transition-all active:scale-95 whitespace-nowrap" onclick="window.launchChapterQuiz('${chapter.id}')">
-                            ${targetMode === 'flashcards' ? 'Study Deck' : 'Start'}
+                            ${targetMode === "flashcards" ? label("Study Deck","دراسة البطاقات") : label("Start","ابدأ")}
                         </button>
                     </div>
                 `;
@@ -955,7 +955,7 @@ const cHistory =
 if (cBookData && cChapters && cChapters.length > 0) {
     paintChapters(cBookData, cChapters, cQuestions, cHistory || []);
 } else {
-    dom.bookTitle.textContent = "Loading Chapters...";
+    setLabel(dom.bookTitle,"Loading Chapters...","جارٍ تحميل الفصول...");
     listEl.innerHTML = Array(8).fill(0).map(() => `<div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between opacity-50 mb-3 animate-pulse"><div class="flex items-center gap-4 w-1/2"><div class="w-10 h-10 bg-gray-200 rounded-full"></div><div class="h-5 bg-gray-200 rounded w-full"></div></div><div class="w-12 h-12 bg-gray-200 rounded-full"></div></div>`).join('');
 }
 
@@ -1034,7 +1034,7 @@ async function initializeCustomQuizBuilder() {
 
     sourcesSelector = new SlimSelect({
         select: '#sourcesSelect',
-        settings: { placeholderText: 'Select chapters...', searchPlaceholder: 'Search...' },
+        settings: { placeholderText: tr('Select chapters...','اختر الفصول...'), searchPlaceholder: tr('Search...','ابحث...') },
         events: {
             afterChange: () => scheduleRecalculateAvailableQuestionsAndUpdateUI()
         }
@@ -1198,7 +1198,7 @@ async function populateSlidersFromSelection(questionPool) {
 
                 countInput.value = newTotal;
                 updateAllLabels(newTotal);
-                dom.buildStatus.textContent = `${newTotal} questions available.`;
+                setLabel(dom.buildStatus,`${newTotal} questions available.`,`متاح ${newTotal} سؤال.`);
             });
             source.sliderEl.addEventListener('change', () => { isDragging = false; });
         }
@@ -1219,7 +1219,7 @@ async function recalculateAvailableQuestionsAndUpdateUI() {
         return;
     }
 
-    dom.buildStatus.textContent = 'Calculating...';
+    setLabel(dom.buildStatus,"Calculating...","جارٍ الحساب...");
 
     try {
         let baseFilteredPool = await getFilteredQuestionIndexForBuilder();
@@ -1258,10 +1258,10 @@ async function recalculateAvailableQuestionsAndUpdateUI() {
 
         if (runId !== builderRecalcRunId) return;
 
-        dom.buildStatus.textContent = `${finalQuestionCount} questions selected.`;
+        setLabel(dom.buildStatus,`${finalQuestionCount} questions selected.`,`تم تحديد ${finalQuestionCount} سؤال.`);
     } catch (error) {
         console.error("Fast custom quiz calculation failed:", error);
-        dom.buildStatus.textContent = 'Could not calculate questions.';
+        setLabel(dom.buildStatus,"Could not calculate questions.","تعذّر حساب الأسئلة.");
     }
 }
 
@@ -1328,7 +1328,7 @@ function getFilterFunctions() {
 
 async function handleStartCustomQuiz() {
     dom.startCustomQuizBtn.disabled = true;
-    dom.startCustomQuizBtn.textContent = 'Building...';
+    setLabel(dom.startCustomQuizBtn,"Building...","جارٍ إعداد الامتحان...");
 
     try {
         const form = dom.customQuizForm;
@@ -1366,13 +1366,13 @@ async function handleStartCustomQuiz() {
         finalQuestionIndex = finalQuestionIndex.slice(0, count);
 
         if (finalQuestionIndex.length === 0) {
-            dom.customAlertMessage.textContent = "No questions found that match your filter criteria.";
+            setLabel(dom.customAlertMessage,"No questions found that match your filter criteria.","لا توجد أسئلة تطابق الفلاتر المحددة.");
             dom.customAlertModal.classList.remove('hidden');
             return;
         }
 
         // Only now fetch full question text/options/explanations for the final selected IDs.
-        dom.startCustomQuizBtn.textContent = 'Loading questions...';
+        setLabel(dom.startCustomQuizBtn,"Loading questions...","جارٍ تحميل الأسئلة...");
 
         const lightQuestionMap = new Map(
             finalQuestionIndex.map(q => [String(q.id), q])
@@ -1385,7 +1385,7 @@ async function handleStartCustomQuiz() {
             }));
 
         if (fullQuestions.length === 0) {
-            dom.customAlertMessage.textContent = "Could not load the selected questions. Please try again.";
+            setLabel(dom.customAlertMessage,"Could not load the selected questions. Please try again.","تعذّر تحميل الأسئلة المحددة. حاول مجدداً.");
             dom.customAlertModal.classList.remove('hidden');
             return;
         }
@@ -1415,11 +1415,11 @@ async function handleStartCustomQuiz() {
         window.location.href = `quiz_page.html?quizType=advanced_custom&flowMode=${flowMode}&bookId=${bookId}`;
     } catch (error) {
         console.error("Error building custom quiz:", error);
-        dom.customAlertMessage.textContent = "An error occurred while building the quiz.";
+        setLabel(dom.customAlertMessage,"An error occurred while building the quiz.","حدث خطأ أثناء إعداد الامتحان.");
         dom.customAlertModal.classList.remove('hidden');
     } finally {
         dom.startCustomQuizBtn.disabled = false;
-        dom.startCustomQuizBtn.textContent = 'Start Quiz';
+        setLabel(dom.startCustomQuizBtn,"Start Quiz","ابدأ الامتحان");
     }
 }
 document.addEventListener('DOMContentLoaded', async () => {
@@ -1630,7 +1630,7 @@ createNewCustomQuizBtn.addEventListener('click', async () => {
     };
 
     if (data) {
-        if (confirm("You have an incomplete custom quiz for this book. Starting a new one will delete your old progress. Are you sure?")) {
+        if (confirm(tr("You have an incomplete custom quiz for this book. Starting a new one will delete your old progress. Are you sure?","لديك امتحان مخصص غير مكتمل لهذا الكتاب. بدء امتحان جديد سيحذف تقدمك السابق. هل أنت متأكد؟"))) {
             await supabase.from('quiz_progress').delete().eq('quiz_key', progressKey);
             resumeCustomQuizBtn.classList.add('hidden');
             openBuilder();
@@ -1662,7 +1662,7 @@ const fcCancelBtn = document.getElementById('fcCancelBtn');
 if (bookFlashcardsButton) {
     bookFlashcardsButton.addEventListener('click', () => {
         if (currentBookChapters.length === 0) {
-            alert("No chapters found in this book.");
+            alert(tr("No chapters found in this book.","لا توجد فصول في هذا الكتاب."));
             return;
         }
         flashcardModeModal.classList.remove('hidden');
@@ -1687,84 +1687,84 @@ if (fcRandomBtn) {
 
  <div id="customQuizModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-start justify-center p-4 z-50 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 max-w-3xl w-full my-8 text-gray-800">
-        <h3 class="text-2xl font-bold text-gray-800 mb-6">Advanced Quiz Builder</h3>
+        <h3 class="text-2xl font-bold text-gray-800 mb-6"><span data-i18n-en="Advanced Quiz Builder" data-i18n-ar="إعداد امتحان متقدم">Advanced Quiz Builder</span></h3>
         <form id="customQuizForm" class="space-y-6">
 
             <fieldset class="border-t pt-4">
-                <legend class="text-lg font-semibold text-gray-700 mb-2">Number of Questions</legend>
+                <legend class="text-lg font-semibold text-gray-700 mb-2"><span data-i18n-en="Number of Questions" data-i18n-ar="عدد الأسئلة">Number of Questions</span></legend>
                 <div class="flex flex-col items-start space-y-3 sm:flex-row sm:items-center sm:space-y-0 sm:space-x-6">
-                    <label class="flex items-center"><input type="radio" name="questionCountMode" value="all_available" checked class="h-4 w-4 text-purple-600"> <span class="ml-2">All Available Questions</span></label>
-                    <label class="flex items-center"><input type="radio" name="questionCountMode" value="from_sources" class="h-4 w-4 text-purple-600"> <span class="ml-2">From Selected Sources</span></label>
+                    <label class="flex items-center"><input type="radio" name="questionCountMode" value="all_available" checked class="h-4 w-4 text-purple-600"> <span class="ml-2"><span data-i18n-en="All Available Questions" data-i18n-ar="جميع الأسئلة المتاحة">All Available Questions</span></span></label>
+                    <label class="flex items-center"><input type="radio" name="questionCountMode" value="from_sources" class="h-4 w-4 text-purple-600"> <span class="ml-2"><span data-i18n-en="From Selected Sources" data-i18n-ar="من المصادر المحددة">From Selected Sources</span></span></label>
                     <div class="flex items-center">
-                        <label class="flex items-center"><input type="radio" name="questionCountMode" value="set_number" class="h-4 w-4 text-purple-600"> <span class="ml-2">Set Total Number:</span></label>
+                        <label class="flex items-center"><input type="radio" name="questionCountMode" value="set_number" class="h-4 w-4 text-purple-600"> <span class="ml-2"><span data-i18n-en="Set Total Number:" data-i18n-ar="حدد العدد الكلي:">Set Total Number:</span></span></label>
                         <input type="number" id="customQuestionCount" value="50" min="1" class="ml-2 w-24 px-2 py-1 border border-gray-300 rounded-md shadow-sm">
                     </div>
                 </div>
-                <div id="recalculateHelpText" class="text-xs text-gray-500 mt-2 hidden">The number of available questions is based on your selected sources and active filters.</div>
+                <div id="recalculateHelpText" class="text-xs text-gray-500 mt-2 hidden"><span data-i18n-en="The number of available questions is based on your selected sources and active filters." data-i18n-ar="يعتمد عدد الأسئلة المتاحة على المصادر والفلاتر المحددة.">The number of available questions is based on your selected sources and active filters.</span></div>
             </fieldset>
 
             <fieldset id="questionSourcesFieldset" class="border-t pt-4">
-                <legend class="text-lg font-semibold text-gray-700 mb-2">Question Sources</legend>
-                <p class="text-sm text-gray-500 mb-2">Select the chapters to include.</p>
+                <legend class="text-lg font-semibold text-gray-700 mb-2"><span data-i18n-en="Question Sources" data-i18n-ar="مصادر الأسئلة">Question Sources</span></legend>
+                <p class="text-sm text-gray-500 mb-2"><span data-i18n-en="Select the chapters to include." data-i18n-ar="حدد الفصول التي تريد تضمينها.">Select the chapters to include.</span></p>
                 <select id="sourcesSelect" multiple></select>
             </fieldset>
 
             <div id="percentageBuilderContainer" class="hidden border-t pt-4 space-y-2">
-                <p class="text-sm font-semibold text-gray-700">Define Question Percentages from Selected Chapters:</p>
+                <p class="text-sm font-semibold text-gray-700"><span data-i18n-en="Define Question Percentages from Selected Chapters:" data-i18n-ar="حدد نسب الأسئلة من الفصول المختارة:">Define Question Percentages from Selected Chapters:</span></p>
                 <div id="sliderList" class="space-y-3 pt-2"></div>
             </div>
 
             <fieldset class="border-t pt-4">
-                <legend class="text-lg font-semibold text-gray-700 mb-2">Timer</legend>
+                <legend class="text-lg font-semibold text-gray-700 mb-2"><span data-i18n-en="Timer" data-i18n-ar="المؤقت">Timer</span></legend>
                 <div class="flex flex-col items-start space-y-3 sm:flex-row sm:items-center sm:space-y-0 sm:space-x-6">
-                    <label class="flex items-center"><input type="radio" name="timerMode" value="none" checked class="h-4 w-4 text-purple-600"> <span class="ml-2">No Time Limit</span></label>
+                    <label class="flex items-center"><input type="radio" name="timerMode" value="none" checked class="h-4 w-4 text-purple-600"> <span class="ml-2"><span data-i18n-en="No Time Limit" data-i18n-ar="بدون وقت محدد">No Time Limit</span></span></label>
                     <div class="flex items-center">
-                        <label class="flex items-center"><input type="radio" name="timerMode" value="custom" class="h-4 w-4 text-purple-600"> <span class="ml-2">Set Time:</span></label>
+                        <label class="flex items-center"><input type="radio" name="timerMode" value="custom" class="h-4 w-4 text-purple-600"> <span class="ml-2"><span data-i18n-en="Set Time:" data-i18n-ar="حدد الوقت:">Set Time:</span></span></label>
                         <div id="timerInputs" class="flex items-center space-x-2 ml-2 opacity-50">
-                            <input type="number" id="timerHours" value="0" min="0" max="23" class="w-16 px-2 py-1 border border-gray-300 rounded-md shadow-sm" disabled> <span class="text-sm">hr</span>
-                            <input type="number" id="timerMinutes" value="30" min="0" max="59" class="w-16 px-2 py-1 border border-gray-300 rounded-md shadow-sm" disabled> <span class="text-sm">min</span>
+                            <input type="number" id="timerHours" value="0" min="0" max="23" class="w-16 px-2 py-1 border border-gray-300 rounded-md shadow-sm" disabled> <span class="text-sm"><span data-i18n-en="hr" data-i18n-ar="ساعة">hr</span></span>
+                            <input type="number" id="timerMinutes" value="30" min="0" max="59" class="w-16 px-2 py-1 border border-gray-300 rounded-md shadow-sm" disabled> <span class="text-sm"><span data-i18n-en="min" data-i18n-ar="دقيقة">min</span></span>
                         </div>
                     </div>
                 </div>
             </fieldset>
             
            <fieldset class="border-t pt-4">
-    <legend class="text-lg font-semibold text-gray-700 mb-2">Filters & Question Flow</legend>
+    <legend class="text-lg font-semibold text-gray-700 mb-2"><span data-i18n-en="Filters &amp; Question Flow" data-i18n-ar="الفلاتر وترتيب الأسئلة">Filters &amp; Question Flow</span></legend>
     
     <div class="mb-6">
-        <p class="text-sm font-semibold text-gray-700 mb-2">Available Filters</p>
+        <p class="text-sm font-semibold text-gray-700 mb-2"><span data-i18n-en="Available Filters" data-i18n-ar="الفلاتر المتاحة">Available Filters</span></p>
         <div id="filterList" class="space-y-2 border rounded-lg p-3 bg-gray-50 max-h-60 overflow-y-auto">
-                        <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="unanswered" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm">Un-answered questions</span></label></div>
-                        <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="lastly-wrong" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm">Lastly Answered Wrong</span></label></div>
-                        <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="previously-wrong" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm">Answered previously wrong</span></label></div>
-            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="review" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm">Questions labelled for review</span></label></div>
-            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="note" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm">Questions with a note</span></label></div>
-            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="very-difficult" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm">Very Difficult questions</span></label></div>
-            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="difficult" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm">Difficult questions</span></label></div>
-            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="moderate" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm">Moderate questions</span></label></div>
-            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="easy" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm">Easy questions</span></label></div>
-            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="very-easy" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm">Very Easy questions</span></label></div>
+                        <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="unanswered" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm"><span data-i18n-en="Un-answered questions" data-i18n-ar="الأسئلة غير المجابة">Un-answered questions</span></span></label></div>
+                        <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="lastly-wrong" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm"><span data-i18n-en="Lastly Answered Wrong" data-i18n-ar="آخر إجابة خاطئة">Lastly Answered Wrong</span></span></label></div>
+                        <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="previously-wrong" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm"><span data-i18n-en="Answered previously wrong" data-i18n-ar="أُجيب عنها خطأ سابقاً">Answered previously wrong</span></span></label></div>
+            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="review" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm"><span data-i18n-en="Questions labelled for review" data-i18n-ar="الأسئلة المحددة للمراجعة">Questions labelled for review</span></span></label></div>
+            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="note" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm"><span data-i18n-en="Questions with a note" data-i18n-ar="الأسئلة التي تحتوي على ملاحظة">Questions with a note</span></span></label></div>
+            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="very-difficult" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm"><span data-i18n-en="Very Difficult questions" data-i18n-ar="أسئلة صعبة جداً">Very Difficult questions</span></span></label></div>
+            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="difficult" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm"><span data-i18n-en="Difficult questions" data-i18n-ar="أسئلة صعبة">Difficult questions</span></span></label></div>
+            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="moderate" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm"><span data-i18n-en="Moderate questions" data-i18n-ar="أسئلة متوسطة">Moderate questions</span></span></label></div>
+            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="easy" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm"><span data-i18n-en="Easy questions" data-i18n-ar="أسئلة سهلة">Easy questions</span></span></label></div>
+            <div class="rule-item flex items-center p-2 bg-white rounded-md shadow-sm border"><label class="flex items-center w-full cursor-pointer"><input type="checkbox" data-filter-key="very-easy" class="filter-checkbox h-4 w-4 text-purple-600 rounded"> <span class="ml-3 text-sm"><span data-i18n-en="Very Easy questions" data-i18n-ar="أسئلة سهلة جداً">Very Easy questions</span></span></label></div>
         </div>
     </div>
     
     <div id="flowControlContainer">
-         <p class="text-sm font-semibold text-gray-700 mb-2">Question Flow</p>
+         <p class="text-sm font-semibold text-gray-700 mb-2"><span data-i18n-en="Question Flow" data-i18n-ar="ترتيب الأسئلة">Question Flow</span></p>
          <div class="flex items-center space-x-6">
-            <label class="flex items-center"><input type="radio" name="flowMode" value="random" checked class="h-4 w-4 text-purple-600"> <span class="ml-2">Random Flow</span></label>
-            <label class="flex items-center"><input type="radio" name="flowMode" value="sequential" class="h-4 w-4 text-purple-600"> <span class="ml-2">Sequential Flow</span></label>
+            <label class="flex items-center"><input type="radio" name="flowMode" value="random" checked class="h-4 w-4 text-purple-600"> <span class="ml-2"><span data-i18n-en="Random Flow" data-i18n-ar="ترتيب عشوائي">Random Flow</span></span></label>
+            <label class="flex items-center"><input type="radio" name="flowMode" value="sequential" class="h-4 w-4 text-purple-600"> <span class="ml-2"><span data-i18n-en="Sequential Flow" data-i18n-ar="ترتيب تسلسلي">Sequential Flow</span></span></label>
          </div>
     </div>
 
     <div id="sequenceBuilderContainer" class="hidden mt-4 space-y-2">
-        <p class="text-sm text-gray-500">Drag to re-order the sequence for your quiz.</p>
+        <p class="text-sm text-gray-500"><span data-i18n-en="Drag to re-order the sequence for your quiz." data-i18n-ar="اسحب العناصر لتغيير ترتيب الامتحان.">Drag to re-order the sequence for your quiz.</span></p>
         <div id="sequenceList" class="space-y-2 border rounded-lg p-2 bg-gray-50 max-h-60 overflow-y-auto"></div>
     </div>
 </fieldset>
 
             <div class="flex justify-end items-center pt-6 border-t">
                 <span id="buildStatus" class="text-sm text-gray-600 mr-4"></span>
-                <button type="button" id="closeQuizBuilderBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg mr-3">Cancel</button>
-                <button type="button" id="startCustomQuizBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg shadow-lg">Start Quiz</button>
+                <button type="button" id="closeQuizBuilderBtn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg mr-3"><span data-i18n-en="Cancel" data-i18n-ar="إلغاء">Cancel</span></button>
+                <button type="button" id="startCustomQuizBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg shadow-lg"><span data-i18n-en="Start Quiz" data-i18n-ar="ابدأ الامتحان">Start Quiz</span></button>
             </div>
         </form>
     </div>
@@ -1772,9 +1772,9 @@ if (fcRandomBtn) {
 
     <div id="customAlertModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-[70]">
         <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center">
-            <h3 class="text-2xl font-bold text-red-600 mb-4">Action Required</h3>
+            <h3 class="text-2xl font-bold text-red-600 mb-4"><span data-i18n-en="Action Required" data-i18n-ar="إجراء مطلوب">Action Required</span></h3>
             <p id="customAlertMessage" class="text-gray-700 mb-6"></p>
-            <button id="customAlertCloseBtn" class="w-full py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg">OK</button>
+            <button id="customAlertCloseBtn" class="w-full py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg"><span data-i18n-en="OK" data-i18n-ar="موافق">OK</span></button>
         </div>
     </div>
     ```
@@ -1784,9 +1784,9 @@ if (fcRandomBtn) {
 
 <div id="customAlertModal" class="modal hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-[70]">
     <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center">
-        <h3 class="text-2xl font-bold text-red-600 mb-4">Action Required</h3>
+        <h3 class="text-2xl font-bold text-red-600 mb-4"><span data-i18n-en="Action Required" data-i18n-ar="إجراء مطلوب">Action Required</span></h3>
         <p id="customAlertMessage" class="text-gray-700 mb-6"></p>
-        <button id="customAlertCloseBtn" class="w-full py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg">OK</button>
+        <button id="customAlertCloseBtn" class="w-full py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg"><span data-i18n-en="OK" data-i18n-ar="موافق">OK</span></button>
     </div>
 </div>
 <!-- END: Add this entire block of HTML -->
