@@ -114,15 +114,31 @@ import { supabase } from './supabaseClient.js';
     const volumeHighIcon = `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>`;
     const volumeMuteIcon = `<svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd"></path><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2 2m2-2l2 2"></path></svg>`;
 
-    function loadLesson(index) {
+    let lessonRequest = 0;
+    async function loadLesson(index) {
         if (index < 0 || index >= allLessons.length) return;
+        const request = ++lessonRequest;
         currentLessonIndex = index;
         const lesson = allLessons[index];
-        dom.mainVideoPlayer.src = lesson.video_url;
-        dom.currentLessonTitle.textContent = lesson.title;
-        dom.mainVideoPlayer.play();
+        dom.mainVideoPlayer.pause();
+        dom.mainVideoPlayer.removeAttribute('src');
+        dom.mainVideoPlayer.load();
+        dom.currentLessonTitle.textContent = lesson.title + ' — authorizing playback…';
         updatePlaylistStyle();
         updateNavButtons();
+        try {
+            const { data, error } = await supabase.functions.invoke('qz-video-playback', { body: { lesson_id: lesson.id } });
+            if (request !== lessonRequest) return;
+            if (error || !data?.signed_url) throw new Error('Playback not authorized');
+            const signed = new URL(data.signed_url);
+            if (signed.origin !== 'https://ftcttxpmuqhqtbcdwgtr.supabase.co' || !signed.pathname.startsWith('/storage/v1/object/sign/course_videos/')) throw new Error('Unexpected playback URL');
+            dom.mainVideoPlayer.src = signed.href;
+            dom.currentLessonTitle.textContent = lesson.title;
+            dom.mainVideoPlayer.play().catch(() => {});
+        } catch {
+            if (request !== lessonRequest) return;
+            dom.currentLessonTitle.textContent = lesson.title + ' — playback unavailable. Select the lesson to retry.';
+        }
     }
     
     function updatePlaylistStyle() {
@@ -206,7 +222,16 @@ import { supabase } from './supabaseClient.js';
             dom.courseDescription.textContent = course.description;
 
             if (allLessons.length > 0) {
-                dom.lessonsList.innerHTML = allLessons.map((lesson, index) => `<li data-index="${index}" class="p-3 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors"><span class="font-semibold text-purple-700">${lesson.lesson_number}.</span> ${lesson.title}</li>`).join('');
+                dom.lessonsList.replaceChildren(...allLessons.map((lesson,index) => {
+                    const item = document.createElement('li');
+                    item.dataset.index = String(index);
+                    item.className = 'p-3 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors';
+                    const number = document.createElement('span');
+                    number.className = 'font-semibold text-purple-700';
+                    number.textContent = String(lesson.lesson_number) + '.';
+                    item.append(number, document.createTextNode(' ' + lesson.title));
+                    return item;
+                }));
                 loadLesson(0);
             } else {
                 dom.lessonsList.innerHTML = '<p class="text-gray-500">No lessons available for this course.</p>';
