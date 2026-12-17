@@ -1265,6 +1265,31 @@ html[dir=rtl] #inQuizLegend > div { gap:.3rem; }
 html[dir=rtl] #inQuizLegend > div > span:first-child { margin-right:0; }
 html[dir=rtl] #inQuizLegend .quiz-goal-mini-text { gap:.25rem; }
 html[dir=rtl] #functionalIcons { direction:ltr; }
+/* Arabic only: swap the progress bar and doughnut; keep the legend at the physical right. */
+html[dir=rtl] #progressStatsContainer {
+    display:grid;
+    grid-template-columns:minmax(70px,1fr) minmax(0,1.5fr) auto;
+    align-items:center;
+    gap:1.5rem;
+}
+html[dir=rtl] #chartAndLegendContainer { display:contents; }
+html[dir=rtl] #chartAndLegendContainer > div:first-child {
+    grid-column:1; grid-row:1; margin:0 auto;
+}
+html[dir=rtl] #progressStatsContainer > div:first-child {
+    grid-column:2; grid-row:1; width:100%; min-width:0; margin:0;
+}
+html[dir=rtl] #inQuizLegend { grid-column:3; grid-row:1; }
+@media (max-width:639px) {
+    html[dir=rtl] #progressStatsContainer {
+        grid-template-columns:minmax(70px,1fr) auto;
+        gap:1rem;
+    }
+    html[dir=rtl] #inQuizLegend { grid-column:2; grid-row:1; }
+    html[dir=rtl] #progressStatsContainer > div:first-child {
+        grid-column:1 / -1; grid-row:2;
+    }
+}
 </style>
 </head>
 <body>
