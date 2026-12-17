@@ -39,25 +39,35 @@ function choose(yes){
 function mount(){
  if(!configured||navigator.globalPrivacyControl===true||document.getElementById('qz-marketing-preferences'))return;
  const root=document.createElement('div');root.id='qz-marketing-preferences';
- root.style.cssText='position:fixed;left:12px;bottom:12px;z-index:10000;font:14px/1.45 system-ui;color:#172e43;max-width:calc(100vw - 24px)';
+ const host=document.querySelector('footer')||document.querySelector('.qz-auth-language-card')||document.querySelector('main')||document.body;
+ const inlineStyle='position:static;display:block;text-align:center;margin:12px auto;font:13px/1.45 system-ui;max-width:100%;color:inherit';
+ const panelStyle='position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:10000;font:14px/1.45 system-ui;color:#172e43;max-width:calc(100vw - 24px);text-align:start;margin:0';
+ let decidedHere=false;
  const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='padding:8px 12px;border:1px solid #547080;background:#fff;color:#172e43;border-radius:6px;cursor:pointer';b.addEventListener('click',fn);return b;};
  const render=()=>{
   root.replaceChildren();
-  if(read(KEY)!==null){root.append(button('Ad privacy / خصوصية الإعلان',()=>show()));return;}
+  if(read(KEY)!==null||decidedHere){
+   root.style.cssText=inlineStyle;
+   const link=button('Ad privacy / خصوصية الإعلان',()=>show());
+   link.style.cssText='font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;padding:6px 8px;cursor:pointer';
+   root.append(link);return;
+  }
   show();
  };
  const show=()=>{
-  root.replaceChildren();
+  root.replaceChildren();root.style.cssText=panelStyle;
   const panel=document.createElement('div');panel.setAttribute('role','region');panel.setAttribute('aria-label','Optional advertising preferences');
-  panel.style.cssText='background:#fff;border:1px solid #bacbd3;border-radius:10px;padding:14px;max-width:390px;box-shadow:0 4px 18px #0002';
+  panel.style.cssText='background:#fff;border:1px solid #bacbd3;border-radius:10px;padding:14px;max-width:390px;max-height:75vh;overflow:auto;box-shadow:0 4px 18px #0002;box-sizing:border-box';
   const p=document.createElement('p');p.textContent='Optional Meta ad measurement: visits, confirmed registrations, checkout and purchase value. We may share browser identifiers and a hashed email to measure ads. No quiz or learning data. Use Quizard normally if you decline.';
   const ar=document.createElement('p');ar.lang='ar';ar.dir='rtl';ar.textContent='قياس الإعلانات اختياري. نشارك مع Meta بيانات الزيارة والتسجيل والشراء وقيمته ومعرّفات المتصفح والبريد المشفّر بالتجزئة، دون نتائج الامتحانات. الرفض لا يؤثر على استخدام كويزارد.';
   const link=document.createElement('a');link.href='/quizard-info.html#privacy';link.textContent='Privacy policy';link.style.cssText='display:block;text-decoration:underline;margin:6px 0';
   const buttons=document.createElement('div');buttons.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
-  buttons.append(button('Decline / رفض',()=>{choose(false);render();}),button('Allow / موافق',()=>{choose(true);render();}));
+  const save=yes=>{choose(yes);decidedHere=true;render();};
+  buttons.append(button('Decline / رفض',()=>save(false)),button('Allow / موافق',()=>save(true)));
+  if(read(KEY)!==null||decidedHere)buttons.append(button('Close / إغلاق',render));
   panel.append(p,ar,link,buttons);root.append(panel);
  };
- document.body.append(root);render();
+ host.append(root);render();
  if(allowed()){attribution();pixelPageView();}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
