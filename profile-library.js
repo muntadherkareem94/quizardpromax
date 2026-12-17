@@ -517,13 +517,16 @@ ${renewButton}
         `);
     }
 
-    items.push(`
-        <button type="button" data-qz-explore-plans
-           class="inline-block px-4 py-2 rounded-lg
-                  bg-blue-600 text-white font-semibold text-sm">
-            ${label("Explore Subscription Plans","تصفّح خطط الاشتراك")}
-        </button>
-    `);
+    // Only users without a current/scheduled plan or a renewal action need this entry point.
+    if (!override && activePlans.length === 0 && scheduledPlans.length === 0 && renewalShown.size === 0) {
+        items.push(`
+            <button type="button" data-qz-explore-plans
+               class="inline-block px-4 py-2 rounded-lg
+                      bg-blue-600 text-white font-semibold text-sm">
+                ${label("Explore Subscription Plans","تصفّح خطط الاشتراك")}
+            </button>
+        `);
+    }
 
     container.innerHTML = items.join('');
 }
