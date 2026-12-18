@@ -1,5 +1,6 @@
 // Admin-only, manual hybrid sales drafts. Known facts are rendered from live catalog.
 import { draftReply } from './sales-rules.js';
+import { canUseMemory, findApprovedMemory, validateMemory } from './memory-rules.js';
 // Manual Gemini fallback. No Messenger calls; context is manually supplied and privacy-reviewed, never fetched from inbox.
 const MODEL="gemini-3.1-flash-lite";
 const LIMIT=10;
@@ -28,7 +29,57 @@ Deno.serve(async(req:Request)=>{
    if(!admin.ok||await admin.json()!==true)return out(403,{ok:false,code:"SUPER_ADMIN_REQUIRED"});
    const raw=await req.text();if(raw.length>4096)return out(400,{ok:false,code:"INVALID_INPUT"});
    let input;try{input=JSON.parse(raw)}catch{return out(400,{ok:false,code:"INVALID_INPUT"})}
-   if(!input||typeof input!=="object"||Object.keys(input).some(k=>!["message","speciality","action","context_reviewed"].includes(k)))return out(400,{ok:false,code:"INVALID_INPUT"});
+   if(!input||typeof input!=="object"||Array.isArray(input))return out(400,{ok:false,code:"INVALID_INPUT"});
+   const memFields="id,scope,question,aliases,match_keys,answer,enabled,revision,created_at,updated_at";
+   const uuid=(v:unknown)=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+   const memURL=(table:string,params:Record<string,string>)=>base+"/rest/v1/"+table+"?"+new URLSearchParams(params).toString();
+   async function readScope(scope:string,activeOnly=true){
+     const q:Record<string,string>={scope:"eq."+scope,select:memFields,order:"enabled.desc,updated_at.desc",limit:activeOnly?"201":"200"};
+     if(activeOnly)q.enabled="eq.true";
+     const r=await fetch(memURL("qz_agent_knowledge",q),{headers:serviceHeaders,signal:AbortSignal.timeout(8000)});
+     if(!r.ok)throw Error("memory unavailable");const rows=await r.json();if(!Array.isArray(rows)||(activeOnly&&rows.length>200))throw Error("memory limit");return rows;
+   }
+   async function readMemory(scope:string,activeOnly=true){
+     if(scope==="*")return readScope("*",activeOnly);
+     const [global,local]=await Promise.all([readScope("*",activeOnly),readScope(scope,activeOnly)]);return [...global,...local];
+   }
+   async function validScope(scope:unknown){
+     if(typeof scope!=="string"||!scope||scope.length>100)return false;
+     if(scope==="*")return true;
+     const r=await fetch(memURL("qz_subscription_specialties",{select:"speciality",speciality:"eq."+scope,enabled:"eq.true",limit:"1"}),{headers:serviceHeaders,signal:AbortSignal.timeout(8000)});
+     if(!r.ok)return false;const rows=await r.json();return Array.isArray(rows)&&rows.length===1;
+   }
+   if(["memory_list","memory_save","memory_archive"].includes(input.action)){
+     const allowed=input.action==="memory_list"?["action","speciality","include_archived"]:input.action==="memory_save"?["action","scope","question","aliases","answer","reviewed","id","revision"]:["action","id","revision"];
+     if(Object.keys(input).some(k=>!allowed.includes(k)))return out(400,{ok:false,code:"MEMORY_INVALID"});
+     if(input.action==="memory_list"){
+       if(!await validScope(input.speciality))return out(200,{ok:false,code:"MEMORY_INVALID_SCOPE"});
+       try{return out(200,{ok:true,code:"MEMORY_LIST",entries:await readMemory(input.speciality,input.include_archived!==true)});}catch{return out(200,{ok:false,code:"MEMORY_UNAVAILABLE"});}
+     }
+     if(input.action==="memory_archive"){
+       if(!uuid(input.id)||!uuid(input.revision))return out(200,{ok:false,code:"MEMORY_INVALID"});
+       const r=await fetch(memURL("qz_agent_knowledge",{id:"eq."+input.id,revision:"eq."+input.revision,enabled:"eq.true",select:memFields}),{method:"PATCH",headers:{...serviceHeaders,Prefer:"return=representation"},body:JSON.stringify({enabled:false,revision:crypto.randomUUID(),updated_at:new Date().toISOString()}),signal:AbortSignal.timeout(8000)});
+       if(!r.ok)return out(200,{ok:false,code:"MEMORY_UNAVAILABLE"});const rows=await r.json();return rows.length===1?out(200,{ok:true,code:"MEMORY_ARCHIVED",entry:rows[0]}):out(200,{ok:false,code:"MEMORY_CONFLICT"});
+     }
+     if(input.reviewed!==true)return out(200,{ok:false,code:"MEMORY_REVIEW_REQUIRED"});
+     if(!await validScope(input.scope))return out(200,{ok:false,code:"MEMORY_INVALID_SCOPE"});
+     if((input.id!==undefined||input.revision!==undefined)&&(!uuid(input.id)||!uuid(input.revision)))return out(200,{ok:false,code:"MEMORY_INVALID"});
+     const checked=validateMemory(input);if(!checked.ok)return out(200,{ok:false,code:checked.code});
+     const current=await readScope(input.scope,true);if(current.length>=200&&!current.some((e:any)=>e.id===input.id))return out(200,{ok:false,code:"MEMORY_CAPACITY"});
+     // Detect duplicate aliases across applicable scopes. Matching also refuses ambiguity if concurrent writes race.
+     const matching=await fetch(memURL("qz_agent_knowledge",{select:"id,scope,match_keys",enabled:"eq.true",match_keys:"ov.{"+checked.keys.map((k:string)=>'"'+k+'"').join(",")+"}",limit:"201"}),{headers:serviceHeaders,signal:AbortSignal.timeout(8000)});
+     if(!matching.ok)return out(200,{ok:false,code:"MEMORY_UNAVAILABLE"});
+     const hits=await matching.json();
+     if(!Array.isArray(hits)||hits.length>200||hits.some((e:any)=>e.id!==input.id&&(input.scope==="*"||e.scope==="*"||e.scope===input.scope)))return out(200,{ok:false,code:"MEMORY_DUPLICATE"});
+     const actor=(await identity.json())?.id;if(!uuid(actor))return out(401,{ok:false,code:"LOGIN_REQUIRED"});
+     const body={scope:input.scope,question:checked.question,aliases:checked.aliases,match_keys:checked.keys,canonical_key:checked.keys[0],answer:checked.answer,enabled:true,revision:crypto.randomUUID(),approved_by:actor,updated_at:new Date().toISOString()};
+     const editing=input.id!==undefined;
+     const r=await fetch(memURL("qz_agent_knowledge",editing?{id:"eq."+input.id,revision:"eq."+input.revision,select:memFields}:{select:memFields}),{method:editing?"PATCH":"POST",headers:{...serviceHeaders,Prefer:"return=representation"},body:JSON.stringify(body),signal:AbortSignal.timeout(8000)});
+     if(!r.ok)return out(200,{ok:false,code:r.status===409?"MEMORY_DUPLICATE":"MEMORY_UNAVAILABLE"});
+     const rows=await r.json();if(!Array.isArray(rows)||rows.length!==1)return out(200,{ok:false,code:"MEMORY_CONFLICT"});
+     return out(200,{ok:true,code:"MEMORY_SAVED",entry:rows[0]});
+   }
+   if(Object.keys(input).some(k=>!["message","speciality","action","context_reviewed"].includes(k)))return out(400,{ok:false,code:"INVALID_INPUT"});
    if(input.action==="status"){
      const day=new Date().toISOString().slice(0,10);
      const r=await fetch(base+"/rest/v1/qz_agent_draft_usage?select=attempts&usage_day=eq."+day,{headers:serviceHeaders,signal:AbortSignal.timeout(8000)});
@@ -48,6 +99,12 @@ Deno.serve(async(req:Request)=>{
    // Known sales/support intents never leave Supabase and never consume Gemini quota.
    const grounded=draftReply(message,c);
    const fromRules=(source:string,extra:Record<string,unknown>={})=>out(200,{ok:true,code:"DRAFT_READY",reply:grounded.text,source,intent:grounded.intent,review:true,verifiedFacts:grounded.facts||[],catalogLoadedAt:c.loaded_at,...extra});
+   if(canUseMemory(message,grounded.intent)){
+     try{
+       const memory=findApprovedMemory(message,await readMemory(speciality,true),grounded.intent,speciality);
+       if(memory)return out(200,{ok:true,code:"DRAFT_READY",reply:memory.text,source:"approved_memory",intent:memory.intent,review:true,verifiedFacts:[],memoryQuestion:memory.question,catalogLoadedAt:c.loaded_at});
+     }catch{if(grounded.intent==="unknown")return fromRules("safe_fallback",{fallbackReason:"MEMORY_UNAVAILABLE"});}
+   }
    if(grounded.intent!=="unknown")return fromRules("live_catalog");
    if(!key)return fromRules("safe_fallback",{fallbackReason:"KEY_MISSING"});
    // Map placeholders to server-rendered facts. Model never supplies prices/counts.
