@@ -58,7 +58,7 @@ export function mountSalesBoard(root,{supabase,onOpen}){
    if(!d.items.length)items.append(el('p','qzc-empty',filter.value==='all'?'ماكو زبائن حقيقيين مسجلين إلى الآن. الاختبارات مستبعدة.':'لا توجد محادثات مطابقة.'));
    for(const l of d.items){
      const row=el('div','qzc-row'),main=el('div','qzc-rowmain'),name=el('strong','','محادثة • '+String(l.sender_id).slice(-6));
-     const chips=el('div','qzc-tags');chips.append(el('span','qzc-chip',STAGES[l.stage]||'غير مصنّفة'));if(l.is_test)chips.append(el('span','qzc-chip qzc-test','اختبار'));if(l.due)chips.append(el('span','qzc-chip qzc-due','متابعة مستحقة'));
+     const chips=el('div','qzc-tags');chips.append(el('span','qzc-chip',STAGES[l.stage]||'غير مصنّفة'));if(l.is_test)chips.append(el('span','qzc-chip qzc-test','اختبار'));if(l.due)chips.append(el('span','qzc-chip qzc-due','متابعة مستحقة'));if(!l.is_test&&Number.isInteger(l.priority_rank)){const level=l.priority_rank<=2?'أولوية عالية':l.priority_rank===3?'أولوية متوسطة':l.priority_rank>=6?'لا متابعة بيعية':'أولوية اعتيادية';chips.append(el('span','qzc-chip'+(l.priority_rank<=2?' qzc-due':''),level));}
      main.append(name,chips,el('div','qzc-sub',[l.speciality||'اختصاص غير محدد',PLANS[l.plan_interest]||'باقة غير محددة',l.follow_up_at?'متابعة: '+date(l.follow_up_at):'بدون موعد'].join(' · ')));
      const open=btn('فتح المحادثة');open.onclick=()=>onOpen(l.sender_id);row.append(main,open);items.append(row);
    }
@@ -125,5 +125,12 @@ export function mountSalesEditor(root,{supabase,getSpecialties,getLatestMessage,
    catch{if(n===seq)status.textContent='تعذر حفظ البيانات. تحقق من الاختصاص والموعد والتأكيد ثم حاول مجدداً.';}
    finally{busy=false;sync();}
  };
- sync();return {load,isDirty:()=>dirty,isBusy:()=>busy,setDisabled:v=>{externalDisabled=!!v;sync();},clear:()=>{seq++;sender=null;record=null;available=false;dirty=false;scopeOptions(null);form.reset();hint.textContent='';status.textContent='';sync();}};
+ sync();return {load,getSaved:()=>record?{...record}:null,applyCoach:proposal=>{
+ if(!available||busy||externalDisabled||!record)return false;
+ if(['won','closed_lost'].includes(f('stage').value))return false;
+ if(proposal.stage&&proposal.stage!=='new'&&Object.hasOwn(STAGES,proposal.stage)){f('stage').value=proposal.stage;f('objection').value=proposal.objection&&Object.hasOwn(OBJECTIONS,proposal.objection)?proposal.objection:(proposal.stage==='payment_review'?'payment':proposal.stage==='objection'?'price':'none');}
+ if(proposal.speciality&&getSpecialties().includes(proposal.speciality))scopeOptions(proposal.speciality);
+ if(proposal.plan&&proposal.plan!=='unknown'&&Object.hasOwn(PLANS,proposal.plan))f('plan').value=proposal.plan;
+ hint.textContent='تم نقل اقتراح الموظف إلى الحقول؛ راجعه واحفظه يدوياً.';sync();return true;
+},isDirty:()=>dirty,isBusy:()=>busy,setDisabled:v=>{externalDisabled=!!v;sync();},clear:()=>{seq++;sender=null;record=null;available=false;dirty=false;scopeOptions(null);form.reset();hint.textContent='';status.textContent='';sync();}};
 }
