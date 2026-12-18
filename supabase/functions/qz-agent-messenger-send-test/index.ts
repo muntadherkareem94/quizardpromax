@@ -3,7 +3,7 @@ const PAGE_ID = "1325251320681332";
 const TEST_ANCHOR = "2026-12-18T08:46:42.774957Z";
 const TEST_MESSAGE = "Quizard AI Agent final webhook test — 2026-12-18";
 const TEST_REPLY = "أهلاً دكتور! هذه رسالة اختبار من Quizard AI Agent. تم ربط نظام الماسنجر بنجاح. (رد تجريبي فقط)";
-const GRAPH = "https://graph.facebook.com/v27.0";
+const GRAPH = "https://graph.facebook.com/v26.0";
 const ALLOWED_ORIGINS = new Set(["https://quizardiq.com", "https://www.quizardiq.com"]);
 Deno.serve(async (req:Request) => {
   const origin=req.headers.get("origin");
@@ -30,10 +30,22 @@ Deno.serve(async (req:Request) => {
     const token=Deno.env.get("QZ_META_PAGE_ACCESS_TOKEN")?.trim();
     if(!token)return respond(200,{ok:false,code:"TOKEN_NOT_CONFIGURED"});
     const metaHeaders={Authorization:"Bearer "+token};
-    const identityCheck=await fetch(GRAPH+"/me?fields=id",{headers:metaHeaders,signal:AbortSignal.timeout(10000)});
-    if(!identityCheck.ok)return respond(200,{ok:false,code:"TOKEN_INVALID"});
-    const page=await identityCheck.json();
-    if(String(page?.id)!==PAGE_ID)return respond(200,{ok:false,code:"WRONG_PAGE"});
+    // Meta's token debugger validates the app, page, validity and send scope.
+    const appSecret=Deno.env.get("QZ_META_APP_SECRET")?.trim();
+    if(!appSecret)return respond(200,{ok:false,code:"SERVER_NOT_CONFIGURED"});
+    const appId="1415501157117352";
+    const debugUrl=new URL(GRAPH+"/debug_token");
+    debugUrl.searchParams.set("input_token",token);
+    debugUrl.searchParams.set("access_token",appId+"|"+appSecret);
+    const debug=await fetch(debugUrl,{signal:AbortSignal.timeout(10000)});
+    const envelope=await debug.json().catch(()=>({}));const d=envelope?.data;
+    const valid=d?.is_valid===true, appMatch=String(d?.app_id)===appId, pageMatch=String(d?.profile_id)===PAGE_ID, typePage=d?.type==="PAGE", hasMessaging=Array.isArray(d?.scopes)&&d.scopes.includes("pages_messaging");
+    const granular=Array.isArray(d?.granular_scopes)?d.granular_scopes.find((x:any)=>x?.scope==="pages_messaging"):null;
+    const scopePageMatch=!granular||!Array.isArray(granular.target_ids)||granular.target_ids.map(String).includes(PAGE_ID);
+    console.info(JSON.stringify({event:"QZ_META_DEBUG_RESULT",http:debug.status,valid,appMatch,pageMatch,typePage,hasMessaging,scopePageMatch,metaCode:typeof (envelope?.error?.code??d?.error?.code)==="number"?(envelope?.error?.code??d?.error?.code):null}));
+    if(!debug.ok||!valid||!appMatch)return respond(200,{ok:false,code:"TOKEN_INVALID"});
+    if(!pageMatch||!typePage)return respond(200,{ok:false,code:"WRONG_PAGE"});
+    if(!hasMessaging||!scopePageMatch)return respond(200,{ok:false,code:"TOKEN_INVALID"});
     const url=new URL(base+"/rest/v1/qz_agent_messenger_inbox");
     url.searchParams.set("select","sender_id");
     url.searchParams.set("page_id","eq."+PAGE_ID);url.searchParams.set("received_at","eq."+TEST_ANCHOR);url.searchParams.set("message_text","eq."+TEST_MESSAGE);url.searchParams.set("limit","2");
