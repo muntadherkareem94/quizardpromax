@@ -1,4 +1,46 @@
-// Receive-only, isolated Quizard Messenger webhook. No Send API calls.
+// Signed receive webhook + opt-in, first-message exact-rule pilot. Shadow is the default.
+
+const QZ_GRAPH="https://graph.facebook.com/v26.0", QZ_APP="1415501157117352", QZ_PAGE="1325251320681332";
+const uuid=(x:unknown)=>typeof x==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
+async function processAuto(base:string,role:string,messageIds:string[]){
+ const headers={apikey:role,Authorization:"Bearer "+role,"Content-Type":"application/json"};
+ const rpc=async(name:string,args:Record<string,unknown>)=>{
+   const r=await fetch(base+"/rest/v1/rpc/"+name,{method:"POST",headers,body:JSON.stringify(args),signal:AbortSignal.timeout(8000)});
+   if(!r.ok)throw Error("rpc:"+name);return await r.json();
+ };
+ try{
+ const cfg=await fetch(base+"/rest/v1/qz_agent_auto_settings?select=mode&page_id=eq."+QZ_PAGE,{headers,signal:AbortSignal.timeout(5000)});
+ if(!cfg.ok)return;const s=await cfg.json();if(s?.[0]?.mode!=="live")return;
+ // Token validation happens before claiming a delivery. Never retry a provider attempt.
+ const token=Deno.env.get("QZ_META_PAGE_ACCESS_TOKEN")?.trim(),secret=Deno.env.get("QZ_META_APP_SECRET")?.trim();
+ if(!token||!secret)return;
+ const debugUrl=new URL(QZ_GRAPH+"/debug_token");debugUrl.searchParams.set("input_token",token);debugUrl.searchParams.set("access_token",QZ_APP+"|"+secret);
+ const dbg=await fetch(debugUrl,{signal:AbortSignal.timeout(8000)}),d=(await dbg.json().catch(()=>({})))?.data;
+ const granular=Array.isArray(d?.granular_scopes)?d.granular_scopes.find((x:any)=>x?.scope==="pages_messaging"):null;
+ const scopePageMatch=!granular||!Array.isArray(granular.target_ids)||granular.target_ids.map(String).includes(QZ_PAGE);
+ if(!dbg.ok||d?.is_valid!==true||String(d?.app_id)!==QZ_APP||String(d?.profile_id)!==QZ_PAGE||d?.type!=="PAGE"||!Array.isArray(d?.scopes)||!d.scopes.includes("pages_messaging")||!scopePageMatch)return;
+ for(const mid of messageIds.slice(0,5)){
+   let claimed:any;try{claimed=await rpc("qz_agent_auto_claim",{p_message_id:mid});}catch{break;}
+   if(claimed?.code!=="CLAIMED")continue;
+   if(!uuid(claimed.id)||typeof claimed.sender!=="string"||!/^\d{1,40}$/.test(claimed.sender)||typeof claimed.body!=="string"||!claimed.body.trim()||claimed.body.length>2000)break;
+   const finish=async(status:string,id:string|null=null,code:number|null=null)=>{
+     try{const x=await rpc("qz_agent_finish_send",{p_id:claimed.id,p_status:status,p_meta_message_id:id,p_meta_code:code});return x?.code==="RECORDED"&&x?.status===status;}catch{return false;}
+   };
+   let allow=false;try{allow=await rpc("qz_agent_auto_preflight",{p_id:claimed.id})===true;}catch{}
+   if(!allow){if(!await finish("rejected"))break;continue;}
+   let sent:Response,result:any;
+   try{sent=await fetch(QZ_GRAPH+"/"+QZ_PAGE+"/messages",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({recipient:{id:claimed.sender},messaging_type:"RESPONSE",message:{text:claimed.body}}),signal:AbortSignal.timeout(15000)});result=await sent.json().catch(()=>({}));}
+   catch{await finish("unknown");break;}
+   const metaCode=typeof result?.error?.code==="number"?result.error.code:null;
+   if(sent.ok&&typeof result?.message_id==="string"&&result.message_id.length>0&&result.message_id.length<=500&&(!result.recipient_id||String(result.recipient_id)===claimed.sender)){
+     if(!await finish("sent",result.message_id))break;
+   }else if(sent.status>=400&&sent.status<500&&metaCode!==null){
+     if(!await finish("rejected",null,metaCode))break;
+   }else{await finish("unknown",null,metaCode);break;}
+ }
+ }catch{console.warn("Quizard auto pilot background paused");}
+}
+
 const enc = new TextEncoder();
 const reply = (s: string, status = 200) => new Response(s, {status, headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
 function equal(a: string, b: string) { const x=enc.encode(a), y=enc.encode(b); if(x.length!==y.length) return false; let v=0; for(let i=0;i<x.length;i++) v|=x[i]^y[i]; return v===0; }
@@ -38,8 +80,14 @@ Deno.serve(async (req: Request) => {
   const base=Deno.env.get("SUPABASE_URL"), role=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if(!base||!role) return reply("Storage not configured",503);
   try{
-    const r=await fetch(base+"/rest/v1/qz_agent_messenger_inbox?on_conflict=page_id,message_id",{method:"POST",headers:{apikey:role,Authorization:"Bearer "+role,"Content-Type":"application/json",Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify([...rows.values()])});
+    const r=await fetch(base+"/rest/v1/qz_agent_messenger_inbox?on_conflict=page_id,message_id&select=message_id",{method:"POST",headers:{apikey:role,Authorization:"Bearer "+role,"Content-Type":"application/json",Prefer:"resolution=ignore-duplicates,return=representation"},body:JSON.stringify([...rows.values()])});
     if(!r.ok){console.error("Quizard inbox write failed",r.status);return reply("Retry",503);}
+    // Only IDs newly inserted by the signed webhook can be considered. Duplicate delivery has no send side effect.
+    const inserted=await r.json().catch(()=>[]);
+    const mids=Array.isArray(inserted)?inserted.map((x:any)=>x?.message_id).filter((x:any)=>typeof x==="string"):[];
+    if(mids.length){
+      try{const runtime=(globalThis as any).EdgeRuntime;if(runtime&&typeof runtime.waitUntil==="function")runtime.waitUntil(processAuto(base,role,mids));}catch{console.warn("Quizard auto pilot not scheduled");}
+    }
     return reply("EVENT_RECEIVED");
   }catch{ return reply("Retry",503); }
 });
