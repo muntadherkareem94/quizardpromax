@@ -3,8 +3,8 @@ const enc = new TextEncoder();
 const reply = (s: string, status = 200) => new Response(s, {status, headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
 function equal(a: string, b: string) { const x=enc.encode(a), y=enc.encode(b); if(x.length!==y.length) return false; let v=0; for(let i=0;i<x.length;i++) v|=x[i]^y[i]; return v===0; }
 Deno.serve(async (req: Request) => {
-  const token=Deno.env.get("QZ_META_VERIFY_TOKEN"), secret=Deno.env.get("QZ_META_APP_SECRET"), page=Deno.env.get("QZ_META_PAGE_ID");
-  if(!token || !secret || !page) return reply("Not configured",503);
+  const token=Deno.env.get("QZ_META_VERIFY_TOKEN"), secret=Deno.env.get("QZ_META_APP_SECRET"), page="1325251320681332";
+  if(!token || !secret) return reply("Not configured",503);
   const url=new URL(req.url);
   if(req.method==="GET"){
     const provided=url.searchParams.get("hub.verify_token")||"";
