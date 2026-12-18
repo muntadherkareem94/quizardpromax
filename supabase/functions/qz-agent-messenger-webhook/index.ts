@@ -1,5 +1,6 @@
+import { processShadow } from "./pilot.js";
 import { processSemantic } from "./semantic-shadow.js";
-// Signed receive webhook + opt-in, first-message exact-rule pilot. Shadow is the default.
+// Signed intake. Global live rules and the time-limited single-account test use separate gates.
 
 const QZ_GRAPH="https://graph.facebook.com/v26.0", QZ_APP="1415501157117352", QZ_PAGE="1325251320681332";
 const uuid=(x:unknown)=>typeof x==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
@@ -87,7 +88,7 @@ Deno.serve(async (req: Request) => {
     const inserted=await r.json().catch(()=>[]);
     const mids=Array.isArray(inserted)?inserted.map((x:any)=>x?.message_id).filter((x:any)=>typeof x==="string"):[];
     if(mids.length){
-      try{const runtime=(globalThis as any).EdgeRuntime;if(runtime&&typeof runtime.waitUntil==="function")runtime.waitUntil(Promise.allSettled([processAuto(base,role,mids),processSemantic(base,role,page,mids)]));}catch{console.warn("Quizard auto pilot not scheduled");}
+      try{const runtime=(globalThis as any).EdgeRuntime;if(runtime&&typeof runtime.waitUntil==="function")runtime.waitUntil(Promise.allSettled([processAuto(base,role,mids),processShadow(base,role,page,mids,processSemantic)]));}catch{console.warn("Quizard auto pilot not scheduled");}
     }
     return reply("EVENT_RECEIVED");
   }catch{ return reply("Retry",503); }
