@@ -44,7 +44,7 @@ Deno.serve(async(req:Request)=>{
    const c=await catalogRes.json();
    if(!c||!Array.isArray(c.books)||!Array.isArray(c.rates)||c.speciality!==speciality||c.books.length>250||c.rates.length>50)return out(200,{ok:false,code:"CATALOG_UNAVAILABLE"});
    // Map placeholders to server-rendered facts. Model never supplies prices/counts.
-   const refs:Record<string,string>=Object.create(null), referenceData:Array<{ref:string;fact:string}>=[];
+   const refs:Record<string,string>=Object.create(null), bookTitles:Record<string,string>=Object.create(null), referenceData:Array<{ref:string;fact:string}>=[];
    function add(id:string, fact:string){refs[id]=fact;referenceData.push({ref:"[["+id+"]]",fact});}
    let total=0;const free:string[]=[];
    for(let i=0;i<c.books.length;i++){
@@ -56,7 +56,7 @@ Deno.serve(async(req:Request)=>{
      if(int(b.standalone_price_6m_iqd)&&b.standalone_price_6m_iqd>0)prices.push("6 أشهر: "+fmt(b.standalone_price_6m_iqd)+" د.ع");
      if(int(b.standalone_price_9m_iqd)&&b.standalone_price_9m_iqd>0)prices.push("9 أشهر: "+fmt(b.standalone_price_9m_iqd)+" د.ع");
      const fact=b.title+" — "+fmt(b.questions)+" سؤال، "+access+(prices.length?"؛ شراء منفصل: "+prices.join(" | "):"");
-     add("B"+(i+1),fact);if(b.free_access===true)free.push(fact);
+     add("B"+(i+1),fact);bookTitles["B"+(i+1)]=b.title;if(b.free_access===true)free.push(fact);
    }
    const rateFacts:string[]=[];
    for(let i=0;i<c.rates.length;i++){
@@ -92,7 +92,9 @@ Deno.serve(async(req:Request)=>{
    const draft=(candidate?.content?.parts||[]).filter((p:any)=>!p.thought&&typeof p.text==="string").map((p:any)=>p.text).join("").trim();
    if(!draft||draft.length>1800||candidate?.finishReason!=="STOP")return out(200,{ok:false,code:"UNVERIFIED_RESPONSE",remaining,limit:LIMIT});
    const names=Array.from(draft.matchAll(/\[\[([A-Z]+[0-9]*)\]\]/g),m=>m[1]);
-   const outside=draft.replace(/\[\[([A-Z]+[0-9]*)\]\]/g,"");
+   let outside=draft.replace(/\[\[([A-Z]+[0-9]*)\]\]/g,"");
+   // Permit exact titles of books whose verified facts are referenced, e.g. ACCP 2026.
+   for(const n of names)if(Object.hasOwn(bookTitles,n))outside=outside.split(bookTitles[n]).join("");
    if(names.some(n=>!Object.hasOwn(refs,n))||new Set(names).size!==names.length||/[0-9٠-٩۰-۹\[\]]|https?:\/\/|www\./iu.test(outside))return out(200,{ok:false,code:"UNVERIFIED_RESPONSE",remaining,limit:LIMIT});
    const reply=draft.replace(/\[\[([A-Z]+[0-9]*)\]\]/g,(_m,n)=>refs[n]);
    if(reply.length>6500)return out(200,{ok:false,code:"UNVERIFIED_RESPONSE",remaining,limit:LIMIT});
