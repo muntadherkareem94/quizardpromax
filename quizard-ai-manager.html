@@ -27,7 +27,7 @@ import {supabase} from './supabaseClient.js';
 import {draftReply} from './quizard-agent-drafts.js';
 import {mountMemoryManager,memoryDraft} from './quizard-agent-memory-ui.js';
 import {analyzeConversation} from './quizard-agent-sales-coach.js';
-import {mountAutoReply} from './quizard-agent-autoreply-ui.js';
+import {mountAutoReply} from './quizard-agent-autoreply-ui.js?v=catalog-1';
 const $=id=>document.getElementById(id);let catalog=null,version=0,draftVersion=0,aiBusy=false,aiConfigured=false,aiRemaining=null;
 const autoReplyPane=mountAutoReply($('autoReply'),{supabase,active:()=>!$('app').hidden});
 const memoryManager=mountMemoryManager($('knowledgeMemory'),{supabase,getSpecialty:()=>catalog?.speciality||$('specialty').value,getTestReply:()=>$('copy').disabled?'':$('reply').textContent,onTest:q=>{$('message').value=q;clearDraft();$('message').scrollIntoView({block:'center'});}});
