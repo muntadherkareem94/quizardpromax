@@ -197,3 +197,41 @@ test("an outage still permits a grounded quote through the verified catalog RPC"
  assert.equal(saved.rule_key,"pilot_catalog_plan_price");
  assert.match(saved.reply,/45,000/);
 });
+import {chooseRefs,lastOffer} from "./semantic-shadow.js";
+const offerCatalog=buildFacts([{...cat,rates:cat.rates.concat({plan_slug:"platinum",months:3,amount_iqd:40000})}]);
+const offered=[{role:"assistant",text:"اشتراك Premium للصيدلة السريرية 3 أشهر بـ25,000 دينار، 6 أشهر بـ45,000 دينار وسنة بـ85,000 دينار"}];
+const previous=lastOffer(offerCatalog,offered);
+test("remember a confirmed quote after a long gap, exclude stale, failed and future turns",()=>{
+ const msg=(ms,status="sent")=>({finished_at:past(ms),source:"auto",status,body:offered[0].text});
+ const turns=recentTurns([], [msg(13*3600000),msg(8*86400000),msg(1000,"unknown"),msg(-10000)],past(0),7*86400000);
+ assert.deepEqual(turns,offered);
+ assert.equal(lastOffer(offerCatalog,turns).plan,"Premium");
+ assert.equal(lastOffer(offerCatalog,[{role:"user",text:offered[0].text}]),null);
+});
+test("a comparison of the last offer cannot introduce a different tier",async t=>{
+ mock(t,async()=>generated({useLastOffer:"compare",intro:"Platinum أفضل",refs:[previous.ref]}));
+ const answer=await propose("test",offerCatalog,offered,"زين شنو الفرق بيناتهن");
+ assert.match(answer.reply,/Premium/);
+ assert.doesNotMatch(answer.reply,/Platinum/);
+ assert.match(answer.reply,/توفر 5,000/);
+ assert.match(answer.reply,/توفر 15,000/);
+});
+test("an explicit tier and duration override stale model references",()=>{
+ for(const q of ["والبلاتينيوم بشكد للست شهور؟","شكد سعر بلاتينيوم ٦ أشهر","how much is platinum for 6 months"]){
+   const out=chooseRefs({intro:"قديم",useLastOffer:"compare",refs:[previous.ref]},offerCatalog,offered,q);
+   assert.deepEqual(out.ids.map(k=>offerCatalog[k]),["Clinical Pharmacy، Platinum، 6 أشهر: 75,000 د.ع"]);
+ }
+});
+test("unsupported dates or a changed specialty never receive the old tier quote",()=>{
+ for(const q of ["والبلاتينيوم شكد للتسعة اشهر؟","شكد سعر بلاتينيوم باطنية ٦ أشهر"]){
+  const out=chooseRefs({intro:"بريميوم",useLastOffer:"compare",refs:[previous.ref]},offerCatalog,offered,q);
+  assert.equal(out.ids.length,0);
+ }
+});
+test("a rejected app token blocks the message before reserving any delivery",async t=>{
+ let requests=0;
+ mock(t,async()=>{requests++;return response({error:{code:200,error_subcode:5258005}},400)});
+ const outcome=await deliverPilot(async()=>{throw Error("reservation not allowed")},page,"mid");
+ assert.equal(outcome,"PAGE_NOT_VERIFIED");
+ assert.equal(requests,1);
+});

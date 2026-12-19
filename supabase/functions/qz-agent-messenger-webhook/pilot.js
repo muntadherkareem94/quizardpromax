@@ -20,7 +20,13 @@ async function tokenForPage(page){
   url.searchParams.set("input_token",token);
   url.searchParams.set("access_token",app+"|"+secret);
   const r=await fetch(url,{signal:AbortSignal.timeout(8000)});
-  const d=(await r.json().catch(()=>({})))?.data;
+  const payload=await r.json().catch(()=>({}));
+  const d=payload?.data;
+  if(!r.ok||d?.is_valid!==true){
+    const err=payload?.error??d?.error;
+    console.warn("QZ_PAGE_ACCESS_DENIED",r.status,Number(err?.code)||0,Number(err?.error_subcode)||0);
+    return null;
+  }
   const perm=d?.granular_scopes?.find?.(s=>s.scope==="pages_messaging");
   if(!r.ok||d?.is_valid!==true||d.type!=="PAGE"||String(d.app_id)!==app||String(d.profile_id)!==page
     ||!Array.isArray(d.scopes)||!d.scopes.includes("pages_messaging")

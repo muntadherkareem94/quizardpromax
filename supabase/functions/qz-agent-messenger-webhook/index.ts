@@ -1,6 +1,6 @@
 import { processShadow } from "./pilot.js";
 import { processSemantic } from "./semantic-shadow.js";
-// Signed intake. Global live rules and the time-limited single-account test use separate gates.
+// Signed intake. Global live rules and the designated test account use separate gates.
 
 const QZ_GRAPH="https://graph.facebook.com/v26.0", QZ_APP="1415501157117352", QZ_PAGE="1325251320681332";
 const uuid=(x:unknown)=>typeof x==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
