@@ -1,4 +1,4 @@
-// Service-only, one-recipient test. The browser and webhook payload cannot pick a destination.
+// Shared transport. Separate service-only gates choose and lock the recipient.
 const graph="https://graph.facebook.com/v26.0";
 const app="1415501157117352";
 export function pilotRpc(base,role) {
@@ -34,10 +34,11 @@ async function tokenForPage(page){
   return token;
 }
 
-export async function deliverPilot(rpc,page,mid){
+export async function deliverPilot(rpc,page,mid,liveDraft=null){
   const token=await tokenForPage(page);
   if(!token)return "PAGE_NOT_VERIFIED";
-  const gate=(action,id)=>rpc("qz_agent_pilot_gate",{p_action:action,p_mid:mid,p_id:id??null});
+  const gate=(action,id)=>liveDraft?rpc("qz_agent_live_gate",{p_action:action,p_mid:mid,p_id:id??null,
+    ...(action==="reserve"?{p_reply:liveDraft.reply,p_rule:liveDraft.rule_key}:{})}):rpc("qz_agent_pilot_gate",{p_action:action,p_mid:mid,p_id:id??null});
   const claim=await gate("reserve");
   if(claim?.code!=="RESERVED"||!claim.id)return "NO_RESERVATION";
   const finish=async(status,msgId=null,err=null)=>{

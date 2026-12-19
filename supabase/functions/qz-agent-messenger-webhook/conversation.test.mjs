@@ -235,3 +235,93 @@ test("a rejected app token blocks the message before reserving any delivery",asy
  assert.equal(outcome,"PAGE_NOT_VERIFIED");
  assert.equal(requests,1);
 });
+
+import {processLive,makeDraft,makeFacts,localAnswer} from "./live.js";
+import {candidate,target,handleSync} from "./reconcile.js";
+const booksCat={...cat,books:[
+ {title:"Pharmacotherapy",tier:"premium",questions:1500},
+ {title:"Basic review",free_access:true,questions:5},
+ {title:"Advanced review",tier:"platinum",questions:301}
+]};
+const db={catalogs:[booksCat],knowledge:[]};
+const serving=makeFacts(db.catalogs);
+test("Iraqi follow-ups return plan titles or compare the same confirmed offer without a model",async()=>{
+ const rpc=async name=>{assert.equal(name,"qz_agent_live_catalog");return db;};
+ const list=await makeDraft(rpc,{latest:"شنو الكتب المتوفرة باشتراك بريميم",history:offered},"unused");
+ assert.equal(list.rule_key,"live_books");
+ assert.match(list.reply,/Pharmacotherapy/);
+ assert.match(list.reply,/Basic review/);
+ assert.doesNotMatch(list.reply,/Advanced review/);
+ const comp=await makeDraft(rpc,{latest:"زين شنو الفرق بيناتهن",history:offered},"unused");
+ assert.equal(comp.rule_key,"live_comparison");
+ assert.match(comp.reply,/15,000/);
+ const changed=localAnswer(db.catalogs,serving,offered,"شنو كتب البلاتينيوم؟");
+ assert.match(changed.reply,/Advanced review/);
+ assert.equal(localAnswer(db.catalogs,serving,offered,"شنو كتب البريميم للباطنية؟"),null);
+ assert.equal(localAnswer(db.catalogs,serving,[],"شنو الكتب المتوفرة باشتراك بريميم"),null);
+});
+test("combined savings and titles stay grounded in the same tier",async t=>{
+ const offer=lastOffer(serving,offered);
+ const list=Object.keys(serving).find(k=>serving[k].startsWith("باقة Premium"));
+ mock(t,async()=>generated({useLastOffer:"compare",intro:"",refs:[offer.ref,list]}));
+ const result=await propose("test",serving,offered,"شكد اوفر وشنو اسامي الكتب؟");
+ assert.match(result.reply,/15,000/);
+ assert.match(result.reply,/Pharmacotherapy/);
+ assert.doesNotMatch(result.reply,/Advanced review/);
+});
+test("no model for identifiers, links, attachments, or direct replies",async()=>{
+ for(const latest of ["هذا رقمي ٠٧٨١ ٢٣٤ ٥٦٧٨","عندي مرض مزمن","اسمي فلان","mail@example.com","[attachment]","كلمة المرور سرية"]){
+   const answer=await makeDraft(null,{latest,history:[]},"unused");
+   assert.match(answer.rule_key,/live_privacy|live_attachment/);
+ }
+ assert.equal((await makeDraft(null,{latest:"هلا",direct:{eligible:true,reply:"هلا",rule:"greeting"}})).rule_key,"live_greeting");
+});
+test("new phrasing gets a semantic decision, with no contact data in memory",async t=>{
+ let question;
+ mock(t,async(url,o)=>{
+  question=JSON.parse(JSON.parse(o.body).contents[0].parts[0].text);
+  return generated({intro:"تگدر تبدي من الموقع",refs:["SITE"],useLastOffer:"other"});
+ });
+ const answer=await makeDraft(async()=>db,{latest:"منين اكدر ابدي وياكم؟",history:[...offered,{role:"user",text:"اسمي فلان"}]},"test");
+ assert.equal(answer.rule_key,"live_gemini");
+ assert.equal(question.history.length,1);
+ assert.match(answer.reply,/quizardiq.com/);
+});
+test("live delivery uses one service-locked RESPONSE and skips superseded or duplicate messages",async t=>{
+ let sent=0,claim,valid=true;
+ mock(t,async(url,o)=>{
+   if(String(url).includes("debug_token"))return response({data:{is_valid:true,app_id:app,profile_id:page,type:"PAGE",scopes:["pages_messaging"]}});
+   assert.match(String(url),/\/messages$/);
+   const request=JSON.parse(o.body);
+   assert.equal(request.recipient.id,"000001");assert.equal(request.messaging_type,"RESPONSE");
+   assert.equal(request.message.text,"جواب");
+   sent++;return response({recipient_id:"000001",message_id:"demo"});
+ });
+ const rpc=async(name,args)=>{
+  if(name==="qz_agent_finish_send")return {code:"RECORDED",status:args.p_status};
+  assert.equal(name,"qz_agent_live_gate");
+  if(args.p_action==="prepare")return valid?{code:"READY",latest:"هلا",direct:{eligible:true,rule:"greeting",reply:"جواب"}}:{code:"CLOSED"};
+  if(args.p_action==="reserve"){claim=args;valid=false;return {code:"RESERVED",id:"demo"};}
+  assert.equal(args.p_id,"demo");return {code:"READY",sender:"000001",body:claim.p_reply};
+ };
+ assert.equal(await processLive(rpc,page,"m",async()=>false),"CLOSED");
+ assert.equal(sent,0);
+ assert.equal(await processLive(rpc,page,"m"),"SENT");
+ assert.equal(await processLive(rpc,page,"m"),"CLOSED");
+ assert.equal(sent,1);
+});
+test("recovery requires a fresh two-party page conversation with no later page response",async()=>{
+ const now=Date.now(),since=past(240000),sender="000001",job={page,since,sender};
+ const thread={id:"t",updated_time:past(70000),participants:{data:[{id:sender},{id:page}]}};
+ const record={id:"m",from:{id:sender},to:{data:[{id:page}]},message:"هلا",created_time:past(70000)};
+ assert.deepEqual(target(thread,{page,since},now),job);
+ assert.equal(target({...thread,updated_time:past(300000)},job,now),null);
+ assert.equal(target({...thread,participants:{data:[{id:sender},{id:"123"}]}},job,now),null);
+ assert.equal(candidate([record],job,now).code,"CANDIDATE");
+ assert.equal(candidate([record,{...record,created_time:past(60000),from:{id:page}}],job,now).code,"ANSWERED");
+ assert.equal(candidate([{...record,created_time:past(2000)}],job,now).code,"FRESH");
+ assert.equal(candidate([record],{...job,since:past(10000)},now).code,"STALE");
+ assert.equal(candidate([record],{...job,sender:"000002"},now).code,"INELIGIBLE");
+ const req=new Request("https://example.invalid/reconcile",{method:"POST",body:"{}"});
+ assert.equal((await handleSync(req,"service","test",page,()=>{})).status,403);
+});

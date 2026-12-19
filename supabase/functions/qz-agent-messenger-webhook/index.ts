@@ -1,3 +1,5 @@
+import { processBatch } from "./live.js";
+import { handleSync } from "./reconcile.js";
 import { processShadow } from "./pilot.js";
 import { processSemantic } from "./semantic-shadow.js";
 // Signed intake. Global live rules and the designated test account use separate gates.
@@ -11,8 +13,10 @@ async function processAuto(base:string,role:string,messageIds:string[]){
    if(!r.ok)throw Error("rpc:"+name);return await r.json();
  };
  try{
- const cfg=await fetch(base+"/rest/v1/qz_agent_auto_settings?select=mode&page_id=eq."+QZ_PAGE,{headers,signal:AbortSignal.timeout(5000)});
- if(!cfg.ok)return;const s=await cfg.json();if(s?.[0]?.mode!=="live")return;
+ const cfg=await fetch(base+"/rest/v1/qz_agent_auto_settings?select=mode,daily_limit&page_id=eq."+QZ_PAGE,{headers,signal:AbortSignal.timeout(5000)});
+ if(!cfg.ok)return;const s=await cfg.json();if(s?.[0]?.mode==="shadow")return processShadow(base,role,QZ_PAGE,messageIds,processSemantic);
+ if(s?.[0]?.mode!=="live")return;
+ if(s[0].daily_limit===null)return processBatch(rpc,QZ_PAGE,messageIds);
  // Token validation happens before claiming a delivery. Never retry a provider attempt.
  const token=Deno.env.get("QZ_META_PAGE_ACCESS_TOKEN")?.trim(),secret=Deno.env.get("QZ_META_APP_SECRET")?.trim();
  if(!token||!secret)return;
@@ -56,6 +60,11 @@ Deno.serve(async (req: Request) => {
     return url.searchParams.get("hub.mode")==="subscribe" && challenge!==null && equal(provided,token) ? reply(challenge) : reply("Forbidden",403);
   }
   if(req.method!=="POST") return reply("Method not allowed",405);
+  if(url.pathname.endsWith("/reconcile")){
+    const runtime=(globalThis as any).EdgeRuntime;
+    return handleSync(req,Deno.env.get("SUPABASE_URL"),Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),page,
+      runtime?.waitUntil?.bind(runtime));
+  }
   const sig=req.headers.get("x-hub-signature-256")||"";
   if(!/^sha256=[a-f0-9]{64}$/i.test(sig)) return reply("Forbidden",403);
   const length=Number(req.headers.get("content-length")||0);
@@ -71,10 +80,13 @@ Deno.serve(async (req: Request) => {
   for(const entry of body.entry){
     if(String(entry?.id)!==page || !Array.isArray(entry.messaging)) continue;
     for(const ev of entry.messaging){
-      if(String(ev?.recipient?.id)!==page || ev?.message?.is_echo || !ev?.message?.mid || !ev?.sender?.id || typeof ev?.message?.text!=="string" || !ev.message.text.trim()) continue;
+      if(String(ev?.recipient?.id)!==page || ev?.message?.is_echo || !ev?.message?.mid || !ev?.sender?.id || String(ev.sender.id)===page) continue;
+      const text=typeof ev.message.text==="string"&&ev.message.text.trim()?ev.message.text:
+        Array.isArray(ev.message.attachments)&&ev.message.attachments.length?"[attachment]":null;
+      if(!text)continue;
       const t=Number(ev.timestamp);
       if(!Number.isFinite(t)||t<0||t>8640000000000000) continue;
-      const row={page_id:page,message_id:String(ev.message.mid),sender_id:String(ev.sender.id),message_text:Array.from(ev.message.text).slice(0,10000).join(""),message_at:new Date(t).toISOString()};
+      const row={page_id:page,message_id:String(ev.message.mid),sender_id:String(ev.sender.id),message_text:Array.from(text).slice(0,10000).join(""),message_at:new Date(t).toISOString()};
       rows.set(row.message_id,row);
     }
   }
@@ -88,7 +100,7 @@ Deno.serve(async (req: Request) => {
     const inserted=await r.json().catch(()=>[]);
     const mids=Array.isArray(inserted)?inserted.map((x:any)=>x?.message_id).filter((x:any)=>typeof x==="string"):[];
     if(mids.length){
-      try{const runtime=(globalThis as any).EdgeRuntime;if(runtime&&typeof runtime.waitUntil==="function")runtime.waitUntil(Promise.allSettled([processAuto(base,role,mids),processShadow(base,role,page,mids,processSemantic)]));}catch{console.warn("Quizard auto pilot not scheduled");}
+      try{const runtime=(globalThis as any).EdgeRuntime;if(runtime&&typeof runtime.waitUntil==="function")runtime.waitUntil(processAuto(base,role,mids));}catch{console.warn("Quizard auto pilot not scheduled");}
     }
     return reply("EVENT_RECEIVED");
   }catch{ return reply("Retry",503); }
