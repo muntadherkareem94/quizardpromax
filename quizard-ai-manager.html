@@ -10,7 +10,7 @@
 <body><header><div class="wrap top"><div class="brand"><img src="/images/logo.png" alt="Quizard"><div><h1>Quizard AI Manager</h1><p class="sub">إدارة المبيعات والدعم الذكي</p></div></div><div class="field"><a class="back button" href="/quizard-ai-inbox.html" style="background:#16748d;color:#fff;text-decoration:none;padding:9px 16px;border-radius:9px">Inbox · صندوق الوارد</a><a class="back" href="/admin_dashboard.html">العودة إلى الإدارة</a></div></div></header>
 <main class="wrap"><section id="gate" class="panel locked" role="status">جارٍ التحقق من صلاحية الإدارة...</section>
 <div id="app" hidden>
-<section class="hero"><span class="chip">إدارة الموظف · اختبار ومراقبة</span><h2>مركز اختبار وكيل كويزارد</h2><p>الكتالوك من قاعدة البيانات مباشرة. اختبر المسودات أو راقب الرد التلقائي المحدود من لوحة التشغيل.</p></section>
+<section class="hero"><span class="chip">إدارة الموظف · التشغيل والمراقبة</span><h2>مركز إدارة وكيل كويزارد</h2><p>الكتالوك من قاعدة البيانات مباشرة. تابع الرسائل وحالة الرد التلقائي من لوحة التشغيل، واختبر المسودات بشكل منفصل.</p></section>
 <section class="panel" id="autoReply" aria-label="إدارة الرد التلقائي" style="margin-bottom:16px"></section>
 <section class="panel"><div class="field"><label for="specialty">الاختصاص</label><select id="specialty"><option>Clinical Pharmacy</option></select><button id="refresh" class="secondary">تحديث الكتالوك</button></div><p id="sync" class="status" role="status"></p></section>
 <div class="metrics"><section class="panel metric"><span class="sub">الكتب في الكتالوك</span><strong id="bookCount">—</strong></section><section class="panel metric"><span class="sub">الأسئلة الإجمالية</span><strong id="questionCount">—</strong></section><section class="panel metric"><span class="sub">الأسعار المعتمدة</span><strong id="rateCount">—</strong></section></div>
@@ -27,7 +27,7 @@ import {supabase} from './supabaseClient.js';
 import {draftReply} from './quizard-agent-drafts.js';
 import {mountMemoryManager,memoryDraft} from './quizard-agent-memory-ui.js';
 import {analyzeConversation} from './quizard-agent-sales-coach.js';
-import {mountAutoReply} from './quizard-agent-autoreply-ui.js?v=live-2';
+import {mountAutoReply} from './quizard-agent-autoreply-ui.js?v=live-3';
 const $=id=>document.getElementById(id);let catalog=null,version=0,draftVersion=0,aiBusy=false,aiConfigured=false,aiRemaining=null;
 const autoReplyPane=mountAutoReply($('autoReply'),{supabase,active:()=>!$('app').hidden});
 const memoryManager=mountMemoryManager($('knowledgeMemory'),{supabase,getSpecialty:()=>catalog?.speciality||$('specialty').value,getTestReply:()=>$('copy').disabled?'':$('reply').textContent,onTest:q=>{$('message').value=q;clearDraft();$('message').scrollIntoView({block:'center'});}});

@@ -325,3 +325,21 @@ test("recovery requires a fresh two-party page conversation with no later page r
  const req=new Request("https://example.invalid/reconcile",{method:"POST",body:"{}"});
  assert.equal((await handleSync(req,"service","test",page,()=>{})).status,403);
 });
+
+import {availableLink} from "./live.js";
+test("paused hosting removes links and keeps verified prices until the website returns",async t=>{
+ let html="<title>Site not available</title>This site was paused";
+ let calls=0;
+ mock(t,async(url,opts)=>{
+   calls++;assert.equal(url,"https://quizardiq.com/");assert.equal(opts.redirect,"error");
+   return new Response(html,{headers:{"Content-Type":"text/html"}});
+ });
+ const rate={rule_key:"live_plan_price",reply:"Premium 85,000 دينار\nراجع السعر في https://quizardiq.com"};
+ const paused=await availableLink(rate);
+ assert.doesNotMatch(paused.reply,/quizardiq\.com/);
+ assert.match(paused.reply,/85,000/);
+ html="<title>Quizard - Welcome</title>";
+ assert.equal((await availableLink(rate)).reply,rate.reply);
+ await availableLink({reply:"هلا"});
+ assert.equal(calls,2);
+});

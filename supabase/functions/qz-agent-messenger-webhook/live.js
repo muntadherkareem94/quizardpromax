@@ -89,13 +89,31 @@ export async function makeDraft(rpc,turn,key){
  if(!result.reply||result.reply.length>2000)return review;
  return draft("gemini",result.reply);
 }
+// Check the public home page only when a response would include its link.
+// Never send authentication or customer data. A paused host may return HTML.
+export async function availableLink(answer){
+ if(!/quizardiq\.com/i.test(answer.reply))return answer;
+ let online=false;
+ try{
+   const res=await fetch("https://quizardiq.com/",{redirect:"error",signal:AbortSignal.timeout(1800)});
+   if(res.ok&&res.headers.get("content-type")?.includes("text/html")){
+     const html=await res.text();
+     online=/<title[^>]*>[^<]*(?:quizard|كويزارد)/i.test(html)&&!/site was paused|site not available/i.test(html);
+   }
+ }catch{}
+ if(online)return answer;
+ const notice="حالياً ما گدرت أتأكد إن الموقع يفتح. أگدر أجاوبك هنا عن الكتب والاشتراكات.";
+ const retained=answer.reply.split("\n").filter(line=>!/quizardiq\.com/i.test(line)).join("\n").trim();
+ const body=retained?retained+"\n"+notice:notice;
+ return {...answer,reply:body.length<=2000?body:retained};
+}
 export async function processLive(rpc,page,mid,stillLatest=null){
  const start=Date.now();
  try{
    const turn=await rpc("qz_agent_live_gate",{p_action:"prepare",p_mid:mid});
    if(turn?.code!=="READY")return "CLOSED";
    const key=Deno.env.get("GEMINI_API_KEY")?.trim();
-   const answer=await makeDraft(rpc,turn,key).catch(()=>review);
+   const answer=await availableLink(await makeDraft(rpc,turn,key).catch(()=>review));
    if(stillLatest&&!await stillLatest())return "CLOSED";
    const status=await deliverPilot(rpc,page,mid,answer);
    console.log("QZ_LIVE",answer.rule_key,status,Date.now()-start);
