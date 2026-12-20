@@ -101,3 +101,52 @@ test("a gateway outage fails over once to direct Gemini without sharing the Clou
  const a=await makeDraft(rpc,{latest:"اكو شي بلاش؟",history},"direct-test","gateway-test");
  assert.deepEqual(hosts,["api.cloudflare.com","generativelanguage.googleapis.com"]);assert.match(a.reply,/Free Intro/);
 });
+test("signup and subscription include verified navigation even if the catalog scope is absent",async()=>{
+ const a=await run("اريد اشترك شون ؟",[]);
+ assert.match(a.reply,/مكتبتي واشتراكاتي/);assert.match(a.reply,/شراء الاشتراك/);
+ assert.match(a.reply,/https:\/\/quizardiq\.com/);
+ const register=await makeDraft(rpc,{latest:"شلون اسجل",direct:{rule:"register",eligible:true,reply:"old"}});
+ assert.match(register.reply,/إنشاء حساب/);assert.doesNotMatch(register.reply,/old/);
+ assert.match(query("دلني وين ابدأ بالاشتراك",[]).resolve({action:"subscribe"}),/تصفّح خطط الاشتراك/);
+});
+test("payment method, charged card and private details never produce the same instruction",async()=>{
+ const a=await run("زين شنو يعني ادفع بالماستر كارد",[]);
+ assert.match(a.reply,/المصرف/);assert.match(a.reply,/لا تدز/);
+ const b=await run("دفعت بالماستر كارد وانخصم بس ما تفعل",[]);
+ assert.match(b.reply,/لا تعيد الدفع/);assert.doesNotMatch(b.reply,/شراء الاشتراك/);
+ const x=await makeDraft(async()=>{throw Error("sensitive input should stop before RPC")},{latest:"ماستر كارد ٤١١١ ١١١١ ١١١١ ١١١١"});
+ assert.equal(x.rule_key,"live_privacy");
+});
+test("distinguish plan availability from visible books without active plans",async()=>{
+ const all=[...catalogs,{speciality:"Radiology",books:[book("Atlas",80)],rates:[]},{speciality:"Nephrology",books:[],rates:[]}];
+ const a=await makeDraft(async()=>({catalogs:all}),{latest:"زين عدكم اختصاصات ثانية غير الصيدلة السريرية حاليا مفتوحة"});
+ assert.match(a.reply,/الصيدلة السريرية\n• الباطنية/);assert.match(a.reply,/الأشعة.*ماكو باقات/);assert.doesNotMatch(a.reply,/الكلى/);
+});
+test("spoken edition, wrong edition and unclear edition resolve from the current catalog",async()=>{
+ const data=[{...pharm,books:[...pharm.books,book("ACCP 2026",531,"platinum")]}];
+ const edition=latest=>makeDraft(async()=>({catalogs:data}),{latest,history});
+ const a=await edition("الـ accp مال الفين وستة وعشرين مفتوح ويا الاشتراك الاعتيادي لو لازم اخذ الاقوى؟");
+ assert.match(a.reply,/ACCP 2026[\s\S]*531 سؤال[\s\S]*مشمول بـPlatinum/);
+ assert.doesNotMatch(a.reply,/Premium|2025/);
+ assert.match((await edition("ACCP ٢٠٢٧")).reply,/ما لگيت/);
+ assert.match((await edition("اكو ACCP")).reply,/أي إصدار/);
+});
+test("compare the two plans for a requested year and resolve an implicit exclusion",async()=>{
+ const both=[{role:"assistant",text:"الصيدلة السريرية\n• Premium\n• Platinum"}];
+ const a=await run("شنو يميز هاي عن الثانية بالسنوي؟",both);
+ assert.match(a.reply,/Platinum يشمل/);assert.match(a.reply,/85,000/);assert.doesNotMatch(a.reply,/45,000/);
+ const extra=await run("الصيدلة شنو بيها عدا الاشتراكين؟",[]);
+ assert.equal(extra.rule_key,"live_outside");assert.doesNotMatch(extra.reply,/• Extra/);
+});
+test("ordinal references honor answer order, including a reversed presentation",async()=>{
+ const shown=["Premium\nPlatinum","Platinum\nPremium"].map(text=>[{role:"assistant",text:"الصيدلة السريرية\n"+text}]);
+ const question="اني اقصد هاي الباقة اللي بالبداية مال صيدلة، شكم سوال يصير متاح الي وياها؟";
+ const a=await run(question,shown[0]);
+ assert.match(a.reply,/Premium.*\n.*46 سؤال/);assert.doesNotMatch(a.reply,/Platinum/);
+ const b=await run(question,shown[1]);assert.match(b.reply,/Platinum.*\n.*57 سؤال/);
+ const half=query("الثانية بكم نص سنة؟",shown[1]).resolve({action:"price",tier:"platinum"});
+ assert.match(half,/45,000/);assert.doesNotMatch(half,/75,000/);
+ const c=await run("إذا اكتفيت بالثانية كل كتاب يصير إلي لو بعد اكو ما يشمله اشتراكي؟",shown[0]);
+ assert.match(c.reply,/يبقى 20 عنوان خارج/);
+ assert.doesNotMatch(c.reply,/الزيادة على/);
+});

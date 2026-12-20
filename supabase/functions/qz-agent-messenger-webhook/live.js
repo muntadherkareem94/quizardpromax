@@ -39,7 +39,7 @@ export async function makeDraft(rpc,turn,key,gateway=null){
  if(latest==="[attachment]")return draft("attachment","وصلني المرفق. تگدر تكتبلي شنو تحتاج برسالة نصية حتى أجاوبك؟");
  if(!shareable(latest))return draft("privacy","حتى نحافظ على خصوصيتك، اكتبلي سؤالك باختصار بدون روابط أو أرقام شخصية أو بيانات الدفع. تفاصيل الحساب يراجعها الفريق.");
  const direct=exact(turn.direct);
- if(direct&&!["plan","book"].includes(turn.direct.context_scope))return direct;
+ if(direct&&turn.direct.rule!=="register"&&!["plan","book"].includes(turn.direct.context_scope))return direct;
  const history=(turn.history||[]).filter(t=>["assistant","user"].includes(t.role)).map(t=>({
    role:t.role,text:t.role==="assistant"?t.text.replaceAll("https://quizardiq.com","[موقع كويزارد]"):t.text
  })).filter(t=>shareable(t.text));
