@@ -60,7 +60,7 @@ canvas[id^="ch-chart-"]{
     <meta name="apple-mobile-web-app-title" content="Quizard">
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/qz-language.css?v=6"><script defer src="/qz-i18n.js?v=4"></script><style>html[dir=rtl] body{font-family:Inter,"Tajawal",Arial,sans-serif}html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select{font-family:inherit}html[dir=rtl] #profileDropdownMenu{right:auto;left:0}html[dir=rtl] .dropdown-item svg,html[dir=rtl] .dropdown-item img{margin-right:0;margin-inline-end:.75rem}html[dir=rtl] #headerBackBtn svg,html[dir=rtl] #backToChaptersButton svg{transform:scaleX(-1)}html[dir=rtl] #questionDisplay,html[dir=rtl] #optionsContainer,html[dir=rtl] #explanationText,html[dir=rtl] .question-content,html[dir=rtl] .explanation-content{direction:ltr;text-align:left;font-family:Inter,Arial,sans-serif;unicode-bidi:isolate}html[dir=rtl] .question-content *,html[dir=rtl] .explanation-content *{font-family:inherit}html[dir=rtl] #optionsContainer .option-text{direction:ltr;text-align:left} @media(max-width:480px){header .qz-language-toggle{width:72px}header .h-16{height:3rem}header{padding-inline:10px!important}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
-<script src="/qz-suspended-catalog.js"></script>
+<script src="/qz-suspended-catalog.js?v=2"></script>
 </head>
 
 <body class="flex flex-col min-h-screen">
@@ -874,6 +874,7 @@ function updateUserProfileIcon(user, userData) {
     // --- Data Loading and Rendering ---
 // --- CACHE-FIRST LOADER (0ms Instant Render & Surgical Sync) ---
 async function loadAllData(user) {
+    await window.QzSuspendedCatalog.authorize(supabase);
     if (window.QzSuspendedCatalog.blockedRoute()) { window.QzSuspendedCatalog.returnToDashboard(); return; }
     const urlParams = new URLSearchParams(window.location.search);
     const disciplineId = urlParams.get('disciplineId');
