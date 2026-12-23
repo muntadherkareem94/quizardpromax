@@ -1,7 +1,7 @@
 // Keep current application logic online; allow offline fallback for study pages.
-const CACHE_NAME = 'quizard-app-shell-v23';
+const CACHE_NAME = 'quizard-app-shell-v24';
 const STUDY_PAGES = new Set(['/dashboard.html','/book_chapters.html','/disciplines_chapters.html','/quiz_page.html','/performance_analytics.html']);
-const APP_SHELL = [...STUDY_PAGES,'/main-styles.css','/tailwind.css','/supabaseClient.js','/qz-suspended-catalog.js?v=2','/manifest.json','/images/logo.png','/images/icons/icon-192x192.png','/images/icons/icon-512x512.png'];
+const APP_SHELL = [...STUDY_PAGES,'/main-styles.css','/tailwind.css','/supabaseClient.js','/manifest.json','/images/logo.png','/images/icons/icon-192x192.png','/images/icons/icon-512x512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache=await caches.open(CACHE_NAME);
@@ -48,7 +48,7 @@ self.addEventListener('fetch',event=>{
     }
     return;
   }
-  if(url.search&&url.pathname!=='/qz-suspended-catalog.js')return;
+  if(url.search)return;
   if(/\.(css|js|json)$/i.test(url.pathname)){
     event.respondWith(currentOrCached(request,request));
     return;

@@ -561,7 +561,6 @@
     <meta name="apple-mobile-web-app-title" content="Quizard">
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/qz-language.css?v=6"><script defer src="/qz-i18n.js?v=4"></script><style>html[dir=rtl] body{font-family:Inter,"Tajawal",Arial,sans-serif}html[dir=rtl] button,html[dir=rtl] input{font-family:inherit}html[dir=rtl] #cardFrontText,html[dir=rtl] #cardBackText{direction:ltr;unicode-bidi:isolate;font-family:Inter,Arial,sans-serif}html[dir=rtl] #cardCounterBadge{direction:ltr}html[dir=rtl] #courseDescription,html[dir=rtl] #courseTitle{direction:ltr;unicode-bidi:isolate}@media(max-width:480px){header .qz-language-toggle{width:72px}header.qz-fixed-header{padding-inline:10px}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
-<script src="/qz-suspended-catalog.js?v=2"></script>
 </head>
 <body class="flex flex-col min-h-screen">
 
@@ -916,8 +915,6 @@ function getSavedFlashcardStudyProgress() {
 }
 
         document.addEventListener('DOMContentLoaded', async () => {
-            await window.QzSuspendedCatalog.authorize(supabase);
-            if (window.QzSuspendedCatalog.blockedRoute()) { window.QzSuspendedCatalog.returnToDashboard(); return; }
             const { data: { user } } = await supabase.auth.getUser();
             if (!user) { window.location.href = 'index.html'; return; }
             currentUserId = user.id;
