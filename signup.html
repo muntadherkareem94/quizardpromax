@@ -195,8 +195,9 @@
 
     document.addEventListener('DOMContentLoaded', async () => {
         // Campaign landing pages may preselect a known specialty, but users can change it.
-        if (new URLSearchParams(location.search).get('speciality') === 'Clinical Pharmacy') {
-            document.getElementById('speciality').value = 'Clinical Pharmacy';
+        const campaignSpeciality = new URLSearchParams(location.search).get('speciality');
+        if (['Clinical Pharmacy', 'Radiology'].includes(campaignSpeciality)) {
+            document.getElementById('speciality').value = campaignSpeciality;
         }
 
         try {

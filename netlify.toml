@@ -11,6 +11,12 @@
   to = "/clinical-pharmacy.html"
   status = 200
 
+# Public diagnostic radiology campaign landing page.
+[[redirects]]
+  from = "/radiology"
+  to = "/radiology.html"
+  status = 200
+
 # Prevent direct downloads of the suspended Clinical Pharmacy legacy pools.
 [[redirects]]
   from = "/quizzes/clinical%20pharmacy/*"

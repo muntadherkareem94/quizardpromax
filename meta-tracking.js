@@ -19,7 +19,7 @@ let loaded=false;
 function pixelPageView(){
  if(!allowed()||loaded)return;
  const path=location.pathname;
- if(!['/','/index.html','/index','/signup.html','/signup','/clinical-pharmacy','/clinical-pharmacy/','/clinical-pharmacy.html'].includes(path)||location.hash)return;
+ if(!['/','/index.html','/index','/signup.html','/signup','/clinical-pharmacy','/clinical-pharmacy/','/clinical-pharmacy.html','/radiology','/radiology/','/radiology.html'].includes(path)||location.hash)return;
  if([...new URLSearchParams(location.search).entries()].some(([k,v])=>!(/^(fbclid|utm_(source|medium|campaign|content|term|id))$/.test(k)&&/^[A-Za-z0-9_ .-]{1,250}$/.test(v))))return;
  try{const ref=new URL(document.referrer);if(ref.origin===location.origin&&(ref.search||ref.hash))return;}catch{}
  if(window.fbq)return; // Avoid interfering with another pixel integration.
