@@ -74,6 +74,7 @@
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
 <link rel="stylesheet" href="/qz-language.css?v=6"><script defer src="/qz-i18n.js?v=4"></script><style>html[dir=rtl] body{font-family:Inter,"Tajawal",Arial,sans-serif}html[dir=rtl] #dashboardTitle{font-weight:700}html[dir=rtl] .view-toggle-btn{font-weight:500}html[dir=rtl] .view-toggle-btn.active{font-weight:700}html[dir=rtl] .qz-language-control select{font-family:Inter,"Tajawal",Arial,sans-serif;font-weight:500}html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select{font-family:inherit}html[dir=rtl] .dropdown-item svg,html[dir=rtl] .dropdown-item img{margin-right:0;margin-inline-end:.75rem}html[dir=rtl] #profileDropdownMenu,html[dir=rtl] #notificationPanel{right:auto;left:0}html[dir=rtl] #searchInput{padding-left:.75rem;padding-right:2.5rem}html[dir=rtl] .qz-search-icon{left:auto;right:0;padding-left:0;padding-right:.75rem}html[dir=rtl] #searchInput::placeholder{text-align:right}html[dir=rtl] #customQuizForm label{gap:.4rem}html[dir=rtl] #customQuizForm .space-x-6{gap:1rem}html[dir=rtl] #customQuizForm .space-x-6>*{margin-left:0;margin-right:0}html[dir=rtl] #booksGrid h3,html[dir=rtl] #disciplinesGrid h3,html[dir=rtl] #flashcardsBooksGrid h3,html[dir=rtl] #flashcardsDisciplinesGrid h3,html[dir=rtl] #videosGrid h3{direction:ltr;unicode-bidi:isolate;text-align:start}html[dir=rtl] .qz-dashboard-lang{display:flex;justify-content:flex-start}@media(max-width:480px){.qz-dashboard-lang .qz-language-control{padding:5px 7px}.qz-dashboard-lang .qz-language-control select{min-width:52px;font-size:12px}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="/qz-suspended-catalog.js?v=2"></script>
 </head>
 <body class="flex flex-col min-h-screen">
 <header class="qz-fixed-header container mx-auto max-w-4xl mt-8 bg-white shadow-md py-2 px-6 flex items-center justify-between z-20 rounded-xl">
@@ -3586,6 +3587,7 @@ card.addEventListener('click', (e) => {
 
 // --- CACHE-FIRST LOADER: DISCIPLINES (0ms Instant Render) ---
 async function loadDisciplines() {
+    await window.QzSuspendedCatalog.authorize(supabase);
     const grid = document.getElementById('disciplinesGrid');
     if (!grid) return;
 
@@ -3596,6 +3598,7 @@ async function loadDisciplines() {
     // Helper function to process data and paint the UI
     // Helper function to process data and paint the UI
     const paintDisciplines = (userData, rawDisciplines, questions = [], history = [], cachedDisciplineStats = null) => {
+        rawDisciplines = window.QzSuspendedCatalog.filter(rawDisciplines);
         const userSpecialty = userData.speciality;
         let disciplines = userSpecialty ? rawDisciplines.filter(d => d.speciality === userSpecialty) : rawDisciplines;
 
@@ -3796,11 +3799,15 @@ setTimeout(async () => {
 
 // --- CACHE-FIRST LOADER: BOOKS AND VIDEOS (0ms Instant Render) ---
 async function loadBooksAndVideos() {
+    await window.QzSuspendedCatalog.authorize(supabase);
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) return;
     const user = session.user;
 
 const paintBooksAndVideos = (userData, booksData, rawDisciplines, chaptersData, videosData, questions = [], history = [], cachedBookStats = null) => {
+        booksData = window.QzSuspendedCatalog.filter(booksData);
+        rawDisciplines = window.QzSuspendedCatalog.filter(rawDisciplines);
+        chaptersData = window.QzSuspendedCatalog.filter(chaptersData);
         // Strict Button Visibility Logic for Cache/Sync
         const superAdminGear = document.getElementById('adminDashboardButton');
         const specialtyAdminBtn = document.getElementById('specialtyAdminBtn');
@@ -4077,7 +4084,7 @@ ud = userRes.data || cUserData || {
 bd = (booksRes.data || []).map(item => {
     if (!item.book_data) return item;
 
-    // Use the actual catalog ID; fall back to the parent ID for virtual books.
+    // Prefer the actual catalog ID; originalBookId is only a fallback for virtual books.
     const id = String(item.book_data.id);
     const entitlement = accessMap.get(id) || accessMap.get(String(item.book_data.originalBookId || ''));
 

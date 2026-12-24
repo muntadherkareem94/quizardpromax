@@ -1291,6 +1291,7 @@ html[dir=rtl] #inQuizLegend { grid-column:3; grid-row:1; }
     }
 }
 </style>
+<script src="/qz-suspended-catalog.js?v=2"></script>
 </head>
 <body>
     <!-- Header -->
@@ -3353,6 +3354,8 @@ async function updateUserQuestionHistory(question, isCorrect) {
 // In quiz_page.html
 
 async function initializeQuiz(resume = false, savedProgressData = null) {
+    await window.QzSuspendedCatalog.authorize(supabase);
+    if (window.QzSuspendedCatalog.blockedRoute() || window.QzSuspendedCatalog.isBlockedId(savedProgressData?.bookId) || (savedProgressData?.questions || []).some(window.QzSuspendedCatalog.isBlockedRow)) { window.QzSuspendedCatalog.returnToDashboard(); return; }
     try {
         // --- THIS ENTIRE LOGIC BLOCK IS NEW AND IMPROVED ---
         if (resume && savedProgressData) {
@@ -3405,6 +3408,7 @@ async function initializeQuiz(resume = false, savedProgressData = null) {
             }
         }
         // --- END OF NEW LOGIC BLOCK ---
+        if (quizData.questions.some(window.QzSuspendedCatalog.isBlockedRow)) { window.QzSuspendedCatalog.returnToDashboard(); return; }
 
         if (quizData.questions.length === 0) {
             throw new Error("Could not load quiz questions.");
@@ -5410,6 +5414,8 @@ if (isComplete) {
 
 // This is the new, multi-layered security check.
 document.addEventListener('DOMContentLoaded', async () => {
+    await window.QzSuspendedCatalog.authorize(supabase);
+    if (window.QzSuspendedCatalog.blockedRoute()) { window.QzSuspendedCatalog.returnToDashboard(); return; }
     const { data: { session } } = await supabase.auth.getSession();
 
     if (session) {

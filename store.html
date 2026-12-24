@@ -136,6 +136,7 @@
     <meta name="apple-mobile-web-app-title" content="Quizard">
     <link rel="apple-touch-icon" href="images/icons/icon-192x192.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/qz-language.css?v=6"><script defer src="/qz-i18n.js?v=4"></script><style>html[dir=rtl] body{font-family:Inter,"Tajawal",Arial,sans-serif}html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select{font-family:inherit}html[dir=rtl] #profileDropdownMenu{right:auto;left:0}html[dir=rtl] .dropdown-item svg,html[dir=rtl] .dropdown-item img{margin-right:0;margin-inline-end:.75rem}html[dir=rtl] .qz-store-search-icon{left:auto;right:0;padding-left:0;padding-right:.75rem}html[dir=rtl] #searchInput{padding-right:2.5rem;padding-left:.75rem}html[dir=rtl] .qz-store-card h3,html[dir=rtl] .qz-store-card p.text-gray-600{direction:ltr;unicode-bidi:isolate}html[dir=rtl] .qz-store-back svg{transform:scaleX(-1)}@media(max-width:480px){.qz-store-header{padding-inline:10px}.qz-store-header .h-16{height:3rem}.qz-store-header .qz-language-toggle{width:72px}}</style><script>document.addEventListener('DOMContentLoaded',()=>window.QzI18n?.watchDynamic(document.body),{once:true});</script>
+<script src="/qz-suspended-catalog.js?v=2"></script>
 </head>
 <body class="flex flex-col min-h-screen" style="background-color: #3da0be;">
 
@@ -302,8 +303,7 @@ import {tr,setLabel} from './qz-payment-i18n.js';
             "Surgery": ["General Surgery", "Cardiothoracic Surgery", "Neurosurgery", "Orthopedic Surgery", "Otolaryngology (ENT)", "Pediatric Surgery", "Plastic Surgery", "Urology", "Vascular Surgery"],
             "Pediatrics": ["Pediatrics - General", "Neonatology", "Pediatric Cardiology", "Pediatric Endocrinology", "Pediatric Gastroenterology"],
             "Obstetrics & Gynecology": ["Obstetrics & Gynecology - General", "Gynecologic Oncology", "Maternal-Fetal Medicine", "Reproductive Endocrinology and Infertility"],
-            "Other Major Specialties": ["anesthesiology and Intensive Care", "Dermatology", "Emergency Medicine", "Family Medicine", "Neurology", "Ophthalmology", "Pathology", "Psychiatry", "Radiology"],
-            "Pharmacy": ["Clinical Pharmacy"]
+            "Other Major Specialties": ["anesthesiology and Intensive Care", "Dermatology", "Emergency Medicine", "Family Medicine", "Neurology", "Ophthalmology", "Pathology", "Psychiatry", "Radiology"]
         };
 
     function populateSpecialtyFilter() {
@@ -344,7 +344,7 @@ async function loadStoreContent(user, userData) {
     // --- 1. 0ms INSTANT CACHE RENDER ---
     const cachedStoreItems = JSON.parse(localStorage.getItem('offline_store_items'));
     if (cachedStoreItems && cachedStoreItems.length > 0) {
-        allStoreItems = cachedStoreItems;
+        allStoreItems = window.QzSuspendedCatalog.filter(cachedStoreItems);
         dom.loadingState.classList.add('hidden');
         dom.storeGrid.classList.remove('hidden');
         renderStoreItems(allStoreItems, userData);
@@ -506,6 +506,7 @@ if (item.type === 'book') {
 // In store.html
 
 function renderStoreItems(itemsToRender, userData) {
+    itemsToRender = window.QzSuspendedCatalog.filter(itemsToRender);
     dom.storeGrid.innerHTML = '';
     if (itemsToRender.length === 0) {
         dom.storeGrid.innerHTML = '<p class="text-white text-center col-span-full py-16"><span data-i18n-en="No items available for purchase at this time." data-i18n-ar="لا توجد منتجات متاحة للشراء حالياً.">No items available for purchase at this time.</span></p>';
@@ -814,7 +815,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cachedUserData = JSON.parse(localStorage.getItem('offline_userData'));
     
     if (cachedStoreItems && cachedStoreItems.length > 0) {
-        allStoreItems = cachedStoreItems;
+        allStoreItems = window.QzSuspendedCatalog.filter(cachedStoreItems);
         
         // Hide loader instantly, but postpone drawing cards
         dom.loadingState.classList.add('hidden');
