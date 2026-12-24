@@ -2118,7 +2118,7 @@ async function openSubscriptionModal(
         ? requestedMonths
         : 3;
 
-    selectedBookMonths = 3;
+    selectedBookMonths = [3, 6, 12].includes(requestedMonths) ? requestedMonths : 3;
     modalData = null;
 
 
