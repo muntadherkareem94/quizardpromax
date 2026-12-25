@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Quizard | إحصائيات الحملات</title>
+<link rel="icon" href="/images/icons/icon-192x192.png"><style>
+:root{--navy:#142d51;--blue:#176db1;--green:#25835e;--ink:#172d49;--muted:#63758a;--line:#dfe6ed;--bg:#f3f6f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
+header{background:white;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{color:var(--navy);text-decoration:none;font-weight:700}header img{width:34px;height:45px;object-fit:contain;vertical-align:middle;margin-left:10px}
+main{max-width:1240px;margin:auto;padding:28px 22px}h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 12px}p{margin:0 0 12px}.muted,small{color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.filters label{display:grid;gap:5px;font-size:.85rem;font-weight:700}
+input,select,button{font:inherit;min-height:42px;padding:8px 13px;border-radius:7px;border:1px solid #c5d1df;background:#fff;color:var(--ink)}select{min-width:180px}
+button{background:var(--navy);border-color:var(--navy);color:white;cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:wait}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:16px 0}.metric{background:white;border:1px solid var(--line);padding:18px;border-radius:10px;display:grid;gap:7px}
+.metric span{color:var(--muted);font-size:.83rem}.metric strong{font:700 2rem/1.3 Arial,sans-serif;direction:ltr;text-align:right}.metric.paid strong{color:var(--green)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:.9rem}th,td{padding:10px;border-bottom:1px solid var(--line)}th{background:#f6f8fb;color:var(--muted)}td.num,th.num{text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:9px;background:#e9eef3;overflow:hidden;min-width:64px}.bar b{display:block;height:100%;background:var(--blue);border-radius:9px}
+.error{color:#a72525;background:#fff1f0;border:1px solid #f1c7c2;border-radius:8px;padding:12px}.empty{padding:18px;text-align:center;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:680px){main{padding:20px 12px}header{padding:12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:13px}.metric strong{font-size:1.6rem}.panel{padding:14px}.filters label{flex:1;min-width:120px}.filters button{width:100%}h1{font-size:1.45rem}}
+</style></head><body>
+<header><a href="/admin_dashboard.html"><img src="/images/logo.png" alt="">Quizard Admin</a><a href="/admin_dashboard.html">لوحة الإدارة</a></header>
+<main><h1>إحصائيات الحملات</h1><p class="muted">قياس إجمالي مستقل عن Meta • توقيت بغداد</p>
+<p id="status" role="status">جارٍ التحقق من صلاحية الإدارة…</p>
+<section id="report" hidden>
+<form class="panel filters" id="filters">
+<label>الحملة<select id="campaign"><option value="radiology">الأشعة التشخيصية</option><option value="clinical-pharmacy">الصيدلة السريرية</option></select></label>
+<label>من<input type="date" id="from" required></label><label>إلى<input type="date" id="to" required></label>
+<button id="refresh" type="submit">تحديث الإحصائيات</button>
+</form>
+<div class="metrics">
+<div class="metric"><span>زيارات صفحة الحملة</span><strong id="views">—</strong><small>عدد الفتحات المسجّلة، ليس زواراً فريدين</small></div>
+<div class="metric"><span>نقرات إنشاء حساب</span><strong id="signup">—</strong><small>من صفحة الحملة</small></div>
+<div class="metric"><span>فتح صفحة التسجيل</span><strong id="signupform">—</strong><small>زيارة نموذج الاختصاص</small></div>
+<div class="metric"><span>نقرات الباقات والكتب</span><strong id="offers">—</strong><small>اهتمام بالعرض قبل الشراء</small></div>
+<div class="metric"><span>الحسابات الجديدة بالاختصاص</span><strong id="accounts">—</strong><small>من سجلات كويزارد، جميع المصادر</small></div>
+<div class="metric"><span>بدء الدفع بالبطاقة</span><strong id="checkouts">—</strong><small>طلبات بيئة الإنتاج</small></div>
+<div class="metric paid"><span>الطلبات المدفوعة</span><strong id="paid">—</strong><small>مدفوعات مؤكدة فقط، جميع المصادر</small></div>
+<div class="metric paid"><span>العملاء المشترون</span><strong id="customers">—</strong><small>حسابات مميزة في الطلبات المدفوعة</small></div>
+<div class="metric paid"><span>الإيراد المؤكد</span><strong id="revenue">—</strong><small>دينار عراقي، دون مدفوعات الاختبار</small></div>
+</div>
+<section class="panel"><h2>مصادر الزيارات</h2><div class="scroll"><table><thead><tr><th>المصدر</th><th class="num">الزيارات</th><th>حصة الزيارات</th><th class="num">إنشاء حساب</th><th class="num">فتح التسجيل</th><th class="num">نقرات العروض</th></tr></thead><tbody id="sources"></tbody></table></div></section>
+<section class="panel"><h2>التفاصيل اليومية</h2><div class="scroll"><table><thead><tr><th>التاريخ</th><th class="num">الزيارات</th><th class="num">نقرات التسجيل</th><th class="num">فتح التسجيل</th><th class="num">نقرات العروض</th></tr></thead><tbody id="days"></tbody></table></div></section>
+<p class="muted">زيارات الحملة تُحسب من بدء تشغيل هذه الإحصائيات، ويمكن أن تتكرر لنفس الشخص. التسجيلات والمبيعات من سجلات الاختصاص وليست إسناداً مثبتاً للإعلان. لا تُسجّل هنا معرّفات الزوار، روابط الإحالة أو معرّفات نقرات Meta. قد يفوت العداد بعض الزيارات بسبب انقطاع الاتصال أو أدوات الخصوصية؛ ولا يشترط الموافقة على قياس Meta.</p>
+</section></main>
+<script type="module">
+import {supabase} from './supabaseClient.js';
+const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('en-US');
+const labels={meta:'Facebook / Instagram / Meta',google:'Google',internal:'داخل كويزارد',direct:'مباشر أو مصدر غير معروف',other:'مصدر آخر'};
+const keys=['page_view','signup_click','signup_form_view','offer_click'];
+const empty=()=>Object.fromEntries(keys.map(k=>[k,0]));
+const dateFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'});
+function dateStr(d){const p=Object.fromEntries(dateFmt.formatToParts(d).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;}
+$('to').value=dateStr(new Date());$('from').value=dateStr(new Date(Date.now()-6*86400000));
+function cell(tr,value,cls){const td=document.createElement('td');td.textContent=value;if(cls)td.className=cls;tr.append(td);return td;}
+function render(r){
+ const totals=empty(), bySource={},byDay={};
+ for(const row of r.counts||[]){
+  if(!keys.includes(row.event)||!(row.source in labels))continue;
+  bySource[row.source]??=empty();byDay[row.day]??=empty();
+  const n=Number(row.total)||0;totals[row.event]+=n;bySource[row.source][row.event]+=n;byDay[row.day][row.event]+=n;
+ }
+ for(const [id,v] of Object.entries({views:totals.page_view,signup:totals.signup_click,signupform:totals.signup_form_view,offers:totals.offer_click,accounts:r.accounts,checkouts:r.checkout_starts,paid:r.paid_orders,customers:r.paid_customers,revenue:r.revenue_iqd}))$(id).textContent=fmt(v);
+ $('sources').replaceChildren();
+ for(const [source,label] of Object.entries(labels)){const x=bySource[source]||empty(),tr=document.createElement('tr');cell(tr,label);cell(tr,fmt(x.page_view),'num');const td=cell(tr,''),pct=totals.page_view?Math.round(100*x.page_view/totals.page_view):0;
+  const bar=document.createElement('div');bar.className='bar';const b=document.createElement('b');b.style.width=pct+'%';bar.append(b);td.append(bar,document.createTextNode(pct+'%'));
+  for(const k of keys.slice(1))cell(tr,fmt(x[k]),'num');$('sources').append(tr);}
+ $('days').replaceChildren();const dates=Object.keys(byDay).sort().reverse();
+ if(!dates.length){const tr=document.createElement('tr'),td=cell(tr,'لا توجد زيارات مسجّلة في هذه الفترة.','empty');td.colSpan=5;$('days').append(tr);}
+ for(const day of dates){const tr=document.createElement('tr');cell(tr,day);for(const k of keys)cell(tr,fmt(byDay[day][k]),'num');$('days').append(tr);}
+}
+async function load(){
+ $('refresh').disabled=true;$('status').className='muted';$('status').textContent='جارٍ تحميل الإحصائيات…';
+ try{
+ const {data,error}=await supabase.rpc('qz_campaign_stats_report',{p_campaign:$('campaign').value,p_from:$('from').value,p_to:$('to').value});
+ if(error)throw error;render(data);$('status').textContent='تم تحديث الإحصائيات الآن';
+ }catch(e){$('status').className='error';$('status').textContent='تعذر تحميل الإحصائيات. تأكد من الفترة وصلاحية الإدارة ثم أعد المحاولة.';for(const id of ['views','signup','signupform','offers','accounts','checkouts','paid','customers','revenue'])$(id).textContent='—';$('sources').replaceChildren();$('days').replaceChildren();}
+ finally{$('refresh').disabled=false;}
+}
+$('filters').addEventListener('submit',e=>{e.preventDefault();load();});
+try{const {data:{session}}=await supabase.auth.getSession();if(!session)throw Error('Login required');
+ const {data,error}=await supabase.rpc('is_admin');if(error||data!==true)throw Error('Access denied');
+ $('report').hidden=false;await load();
+}catch{$('status').className='error';$('status').textContent='تحتاج إلى تسجيل الدخول بحساب المدير العام للوصول إلى هذه الإحصائيات.';}
+</script></body></html>
